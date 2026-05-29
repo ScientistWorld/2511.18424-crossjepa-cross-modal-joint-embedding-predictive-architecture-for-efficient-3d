@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: ""
+milestone: core_claim_plus
+notes: "Run ModelNet40 CrossJEPA with the paper-matching frozen DINOv2 ViT-B/14 teacher, caching DINO target embeddings, training the scaled P2I JEPA model, evaluating frozen features, and validating scores."
