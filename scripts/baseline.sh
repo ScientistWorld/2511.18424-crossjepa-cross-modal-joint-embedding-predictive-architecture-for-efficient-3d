@@ -18,6 +18,7 @@ set -e
 cd /home/user
 
 python -m baseline.random_encoder \
+  --data "${BASELINE_DATA:-data/downloads/modelnet40_ply_hdf5_2048}" \
   --output "${BASELINE_OUTPUT:-checkpoints/random_encoder}"
 
 bash scripts/evaluate.sh

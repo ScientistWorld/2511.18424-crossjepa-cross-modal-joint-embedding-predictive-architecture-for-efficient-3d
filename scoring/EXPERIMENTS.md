@@ -8,7 +8,7 @@ as future extensions, not current scored targets.
 
 Tests whether the produced frozen 3D representation separates object categories well under a linear classifier. The packaged reproduction uses ModelNet40 HDF5 with the same artifact format expected for future method submissions.
 
-When a trivial input-independent random-feature artifact is present, this same experiment reports it beside the learned representation. The current scaled reproduction entries are underscore-prefixed so the validator does not confuse reduced-scale ResNet-target runs with the paper's full DINOv2 CrossJEPA numbers.
+When a trivial input-independent random-feature artifact is present, this same experiment reports it beside the learned representation. The current scaled reproduction entries use explicit checkpoint-derived names so future agents can compare against the packaged DINOv2 and ResNet-target artifacts without hiding them from validation.
 
 ## pretraining_efficiency
 

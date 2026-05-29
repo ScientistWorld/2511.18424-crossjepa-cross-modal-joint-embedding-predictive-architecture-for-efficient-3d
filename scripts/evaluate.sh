@@ -38,26 +38,26 @@ add_artifact() {
   fi
 }
 
-add_artifact checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep/features.npz _crossjepa_scaled_dinov2_seed0_lr3e4_40ep
-add_artifact checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep/features.npz _crossjepa_scaled_dinov2_seed0_lr3e4_20ep
-add_artifact checkpoints/crossjepa_modelnet40_dinov2_60ep/features.npz _crossjepa_scaled_dinov2_60ep
-add_artifact checkpoints/crossjepa_modelnet40_dinov2/features.npz _crossjepa_scaled_dinov2
+add_artifact checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep/features.npz crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep
+add_artifact checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep/features.npz crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep
+add_artifact checkpoints/crossjepa_modelnet40_dinov2_60ep/features.npz crossjepa_modelnet40_dinov2_60ep
+add_artifact checkpoints/crossjepa_modelnet40_dinov2/features.npz crossjepa_modelnet40_dinov2
 if [ -f checkpoints/crossjepa_modelnet40/features.npz ]; then
   features+=(checkpoints/crossjepa_modelnet40/features.npz)
-  names+=(_crossjepa_scaled_resnet)
+  names+=(crossjepa_modelnet40)
 elif [ -f checkpoints/crossjepa_scaled/features.npz ]; then
   features+=(checkpoints/crossjepa_scaled/features.npz)
-  names+=(_crossjepa_scaled_resnet)
+  names+=(crossjepa_scaled)
 fi
 
 if [ -f checkpoints/random_encoder/features.npz ]; then
   features+=(checkpoints/random_encoder/features.npz)
-  names+=(_random_encoder_input_independent)
+  names+=(random_encoder)
 fi
 
 if [ "$#" -gt 0 ]; then
   features=("$1")
-  names=("${2:-_crossjepa_scaled_resnet}")
+  names=("${2:-crossjepa_modelnet40}")
 fi
 
 if [ "${#features[@]}" -eq 0 ]; then

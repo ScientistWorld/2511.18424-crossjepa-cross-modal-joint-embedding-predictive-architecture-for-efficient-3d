@@ -15,7 +15,7 @@ Tests whether a learned 3D representation supports accurate object classificatio
 ## Constraint: pretraining_efficiency
 
 Tests whether representation quality is achieved with a small trainable pretraining model and a limited number of pretraining epochs.
-- **Metric**: trainable_params_m (lower is better)
+- **Metrics**: modelnet40_accuracy_percent (higher is better), trainable_params_m (lower is better), point_encoder_params_m (lower is better), saturation_epoch (lower is better)
 - **How to run evaluation**: the evaluator reads method metadata from the feature artifact and reports learnable parameter count and pretraining epochs beside the linear accuracy.
 
 ## Reference-only backlog
