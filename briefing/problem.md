@@ -2,7 +2,7 @@
 
 ## Research Question
 
-How can a method learn transferable 3D point-cloud representations when labeled 3D data is limited, while keeping pretraining accurate, fast, and small enough for resource-constrained use? The benchmark asks whether a learned point encoder can perform well on standard synthetic and real-world 3D object recognition tasks after self-supervised or cross-modal pretraining.
+How can a method learn transferable 3D point-cloud representations when labeled 3D data is limited, while keeping pretraining accurate, fast, and small enough for resource-constrained use? The benchmark asks whether a learned point encoder can perform well on standard synthetic and real-world 3D object recognition tasks after representation pretraining.
 
 ## Why It Matters
 

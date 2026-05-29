@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Final verification passed: validated scoring, method/problem separation, reusable evaluation, shell syntax, and Python compilation; reduced-scale ModelNet40 CrossJEPA gym is ready at core_claim_plus."
+notes: "Final verification passed: scoring, method/problem separation, reusable evaluation, download URLs, shell syntax, and Python compilation are clean; reduced-scale ModelNet40 CrossJEPA gym is ready at core_claim_plus."

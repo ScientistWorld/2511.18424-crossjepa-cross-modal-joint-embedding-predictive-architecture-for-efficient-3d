@@ -48,5 +48,10 @@
 - Removed the train/test helper evaluator RNG split so validation now reports that all evaluators read saved method artifacts without regeneration warnings.
 - Kept the final milestone at `core_claim_plus`: the best packaged result remains the 40-epoch reduced-scale DINOv2 CrossJEPA ModelNet40 artifact at 63.78% linear accuracy versus 3.08% random features.
 
+### [2026-05-29 07:03] - core_claim_plus
+- Completed final verification of workspace cleanliness, download URL accessibility, scoring rubric sanity, and method/problem separation.
+- Reworded a strict problem-definition sentence and made the feature evaluator less dependent on the reproduced method's artifact name.
+- Confirmed `python validate.py --compare`, script syntax checks, and Python compilation checks pass; kept the final milestone at `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

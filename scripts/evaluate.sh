@@ -55,6 +55,25 @@ if [ -f checkpoints/random_encoder/features.npz ]; then
   names+=(random_encoder)
 fi
 
+for feature_path in checkpoints/*/features.npz; do
+  [ -f "$feature_path" ] || continue
+  run_name="$(basename "$(dirname "$feature_path")")"
+  if [ "$run_name" = "crossjepa_scaled" ]; then
+    continue
+  fi
+  already_added=0
+  for existing in "${features[@]}"; do
+    if [ "$existing" = "$feature_path" ]; then
+      already_added=1
+      break
+    fi
+  done
+  if [ "$already_added" -eq 0 ]; then
+    features+=("$feature_path")
+    names+=("$run_name")
+  fi
+done
+
 if [ "$#" -gt 0 ]; then
   features=("$1")
   names=("${2:-crossjepa_modelnet40}")

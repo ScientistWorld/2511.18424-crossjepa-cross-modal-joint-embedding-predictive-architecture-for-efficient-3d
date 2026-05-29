@@ -63,7 +63,7 @@ def main():
     }
     eff_results = {}
     for name, vals in results.items():
-        if "crossjepa" not in name:
+        if vals["trainable_params_m"] <= 0:
             continue
         eff_results[name] = {
             "trainable_params_m": vals["trainable_params_m"],

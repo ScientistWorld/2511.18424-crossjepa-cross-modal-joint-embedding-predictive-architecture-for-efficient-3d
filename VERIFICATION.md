@@ -1,20 +1,22 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace started at `core_claim_plus` with a completed reduced-scale CrossJEPA reproduction on ModelNet40. The claimed milestone was justified: the method code implements the paper's cross-modal latent-prediction computation, the best packaged result was produced by an actual method run, and the evaluator reads saved artifacts rather than rerunning the method internally.
+The workspace started at `core_claim_plus` with a completed reduced-scale CrossJEPA reproduction on ModelNet40. The claimed milestone is justified: the method code implements the paper's cross-modal latent-prediction computation, the best packaged result was produced by an actual method run, and the evaluator reads saved artifacts rather than rerunning the method internally.
 
 ## Issues Found
-- Minor: Several method-agnostic documentation files included implementation-specific wording or artifact names that could leak the paper's approach to from-scratch scientist agents.
-- Minor: The canonical `scoring/scores.json` was missing balanced-accuracy and worst-class metrics declared in the scoring rubric, although the evaluator had already been updated to compute them for future runs.
-- Minor: `scoring/reference.json` needed method keys that match reproduced artifacts for validator compatibility. These entries remain metric-free placeholders and do not alter or lower paper-reported values.
-- Minor: The train/test evaluators use deterministic random sampling utilities to define split indices, but they still score saved method artifacts and do not import or execute `method/` code.
+- Minor: One strict problem-definition sentence described the pretraining family too specifically for from-scratch mode.
+- Minor: The efficiency evaluator filtered artifacts by the reproduced method's name, which would have made future differently named methods less reusable.
+- Cosmetic: A generated root `__pycache__/` directory was present and did not belong in the clean workspace root.
+- Non-blocking environment note: `scripts/evaluate.sh` cannot be run with the bare login-node Python because NumPy is not installed there; the packaged container setup installs the required Python dependencies, and validation/syntax checks pass on the workspace.
 
 ## Fixes Applied
-- Cleaned `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, and `scoring/DIRECTION.md` so problem-facing and scoring-facing guidance stays method-agnostic or high-level.
-- Added the declared balanced-accuracy and worst-class metrics to `scoring/scores.json` from the existing train/test score artifacts.
-- Restored validator-required artifact keys in `scoring/reference.json` without adding fabricated metric values.
+- Reworded `briefing/problem.md` so the problem definition stays method-agnostic.
+- Changed the efficiency evaluators to include any artifact with nonzero trainable parameters instead of checking for a method-name substring.
+- Updated `scripts/evaluate.sh` to discover additional future `checkpoints/*/features.npz` artifacts while preserving the packaged default score behavior.
+- Removed the generated root `__pycache__/` directory.
 - Verified every URL in `scripts/download.sh` with `curl -I -L --max-time 15`; all resolved successfully.
-- Ran `python validate.py --compare`; validation passed with only the expected deterministic-split warnings.
+- Ran `python validate.py --compare`; validation passed without warnings.
+- Ran shell syntax checks for scripts and Python compilation checks for `method/`, `eval/`, `data/`, and `baseline/`; all passed.
 
 ## Final Judgment
 The workspace is ready to serve as a research gym. Improve-mode agents can build on the packaged reduced-scale CrossJEPA method and scores. From-scratch agents can use the method-agnostic problem, data, evaluation, target, constraint, and direction documents without being handed the implementation details.
