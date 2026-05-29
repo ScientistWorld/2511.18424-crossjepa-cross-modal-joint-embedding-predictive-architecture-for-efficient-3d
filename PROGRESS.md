@@ -28,7 +28,7 @@
 ## What Remains
 
 - Higher milestones would require replacing the ResNet-50 target with the paper's DINOv2 target, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
-- The final reusable environment is packaged around the best verified ModelNet40 reproduction: 12 epochs, 6 rendered views, 1.742M trainable pretraining parameters, and 38.82% linear accuracy versus 3.08% random.
+- The final reusable environment is packaged around the best verified ModelNet40 reproduction: 12 epochs, 6 rendered views, 1.742M trainable pretraining parameters, 0.823M point-encoder parameters, and 38.82% linear accuracy versus 3.08% random.
 
 ## Issues Encountered
 
