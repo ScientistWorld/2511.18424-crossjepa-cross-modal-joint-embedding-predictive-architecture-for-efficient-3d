@@ -158,7 +158,7 @@ Use the standard ModelNet40 and ScanObjectNN OBJ-BG classification benchmarks. S
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
