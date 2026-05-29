@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Run the scaled CrossJEPA reproduction longer with a modestly larger encoder/predictor, include random-encoder sanity features, evaluate both artifacts, and validate the updated scores."
+notes: "Rerun the best scaled 12-epoch CrossJEPA configuration against an input-independent random-feature baseline, evaluate both artifacts, and validate whether the scaled core claim is supported."
