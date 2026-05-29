@@ -12,4 +12,6 @@
 - [x] Run longer scaled method with trivial-baseline comparison
 - [x] Rerun smaller scaled method against input-independent random features
 - [x] Reach scaled `core_claim`
-- [ ] Run ModelNet40 HDF5 expansion
+- [x] Run ModelNet40 HDF5 expansion
+- [x] Reach `core_claim_plus`
+- [ ] Try longer ModelNet40 training from cached targets

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -24,3 +24,8 @@
 - Scaled 12-epoch CrossJEPA reached 67.92% frozen-feature linear accuracy, versus 15.00% for input-independent random features.
 - This supports the central claim at reduced scale: pose-conditioned prediction of frozen 2D view embeddings learns useful 3D point representations while reporting trainable-parameter and epoch constraints.
 - Added ModelNet40 HDF5 loading support for the next real-dataset expansion.
+
+### [2026-05-29 04:55] - core_claim_plus
+- ModelNet40 HDF5 expansion completed with the same CrossJEPA pipeline and a dataset-specific frozen-view target cache.
+- CrossJEPA reached 38.82% frozen-feature linear accuracy on ModelNet40, versus 3.08% for input-independent random features.
+- The result is far below the paper's 94.2% because this reproduction still uses a small point encoder, ResNet-50 rendered-view targets, and 12 epochs rather than the paper's DINOv2 target and full-scale pretraining, but it reproduces the central effect on a real benchmark split.

@@ -14,17 +14,20 @@
 - GPU job `95e4e176-9e9` completed successfully but did not support the core claim: the 60-epoch larger model scored 67.08%, while the previous untrained point-transformer baseline scored 72.50%.
 - GPU job `550a83a7-1ad` completed successfully with the corrected input-independent random-feature baseline.
 - Scaled CrossJEPA, 6 views/sample, 12 epochs: 67.92% frozen-feature linear SVM accuracy, versus 15.00% for random features. This is the minimum scaled `core_claim` reproduction.
+- GPU job `46083942-ad7` completed successfully on ModelNet40 HDF5.
+- ModelNet40, 6 views/sample, 12 epochs: 38.82% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. This expands the reproduction to `core_claim_plus`.
 
 ## Deviations From Paper
 
 - The paper pretrains on ShapeNet plus Objaverse-XL with DINOv2 ViT-B/14 targets. The first runnable reproduction uses a small procedural CAD-like substitute and a ResNet-50 frozen image teacher checkpoint to fit the initial smoke job and avoid large downloads. The algorithmic procedure is unchanged: predict frozen 2D view embeddings from 3D point features conditioned on view pose.
 - The point encoder and predictor depths are reduced from the paper's 18-layer encoder and 12-layer predictor to a smaller transformer configuration for the first job.
 - The current `core_claim` result is on a procedural CAD-like substitute. ModelNet40 HDF5 support has been added and the verified mirror has been downloaded to `data/downloads/` for the next expansion.
+- The ModelNet40 expansion still uses ResNet-50 target embeddings instead of the paper's DINOv2 ViT-B/14 target. This is a resource/implementation deviation, not an algorithmic replacement: the P2I JEPA target-prediction computation is unchanged.
 
 ## What Remains
 
-- Run the same CrossJEPA pipeline on ModelNet40 HDF5 with a dataset-specific target cache and output directory.
-- If ModelNet40 completes within budget, compare the real-dataset result against the paper's ModelNet40 linear-evaluation table and mark `core_claim_plus`.
+- Reuse the completed ModelNet40 target cache for a longer training run; training itself is now cheap compared with target caching.
+- If longer training improves ModelNet40 accuracy, update `scores.json` and the progress notes; otherwise keep the 12-epoch result as the best real-dataset expansion.
 
 ## Issues Encountered
 
