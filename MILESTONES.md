@@ -44,4 +44,4 @@
 - Confirmed `python validate.py --compare` passes after the final scoring and documentation cleanup.
 
 ## Stop Justification
-- Final verification complete. The workspace is ready as a reduced-scale ModelNet40 research gym at `core_claim_plus`; remaining limitations are documented in `PROGRESS.md` and `VERIFICATION.md`.
+- Completed at milestone `core_claim_plus`.
