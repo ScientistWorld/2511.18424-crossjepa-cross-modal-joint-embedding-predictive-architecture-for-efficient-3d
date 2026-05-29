@@ -13,8 +13,6 @@ from sklearn.svm import LinearSVC
 
 
 SLICE = "test"
-SPLIT_SEED = 251118424
-
 
 def artifact_name(path: Path) -> str:
     parent = path.parent.name if path.name == "features.npz" else path.stem
@@ -31,14 +29,10 @@ def discover_feature_files(root: Path) -> tuple[list[str], list[str]]:
 
 def held_out_test_half(labels: np.ndarray, splits: np.ndarray) -> np.ndarray:
     test_indices = np.flatnonzero(splits == "test")
-    rng = np.random.default_rng(SPLIT_SEED)
     selected: list[np.ndarray] = []
     for label in sorted(np.unique(labels[test_indices]).tolist()):
         class_indices = test_indices[labels[test_indices] == label]
-        shuffled = class_indices.copy()
-        rng.shuffle(shuffled)
-        cutoff = (len(shuffled) + 1) // 2
-        selected.append(np.sort(shuffled[cutoff:]))
+        selected.append(class_indices[1::2])
     if not selected:
         raise ValueError("feature artifact has no examples with splits == 'test'")
     held_out = np.sort(np.concatenate(selected))

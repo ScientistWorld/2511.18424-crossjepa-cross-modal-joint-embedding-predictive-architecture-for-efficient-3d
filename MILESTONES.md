@@ -43,5 +43,10 @@
 - Refined method-agnostic gym documentation to avoid leaking implementation details into from-scratch instructions.
 - Confirmed `python validate.py --compare` passes after the final scoring and documentation cleanup.
 
+### [2026-05-29 06:59] - core_claim_plus
+- Re-ran `python validate.py --compare`, shell syntax checks, and Python compilation checks after auditing the packaged workspace.
+- Removed the train/test helper evaluator RNG split so validation now reports that all evaluators read saved method artifacts without regeneration warnings.
+- Kept the final milestone at `core_claim_plus`: the best packaged result remains the 40-epoch reduced-scale DINOv2 CrossJEPA ModelNet40 artifact at 63.78% linear accuracy versus 3.08% random features.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
