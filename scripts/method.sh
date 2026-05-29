@@ -14,6 +14,10 @@ python -m method.train_crossjepa \
   --epochs "${CROSSJEPA_EPOCHS:-20}" \
   --batch-size "${CROSSJEPA_BATCH_SIZE:-32}" \
   --views-per-sample "${CROSSJEPA_VIEWS:-6}" \
+  --lr "${CROSSJEPA_LR:-0.001}" \
+  --embed-dim "${CROSSJEPA_EMBED_DIM:-128}" \
+  --encoder-depth "${CROSSJEPA_ENCODER_DEPTH:-4}" \
+  --predictor-depth "${CROSSJEPA_PREDICTOR_DEPTH:-3}" \
   --output "${CROSSJEPA_OUTPUT:-checkpoints/crossjepa_scaled}"
 
 bash scripts/evaluate.sh

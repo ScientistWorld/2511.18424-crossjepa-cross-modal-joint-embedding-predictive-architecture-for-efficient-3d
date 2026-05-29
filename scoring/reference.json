@@ -1,7 +1,7 @@
 {
   "experiments": {
     "modelnet40_linear_eval": {
-      "description": "Main synthetic-object frozen-feature linear evaluation on ModelNet40, paired with parameter-count and training-step constraints.",
+      "description": "Main frozen-feature linear evaluation, paired with parameter-count and training-step constraints. Paper numbers are from ModelNet40; random_encoder is a chance-level sanity baseline for scaled substitute runs.",
       "weight": 0.35,
       "primary_metric": "accuracy_percent",
       "metrics": {
@@ -16,6 +16,7 @@
         "act": {"type": "baseline", "accuracy_percent": 86.6, "trainable_params_m": 116.2, "saturation_epoch": 300},
         "recon": {"type": "baseline", "accuracy_percent": 93.5, "trainable_params_m": 200.6, "saturation_epoch": 250},
         "point_jepa": {"type": "baseline", "accuracy_percent": 93.6, "trainable_params_m": 46.0, "saturation_epoch": 300},
+        "random_encoder": {"type": "baseline", "accuracy_percent": 12.5, "trainable_params_m": 0.0, "saturation_epoch": 0},
         "crossjepa_6_view": {"type": "proposed", "accuracy_percent": 94.2, "trainable_params_m": 14.1, "saturation_epoch": 160},
         "crossjepa_cylindrical": {"type": "proposed", "accuracy_percent": 93.9, "trainable_params_m": 14.1, "saturation_epoch": 100}
       }

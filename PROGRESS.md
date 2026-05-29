@@ -8,7 +8,9 @@
 
 ## Results Achieved
 
-- No compute job has completed yet in this iteration. The next submitted job will train the scaled method and write `scoring/scores.json`.
+- GPU job `70ea173b-c1e` completed successfully.
+- Scaled CrossJEPA, 6 views/sample, 12 epochs: 70.83% frozen-feature linear SVM accuracy on the procedural CAD-like benchmark, with 1.742M trainable pretraining parameters and 0.823M point-encoder parameters.
+- The evaluator wrote `scoring/scores.json`, and `python validate.py --compare` passed.
 
 ## Deviations From Paper
 
@@ -17,10 +19,11 @@
 
 ## What Remains
 
-- Run the first GPU job and inspect `scoring/scores.json`.
-- If the scaled run supports the core claim, expand toward ModelNet40 HDF5 and DINOv2 targets using the verified optional downloads.
+- Run a longer scaled job with a modestly larger point encoder/predictor and include a random-encoder sanity baseline in `scores.json`.
+- If the stronger scaled run separates clearly from the trivial baseline, document it as the minimum core-claim reproduction and then expand toward ModelNet40 HDF5 and DINOv2 targets using the verified optional downloads.
 
 ## Issues Encountered
 
 - Public Stanford ModelNet40 HDF5 URL timed out from this environment; a Hugging Face mirror was verified and documented.
 - The generated documentation initially included wall-clock time as a score; this was replaced with machine-independent epoch-count and parameter-count constraints.
+- The first run was intentionally short and below the paper's accuracy scale; it qualifies as `method_runs`, not yet as `core_claim`.

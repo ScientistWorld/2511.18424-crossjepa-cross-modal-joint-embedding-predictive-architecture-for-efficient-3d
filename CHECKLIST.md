@@ -7,5 +7,6 @@
 - [x] Implement reusable evaluator that does not import from `method/`
 - [x] Add environment setup and runnable scripts
 - [x] Validate reference/scaffold with `python validate.py --reference-only`
-- [ ] Complete first compute job
-- [ ] Inspect reproduced scores and update milestone
+- [x] Complete first compute job
+- [x] Inspect reproduced scores and update milestone
+- [ ] Run longer scaled method with trivial-baseline comparison

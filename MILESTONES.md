@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -8,3 +8,8 @@
 - Read the CrossJEPA paper and extracted the core method: point encoder plus pose-conditioned predictor trained to match cached frozen image-view embeddings with Smooth L1 loss.
 - Implemented a scaled CrossJEPA reproduction on a procedural CAD-like point-cloud benchmark, preserving the paper's P2I JEPA computation while reducing dataset/model scale for the first job.
 - Added evaluation through frozen point features and linear SVM probing, with parameter-count and epoch-count constraints.
+
+### [2026-05-29 04:05] - method_runs
+- First GPU smoke job completed with the actual CrossJEPA P2I JEPA pipeline: ResNet-50 frozen image teacher, cached multi-view targets, point transformer encoder, pose-conditioned predictor, and Smooth L1 target prediction.
+- The 12-epoch scaled run produced `checkpoints/crossjepa_scaled/features.npz` and `scoring/scores.json`; linear evaluation reached 70.83% on the procedural CAD-like benchmark.
+- Validation passed with import separation and evaluator-output checks.

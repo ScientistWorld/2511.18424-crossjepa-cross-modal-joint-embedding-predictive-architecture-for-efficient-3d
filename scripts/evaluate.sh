@@ -34,6 +34,11 @@ if [ -f checkpoints/crossjepa_scaled/features.npz ]; then
   names+=(crossjepa_6_view)
 fi
 
+if [ -f checkpoints/random_encoder/features.npz ]; then
+  features+=(checkpoints/random_encoder/features.npz)
+  names+=(random_encoder)
+fi
+
 if [ "$#" -gt 0 ]; then
   features=("$1")
   names=("${2:-crossjepa_6_view}")
