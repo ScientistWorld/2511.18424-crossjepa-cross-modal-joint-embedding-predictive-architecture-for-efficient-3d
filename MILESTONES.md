@@ -27,4 +27,4 @@
 - Restored the milestone to `core_claim_plus` after confirming the remaining implementation and prior compute results are trustworthy.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The paper's core CrossJEPA algorithm runs end-to-end and supports the central claim on a real ModelNet40 expansion with parameter-count and epoch-count constraints. Higher milestones would require a DINOv2 teacher and additional ScanObjectNN/ShapeNetPart evaluations.
+- Completed at milestone `core_claim_plus`.
