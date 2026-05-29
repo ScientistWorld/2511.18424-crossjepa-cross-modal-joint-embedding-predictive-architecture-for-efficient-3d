@@ -2,31 +2,31 @@
   "slice": "train",
   "artifacts": [
     {
-      "name": "_crossjepa_modelnet40",
+      "name": "crossjepa_modelnet40",
       "features": "checkpoints/crossjepa_modelnet40/features.npz"
     },
     {
-      "name": "_crossjepa_modelnet40_dinov2",
+      "name": "crossjepa_modelnet40_dinov2",
       "features": "checkpoints/crossjepa_modelnet40_dinov2/features.npz"
     },
     {
-      "name": "_crossjepa_modelnet40_dinov2_60ep",
+      "name": "crossjepa_modelnet40_dinov2_60ep",
       "features": "checkpoints/crossjepa_modelnet40_dinov2_60ep/features.npz"
     },
     {
-      "name": "_crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep",
+      "name": "crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep",
       "features": "checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep/features.npz"
     },
     {
-      "name": "_crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep",
+      "name": "crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep",
       "features": "checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep/features.npz"
     },
     {
-      "name": "_crossjepa_scaled",
+      "name": "crossjepa_scaled",
       "features": "checkpoints/crossjepa_scaled/features.npz"
     },
     {
-      "name": "_random_encoder",
+      "name": "random_encoder",
       "features": "checkpoints/random_encoder/features.npz"
     }
   ]
