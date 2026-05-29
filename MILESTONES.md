@@ -38,5 +38,10 @@
 - Updated the evaluator to report the declared balanced and worst-class metrics and prepared a CPU validation job to refresh `scoring/scores.json`.
 - Cleaned `scoring/reference.json` so paper references do not include local artifact placeholders.
 
+### [2026-05-29 06:57] - core_claim_plus
+- Completed final verification of method/problem separation, scoring coverage, train/test artifacts, and download URL accessibility.
+- Refined method-agnostic gym documentation to avoid leaking implementation details into from-scratch instructions.
+- Confirmed `python validate.py --compare` passes after the final scoring and documentation cleanup.
+
 ## Stop Justification
-- Pending final CPU packaging-audit job after evaluator metric coverage cleanup.
+- Final verification complete. The workspace is ready as a reduced-scale ModelNet40 research gym at `core_claim_plus`; remaining limitations are documented in `PROGRESS.md` and `VERIFICATION.md`.

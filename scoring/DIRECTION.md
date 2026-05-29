@@ -2,15 +2,15 @@
 
 ## Research Problem
 
-This benchmark is about learning efficient, transferable 3D point-cloud representations from limited 3D supervision. The central question is how to use cross-modal information from 2D visual data to improve point-cloud encoders while preserving low pretraining cost and small trainable model size.
+This benchmark is about learning efficient, transferable 3D point-cloud representations from limited 3D supervision. The central question is how to use auxiliary visual information or self-supervision to improve point-cloud representations while preserving low pretraining cost and small trainable model size.
 
 ## Core Contribution
 
-The paper's contribution is a cross-modal latent-prediction pretraining setup for point clouds, with an explicit focus on efficient representation learning rather than heavyweight reconstruction or contrastive pipelines. Future improvements should work on the same kind of contribution: improving how a point encoder learns from cross-modal view-level supervision while maintaining the paper's efficiency constraints.
+Future improvements should stay within efficient self-supervised or cross-modal 3D representation learning. The main scientific goal is stronger frozen point-cloud features under explicit model-size and training-budget constraints.
 
 ## Approach Scope
 
-Scientists may modify the cross-modal prediction task, conditioning information, view sampling strategy, predictor design, target-feature usage, optimization schedule, or data curriculum. They may also improve caching, batching, or other training-efficiency mechanisms, provided the main result remains a single point-cloud representation model evaluated with frozen-feature linear probing.
+Scientists may modify the pretraining signal, data curriculum, optimization schedule, model scale within the constrained regime, or efficiency mechanisms. The main result must remain a single point-cloud representation model evaluated with frozen-feature linear probing.
 
 ## Out of Bounds
 

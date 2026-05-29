@@ -23,4 +23,4 @@
 - [x] Run seeded 40-epoch lower-learning-rate DINOv2-target follow-up
 - [x] Package final paper-matching DINOv2 ModelNet40 result
 - [x] Audit scoring metric coverage and reference placeholders
-- [ ] Complete final CPU packaging-audit job after evaluator cleanup
+- [x] Complete final packaging validation after evaluator cleanup

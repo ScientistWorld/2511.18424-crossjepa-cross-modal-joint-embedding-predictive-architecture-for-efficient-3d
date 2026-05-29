@@ -5,7 +5,7 @@
 - **Linear classification accuracy (%):** Train a linear classifier on frozen point features and report peak test accuracy. Higher is better.
 - **Trainable pretraining parameters (M):** Count learnable parameters used during pretraining. Lower is better for the efficiency constraint.
 - **Training epochs to peak accuracy:** Number of pretraining epochs required to reach the best reported linear-evaluation accuracy. Lower is better and is less hardware-dependent than wall-clock time.
-- **Per-epoch time, batch size, and per-sample FLOPs:** Efficiency diagnostics for training-time variants. Lower time/FLOPs and higher feasible batch size are better when accuracy is maintained.
+- **Batch size and per-sample FLOPs:** Efficiency diagnostics for training-time variants. Lower FLOPs and higher feasible batch size are better when accuracy is maintained. Wall-clock time is diagnostic only and is not a scored metric.
 
 ## Baselines and Targets
 
@@ -19,4 +19,4 @@ Selected reference baselines from the ModelNet40 linear table include ReCon at 9
 
 ## Evaluation Protocol
 
-Use the standard ModelNet40 and ScanObjectNN OBJ-BG classification benchmarks. Sample 2048 points per object and evaluate frozen point representations with a linear classifier. For ModelNet40, pool frozen encoder outputs using CLS, mean, and max features before the linear classifier, matching the reported protocol. Report both benefit metrics and efficiency constraints so a method cannot improve accuracy simply by using substantially more trainable parameters or longer pretraining.
+Use the standard ModelNet40 and ScanObjectNN OBJ-BG classification benchmarks. Sample 2048 points per object and evaluate frozen point representations with a linear classifier. Report both benefit metrics and efficiency constraints so a method cannot improve accuracy simply by using substantially more trainable parameters or longer pretraining.

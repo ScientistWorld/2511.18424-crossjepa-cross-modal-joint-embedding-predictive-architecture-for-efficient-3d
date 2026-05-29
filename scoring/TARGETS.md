@@ -10,7 +10,7 @@ artifacts.
 Tests whether a learned 3D representation supports accurate object classification with a frozen encoder and a linear classifier.
 - **Metric**: accuracy_percent (higher is better)
 - **How to run evaluation**: run `bash scripts/evaluate.sh` after a method has written frozen point features to `checkpoints/<run>/features.npz`.
-- **Sanity check**: when `checkpoints/random_encoder/features.npz` exists, the evaluator includes input-independent random features as `random_encoder`; the scaled CrossJEPA artifact must separate clearly from this trivial baseline before claiming the scaled core result.
+- **Sanity check**: when `checkpoints/random_encoder/features.npz` exists, the evaluator includes input-independent random features as `random_encoder`; learned representation artifacts must separate clearly from this trivial baseline before claiming the scaled core result.
 
 ## Constraint: pretraining_efficiency
 
@@ -20,7 +20,7 @@ Tests whether representation quality is achieved with a small trainable pretrain
 
 ## Reference-only backlog
 
-The paper also reports ScanObjectNN OBJ-BG, latent-conditioning ablations, and
-target-cache efficiency ablations. They remain in `scoring/reference.json` for
-context, but they are not current optimization targets because this workspace
-has not generated corresponding artifacts in `scoring/scores.json`.
+The paper also reports real-world transfer and additional design and efficiency
+ablations. They remain in `scoring/reference.json` for context, but they are not
+current optimization targets because this workspace has not generated
+corresponding artifacts in `scoring/scores.json`.
