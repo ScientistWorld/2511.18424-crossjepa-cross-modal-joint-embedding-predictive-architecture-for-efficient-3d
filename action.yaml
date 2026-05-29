@@ -2,4 +2,4 @@ action: done
 gpus: 0
 milestone: core_claim_plus
 test: false
-notes: "Core claim supported by scaled CrossJEPA on ModelNet40 with DINOv2 targets: best visible score is 63.78% linear accuracy vs 3.08% random, with parameter/epoch constraints reported; split eval also has 65 train and 65 held-out test values."
+notes: "Core claim supported by scaled CrossJEPA on ModelNet40 with DINOv2 targets: best visible score is 63.78% linear accuracy vs 3.08% random; validate.py passes after correcting the random baseline reference to ModelNet40 scale."

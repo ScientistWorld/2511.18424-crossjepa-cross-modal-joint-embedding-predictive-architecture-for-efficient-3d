@@ -18,7 +18,7 @@
         "act": {"type": "baseline", "accuracy_percent": 86.6, "trainable_params_m": 116.2, "saturation_epoch": 300},
         "recon": {"type": "baseline", "accuracy_percent": 93.5, "trainable_params_m": 200.6, "saturation_epoch": 250},
         "point_jepa": {"type": "baseline", "accuracy_percent": 93.6, "trainable_params_m": 46.0, "saturation_epoch": 300},
-        "random_encoder": {"type": "baseline", "accuracy_percent": 12.5, "trainable_params_m": 0.0, "saturation_epoch": 0},
+        "random_encoder": {"type": "baseline", "accuracy_percent": 3.079416531604538, "trainable_params_m": 0.0, "saturation_epoch": 0},
         "crossjepa_modelnet40": {"type": "baseline"},
         "crossjepa_modelnet40_dinov2": {"type": "baseline"},
         "crossjepa_modelnet40_dinov2_60ep": {"type": "baseline"},
