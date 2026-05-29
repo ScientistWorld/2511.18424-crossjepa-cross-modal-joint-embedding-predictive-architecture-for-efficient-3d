@@ -34,4 +34,4 @@
 - `validate.py --compare` passed in the job, including scoring JSON validation, import separation, eval-output checks, and shared-path checks.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`. The core claim is reproduced on ModelNet40 with the paper-matching DINOv2 teacher and a chance-level random-feature sanity baseline; higher milestones would require adding another benchmark or ablation axis rather than another same-setting epoch sweep.
+- Completed at milestone `core_claim_plus`.
