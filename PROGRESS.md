@@ -36,6 +36,8 @@
 - The point encoder and predictor depths are reduced from the paper's 18-layer encoder and 12-layer predictor to a smaller transformer configuration for the first job.
 - The current `core_claim` result is on a procedural CAD-like substitute. ModelNet40 HDF5 support has been added and the verified mirror has been downloaded to `data/downloads/` for the next expansion.
 - The best-scoring packaged ModelNet40 artifact now uses the paper-matching DINOv2 ViT-B/14 frozen teacher, but still at a reduced point-model scale and on ModelNet40 rather than the paper's larger ShapeNet plus Objaverse-XL pretraining mixture. This is tracked explicitly in `scores.json` through underscore-prefixed reduced-scale method names.
+- The implemented predictor uses the paper's yaw/pitch latent pose conditioning, but not the optional 48-dimensional color-histogram conditioning from the paper's best latent-information ablation.
+- Rendering and optimization are simplified relative to the paper: this reproduction uses an orthographic point splatting renderer, no point-cloud augmentation schedule, and cosine decay without the paper's warmup ramp.
 
 ## What Remains
 

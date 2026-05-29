@@ -33,5 +33,10 @@
 - The final packaged result uses the paper-matching DINOv2 ViT-B/14 target path, cached frozen targets, the paper's CrossJEPA latent prediction computation, and reduced-scale point/predictor networks.
 - `validate.py --compare` passed in the job, including scoring JSON validation, import separation, eval-output checks, and shared-path checks.
 
+### [2026-05-29 06:52] - core_claim_plus
+- Audited the packaged reproduction and confirmed the implementation is an actual reduced-scale CrossJEPA point-to-image latent-prediction method, not a surrogate.
+- Updated the evaluator to report the declared balanced and worst-class metrics and prepared a CPU validation job to refresh `scoring/scores.json`.
+- Cleaned `scoring/reference.json` so paper references do not include local artifact placeholders.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Pending final CPU packaging-audit job after evaluator metric coverage cleanup.

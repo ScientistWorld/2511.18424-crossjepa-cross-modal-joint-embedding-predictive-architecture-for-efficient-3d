@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
 milestone: core_claim_plus
-test: false
-notes: "Packaging audit passed: download.sh uses public executable fetches for required artifacts, paths line up, and validate.py passes."
+test: true
+notes: "CPU packaging audit: regenerate scores.json with balanced/worst-class metrics and run validate.py --compare after evaluator/reference cleanup."
