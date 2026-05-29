@@ -11,7 +11,7 @@ cd /home/user
 
 mkdir -p scoring
 
-args=(--output scoring/scores_test.json --train-scores scoring/scores_train.json --train-manifest scoring/scores_train_artifacts.json)
+args=(--output scoring/scores_test.json --manifest scoring/scores_test_artifacts.json --train-scores scoring/scores_train.json --train-manifest scoring/scores_train_artifacts.json)
 if [ "$#" -gt 0 ]; then
   args+=(--features "$1")
   if [ "$#" -gt 1 ]; then

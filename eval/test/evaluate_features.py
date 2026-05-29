@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
@@ -47,6 +47,14 @@ def held_out_test_half(labels: np.ndarray, splits: np.ndarray) -> np.ndarray:
     return held_out
 
 
+def worst_class_accuracy_percent(labels: np.ndarray, pred: np.ndarray) -> float:
+    per_class = []
+    for label in np.unique(labels):
+        mask = labels == label
+        per_class.append(float(np.mean(pred[mask] == labels[mask]) * 100.0))
+    return float(min(per_class)) if per_class else 0.0
+
+
 def train_score_names(path: Path) -> set[str]:
     if not path.exists():
         return set()
@@ -67,6 +75,18 @@ def train_manifest(path: Path) -> tuple[list[str], list[str]]:
     return features, names
 
 
+def write_manifest(path: Path, features: list[str], names: list[str]) -> None:
+    manifest = {
+        "slice": SLICE,
+        "artifacts": [
+            {"name": name, "features": str(Path(feature))}
+            for name, feature in zip(names, features)
+        ],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+
 def evaluate_feature_file(path: Path) -> dict[str, float]:
     with np.load(path, allow_pickle=False) as data:
         x = data["features"]
@@ -83,8 +103,12 @@ def evaluate_feature_file(path: Path) -> dict[str, float]:
     clf.fit(x[train_indices], y[train_indices])
     pred = clf.predict(x[eval_indices])
     accuracy = float(accuracy_score(y[eval_indices], pred) * 100.0)
+    balanced_accuracy = float(balanced_accuracy_score(y[eval_indices], pred) * 100.0)
+    worst_class_accuracy = worst_class_accuracy_percent(y[eval_indices], pred)
     return {
         "accuracy_percent": accuracy,
+        "balanced_accuracy_percent": balanced_accuracy,
+        "worst_class_accuracy_percent": worst_class_accuracy,
         "pretrain_params_M": float(metadata.get("pretrain_params_M", 0.0)),
         "trainable_params_m": float(metadata.get("pretrain_params_M", 0.0)),
         "point_encoder_params_m": float(
@@ -97,22 +121,28 @@ def evaluate_feature_file(path: Path) -> dict[str, float]:
     }
 
 
-def build_scores(features: list[str], names: list[str], required_names: set[str]) -> dict:
+def require_train_methods(
+    features: list[str], names: list[str], required_names: set[str]
+) -> tuple[list[str], list[str]]:
+    if not required_names:
+        return features, names
+    feature_by_name = dict(zip(names, features))
+    missing = sorted(required_names - set(feature_by_name))
+    if missing:
+        raise SystemExit(
+            "Test evaluation must score every method in scoring/scores_train.json; "
+            f"missing feature artifacts for: {missing}"
+        )
+    selected_names = [name for name in names if name in required_names]
+    selected_features = [feature_by_name[name] for name in selected_names]
+    return selected_features, selected_names
+
+
+def build_scores(features: list[str], names: list[str]) -> dict:
     if len(features) != len(names):
         raise SystemExit("--features and --names must have the same length")
     if len(set(names)) != len(names):
         raise SystemExit(f"method names must be unique after discovery: {names}")
-
-    feature_by_name = dict(zip(names, features))
-    if required_names:
-        missing = sorted(required_names - set(feature_by_name))
-        if missing:
-            raise SystemExit(
-                "Test evaluation must score every method in scoring/scores_train.json; "
-                f"missing feature artifacts for: {missing}"
-            )
-        names = [name for name in names if name in required_names]
-        features = [feature_by_name[name] for name in names]
 
     results = {}
     for name, feat in zip(names, features):
@@ -121,6 +151,8 @@ def build_scores(features: list[str], names: list[str], required_names: set[str]
     main_results = {
         name: {
             "accuracy_percent": vals["accuracy_percent"],
+            "balanced_accuracy_percent": vals["balanced_accuracy_percent"],
+            "worst_class_accuracy_percent": vals["worst_class_accuracy_percent"],
             "trainable_params_m": vals["trainable_params_m"],
             "saturation_epoch": vals["saturation_epoch"],
         }
@@ -135,6 +167,7 @@ def build_scores(features: list[str], names: list[str], required_names: set[str]
             "point_encoder_params_m": vals["point_encoder_params_m"],
             "saturation_epoch": vals["saturation_epoch"],
             "modelnet40_accuracy_percent": vals["accuracy_percent"],
+            "modelnet40_balanced_accuracy_percent": vals["balanced_accuracy_percent"],
         }
 
     scores = {"experiments": {"modelnet40_linear_eval": {"results": main_results}}}
@@ -151,6 +184,7 @@ def main() -> None:
     parser.add_argument("--train-scores", default="scoring/scores_train.json")
     parser.add_argument("--train-manifest", default="scoring/scores_train_artifacts.json")
     parser.add_argument("--output", default="scoring/scores_test.json")
+    parser.add_argument("--manifest", default="scoring/scores_test_artifacts.json")
     args = parser.parse_args()
 
     if args.features:
@@ -164,9 +198,11 @@ def main() -> None:
         raise SystemExit("No feature artifacts found. Run scripts/method.sh or pass a feature .npz path.")
 
     required_names = train_score_names(Path(args.train_scores))
-    scores = build_scores(features, names, required_names)
+    features, names = require_train_methods(features, names, required_names)
+    scores = build_scores(features, names)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(scores, indent=2) + "\n")
+    write_manifest(Path(args.manifest), features, names)
     print(json.dumps({"slice": SLICE, **scores}, indent=2), flush=True)
 
 

@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, balanced_accuracy_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
@@ -44,6 +44,14 @@ def visible_test_half(labels: np.ndarray, splits: np.ndarray) -> np.ndarray:
     return np.sort(np.concatenate(selected))
 
 
+def worst_class_accuracy_percent(labels: np.ndarray, pred: np.ndarray) -> float:
+    per_class = []
+    for label in np.unique(labels):
+        mask = labels == label
+        per_class.append(float(np.mean(pred[mask] == labels[mask]) * 100.0))
+    return float(min(per_class)) if per_class else 0.0
+
+
 def evaluate_feature_file(path: Path) -> dict[str, float]:
     with np.load(path, allow_pickle=False) as data:
         x = data["features"]
@@ -60,8 +68,12 @@ def evaluate_feature_file(path: Path) -> dict[str, float]:
     clf.fit(x[train_indices], y[train_indices])
     pred = clf.predict(x[eval_indices])
     accuracy = float(accuracy_score(y[eval_indices], pred) * 100.0)
+    balanced_accuracy = float(balanced_accuracy_score(y[eval_indices], pred) * 100.0)
+    worst_class_accuracy = worst_class_accuracy_percent(y[eval_indices], pred)
     return {
         "accuracy_percent": accuracy,
+        "balanced_accuracy_percent": balanced_accuracy,
+        "worst_class_accuracy_percent": worst_class_accuracy,
         "pretrain_params_M": float(metadata.get("pretrain_params_M", 0.0)),
         "trainable_params_m": float(metadata.get("pretrain_params_M", 0.0)),
         "point_encoder_params_m": float(
@@ -87,6 +99,8 @@ def build_scores(features: list[str], names: list[str]) -> dict:
     main_results = {
         name: {
             "accuracy_percent": vals["accuracy_percent"],
+            "balanced_accuracy_percent": vals["balanced_accuracy_percent"],
+            "worst_class_accuracy_percent": vals["worst_class_accuracy_percent"],
             "trainable_params_m": vals["trainable_params_m"],
             "saturation_epoch": vals["saturation_epoch"],
         }
@@ -101,6 +115,7 @@ def build_scores(features: list[str], names: list[str]) -> dict:
             "point_encoder_params_m": vals["point_encoder_params_m"],
             "saturation_epoch": vals["saturation_epoch"],
             "modelnet40_accuracy_percent": vals["accuracy_percent"],
+            "modelnet40_balanced_accuracy_percent": vals["balanced_accuracy_percent"],
         }
 
     scores = {"experiments": {"modelnet40_linear_eval": {"results": main_results}}}
