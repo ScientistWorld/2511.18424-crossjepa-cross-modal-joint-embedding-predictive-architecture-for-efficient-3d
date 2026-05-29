@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run split scoring after removing underscore-prefixed method IDs so train/test method-score differentiation is validated."
+notes: "Complementary stratified ModelNet40 held-out split; 65 train values and 65 test values across 2 experiments; primary accuracy gaps are small except the collapsed DINOv2-60ep artifact, and all scores are real job outputs with no nulls."

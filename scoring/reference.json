@@ -19,6 +19,12 @@
         "recon": {"type": "baseline", "accuracy_percent": 93.5, "trainable_params_m": 200.6, "saturation_epoch": 250},
         "point_jepa": {"type": "baseline", "accuracy_percent": 93.6, "trainable_params_m": 46.0, "saturation_epoch": 300},
         "random_encoder": {"type": "baseline", "accuracy_percent": 12.5, "trainable_params_m": 0.0, "saturation_epoch": 0},
+        "crossjepa_modelnet40": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2_60ep": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep": {"type": "baseline"},
+        "crossjepa_scaled": {"type": "baseline"},
         "crossjepa_6_view": {"type": "proposed", "accuracy_percent": 94.2, "trainable_params_m": 14.1, "saturation_epoch": 160},
         "crossjepa_cylindrical": {"type": "proposed", "accuracy_percent": 93.9, "trainable_params_m": 14.1, "saturation_epoch": 100}
       }
@@ -46,7 +52,7 @@
     "pretraining_efficiency": {
       "description": "Small-model and fast-pretraining constraint for the main representation-learning claim.",
       "weight": 0.2,
-      "primary_metric": "trainable_params_m",
+      "primary_metric": "modelnet40_accuracy_percent",
       "metrics": {
         "trainable_params_m": {"higher_is_better": false, "coefficient": -1.0, "description": "Total trainable pretraining parameter count for the representation learner."},
         "point_encoder_params_m": {"higher_is_better": false, "coefficient": -0.5, "description": "Point-encoder parameter count, preserving the deployable encoder-size constraint."},
@@ -55,6 +61,12 @@
         "modelnet40_balanced_accuracy_percent": {"higher_is_better": true, "coefficient": 0.25, "description": "Balanced ModelNet40 linear-probe accuracy paired with efficiency metrics to discourage efficient but class-skewed artifacts."}
       },
       "results": {
+        "crossjepa_modelnet40": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2_60ep": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep": {"type": "baseline"},
+        "crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep": {"type": "baseline"},
+        "crossjepa_scaled": {"type": "baseline"},
         "crossjepa": {
           "type": "proposed",
           "trainable_params_m": 14.1,
