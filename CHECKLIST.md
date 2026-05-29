@@ -16,3 +16,5 @@
 - [x] Reach `core_claim_plus`
 - [x] Try longer ModelNet40 training from cached targets
 - [x] Package final reproducible script around the best verified ModelNet40 run
+- [x] Add paper-matching DINOv2 ViT-B/14 teacher support
+- [ ] Complete a DINOv2-target ModelNet40 job

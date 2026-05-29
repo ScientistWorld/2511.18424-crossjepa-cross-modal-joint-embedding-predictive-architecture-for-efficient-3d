@@ -7,11 +7,10 @@
 # This script should be idempotent — safe to run multiple times.
 # It should skip files that already exist.
 #
-# Estimated total download size: ~0.53 GB for the default reproduction
-# (ResNet-50 teacher checkpoint plus ModelNet40 HDF5 point clouds).
-# Optional paper-scale downloads add ~0.33 GB for DINOv2 ViT-B/14 and ~1.90 GB
-# for original ModelNet40 meshes.
-# Estimated disk usage after extraction: ~1.1 GB default, excluding generated
+# Estimated total download size: ~0.86 GB for the default reproduction
+# (ResNet-50 checkpoint, DINOv2 ViT-B/14 checkpoint/repo, and ModelNet40 HDF5).
+# Optional paper-scale downloads add ~1.90 GB for original ModelNet40 meshes.
+# Estimated disk usage after extraction: ~1.45 GB default, excluding generated
 # target-embedding caches created by the method job.
 #
 # This portability script downloads to workspace-local paths under data/downloads/.
@@ -50,6 +49,22 @@ download \
   "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" \
   "data/downloads/resnet50-11ad3fa6.pth"
 
+# Paper-matching frozen image teacher resources: DINOv2 ViT-B/14 and the
+# official local model code needed to instantiate it without internet on
+# compute nodes.
+download \
+  "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth" \
+  "data/downloads/dinov2_vitb14_pretrain.pth"
+
+download \
+  "https://github.com/facebookresearch/dinov2/archive/refs/heads/main.zip" \
+  "data/downloads/dinov2-main.zip"
+
+extract_zip_once \
+  "data/downloads/dinov2-main.zip" \
+  "data/downloads/dinov2-main/hubconf.py" \
+  "data/downloads"
+
 # Required for the packaged ModelNet40 reproduction: PointNet HDF5 format,
 # 2048 points per shape. The Stanford/ShapeNet canonical URL timed out during
 # verification from this environment; this Hugging Face mirror was verified
@@ -62,13 +77,6 @@ if [ "${DOWNLOAD_MODELNET40_H5:-1}" = "1" ]; then
     "data/downloads/modelnet40_ply_hdf5_2048.zip" \
     "data/downloads/modelnet40_ply_hdf5_2048/train_files.txt" \
     "data/downloads"
-fi
-
-# Optional paper-matching frozen image teacher: DINOv2 ViT-B/14 pretrained weights.
-if [ "${DOWNLOAD_DINOV2:-0}" = "1" ]; then
-  download \
-    "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth" \
-    "data/downloads/dinov2_vitb14_pretrain.pth"
 fi
 
 # Optional original ModelNet40 mesh archive. Set DOWNLOAD_MODELNET40_MESHES=1

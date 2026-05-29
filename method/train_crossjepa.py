@@ -34,11 +34,19 @@ class CrossJEPADataset(Dataset):
 
 
 @torch.no_grad()
-def build_target_cache(points: np.ndarray, cache_path: Path, weights_path: str | None, image_size: int, batch_size: int, device: str):
+def build_target_cache(
+    points: np.ndarray,
+    cache_path: Path,
+    weights_path: str | None,
+    teacher_repo: str | None,
+    image_size: int,
+    batch_size: int,
+    device: str,
+):
     if cache_path.exists():
         with np.load(cache_path, allow_pickle=False) as data:
             return data["targets"], str(data["teacher_mode"])
-    teacher = FrozenImageTeacher(weights_path).to(device)
+    teacher = FrozenImageTeacher(weights_path, teacher_repo).to(device)
     views = view_grid()
     targets = []
     for pts in tqdm(points, desc="caching frozen image embeddings"):
@@ -70,6 +78,7 @@ def main():
     p.add_argument("--data", default="data/synthetic_modelnet.npz")
     p.add_argument("--target-cache", default="data/downloads/synthetic_view_resnet_targets.npz")
     p.add_argument("--weights", default="data/downloads/resnet50-11ad3fa6.pth")
+    p.add_argument("--teacher-repo", default="data/downloads/dinov2-main")
     p.add_argument("--output", default="checkpoints/crossjepa_scaled")
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch-size", type=int, default=32)
@@ -84,8 +93,11 @@ def main():
 
     data = load_point_dataset(args.data)
     points, labels, splits = data["points"], data["labels"], data["splits"]
-    weights = args.weights if Path(args.weights).exists() else None
-    targets, teacher_mode = build_target_cache(points, Path(args.target_cache), weights, args.image_size, 32, args.device)
+    target_cache = Path(args.target_cache)
+    weights = args.weights if args.weights else None
+    if not target_cache.exists() and weights and not Path(weights).exists():
+        raise FileNotFoundError(f"Teacher weights not found at {weights}; run scripts/download.sh first")
+    targets, teacher_mode = build_target_cache(points, target_cache, weights, args.teacher_repo, args.image_size, 32, args.device)
 
     cfg = ModelConfig(embed_dim=args.embed_dim, encoder_depth=args.encoder_depth, predictor_depth=args.predictor_depth)
     encoder, predictor = build_models(targets.shape[-1], cfg)

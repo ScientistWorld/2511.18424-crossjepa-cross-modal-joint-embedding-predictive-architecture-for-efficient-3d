@@ -4,6 +4,7 @@
 
 - Paper analysis and briefing/scoring references are filled in for CrossJEPA.
 - The method code implements the paper's actual training computation at reduced scale: fixed multi-view point renderings, cached frozen image-teacher targets, a trainable point transformer encoder, a pose-conditioned predictor, and Smooth L1 latent prediction loss.
+- The method now supports the paper's frozen DINOv2 ViT-B/14 teacher through the official local DINOv2 repository and checkpoint in `data/downloads/`, while preserving the previous ResNet-50 substitute path.
 - Evaluation is separated from `method/` and reads feature artifacts from `checkpoints/<run>/features.npz`.
 - Continuation audit on 2026-05-29 confirmed that the implementation is not a surrogate: the code contains the paper's point-to-image JEPA target-prediction computation, uses cached frozen image-view embeddings, and evaluates saved frozen point features independently from `method/`.
 
@@ -25,10 +26,11 @@
 - The point encoder and predictor depths are reduced from the paper's 18-layer encoder and 12-layer predictor to a smaller transformer configuration for the first job.
 - The current `core_claim` result is on a procedural CAD-like substitute. ModelNet40 HDF5 support has been added and the verified mirror has been downloaded to `data/downloads/` for the next expansion.
 - The ModelNet40 expansion still uses ResNet-50 target embeddings instead of the paper's DINOv2 ViT-B/14 target. This is a resource/implementation deviation, not an algorithmic replacement: the P2I JEPA target-prediction computation is unchanged.
+- As of 2026-05-29 04:55, DINOv2 support is implemented and a compute job is being submitted to build cached DINO targets and run the same ModelNet40 protocol. No DINOv2 score is reported yet.
 
 ## What Remains
 
-- Higher milestones would require replacing the ResNet-50 target with the paper's DINOv2 target, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
+- Higher milestones require a completed DINOv2 teacher run, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
 - The final reusable environment is packaged around the best verified ModelNet40 reproduction: 12 epochs, 6 rendered views, 1.742M trainable pretraining parameters, 0.823M point-encoder parameters, and 38.82% linear accuracy versus 3.08% random.
 
 ## Issues Encountered

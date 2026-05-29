@@ -20,8 +20,11 @@ cd /home/user
 : "${CROSSJEPA_ENCODER_DEPTH:=4}"
 : "${CROSSJEPA_PREDICTOR_DEPTH:=3}"
 : "${CROSSJEPA_DATA:=data/downloads/modelnet40_ply_hdf5_2048}"
-: "${CROSSJEPA_TARGET_CACHE:=data/downloads/modelnet40_resnet_targets.npz}"
-: "${CROSSJEPA_OUTPUT:=checkpoints/crossjepa_modelnet40}"
+: "${CROSSJEPA_TARGET_CACHE:=data/downloads/modelnet40_dinov2_targets.npz}"
+: "${CROSSJEPA_TEACHER_WEIGHTS:=data/downloads/dinov2_vitb14_pretrain.pth}"
+: "${CROSSJEPA_TEACHER_REPO:=data/downloads/dinov2-main}"
+: "${CROSSJEPA_IMAGE_SIZE:=98}"
+: "${CROSSJEPA_OUTPUT:=checkpoints/crossjepa_modelnet40_dinov2}"
 
 python -m baseline.random_encoder \
   --data "$CROSSJEPA_DATA" \
@@ -31,6 +34,9 @@ python -m baseline.random_encoder \
 CROSSJEPA_DATA="$CROSSJEPA_DATA" \
 CROSSJEPA_TARGET_CACHE="$CROSSJEPA_TARGET_CACHE" \
 CROSSJEPA_OUTPUT="$CROSSJEPA_OUTPUT" \
+CROSSJEPA_TEACHER_WEIGHTS="$CROSSJEPA_TEACHER_WEIGHTS" \
+CROSSJEPA_TEACHER_REPO="$CROSSJEPA_TEACHER_REPO" \
+CROSSJEPA_IMAGE_SIZE="$CROSSJEPA_IMAGE_SIZE" \
 CROSSJEPA_EPOCHS="$CROSSJEPA_EPOCHS" \
 CROSSJEPA_BATCH_SIZE="$CROSSJEPA_BATCH_SIZE" \
 CROSSJEPA_VIEWS="$CROSSJEPA_VIEWS" \

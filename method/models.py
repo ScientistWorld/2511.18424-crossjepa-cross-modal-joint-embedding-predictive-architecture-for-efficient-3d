@@ -86,8 +86,28 @@ class P2IPredictor(nn.Module):
 
 
 class FrozenImageTeacher(nn.Module):
-    def __init__(self, weights_path: str | None = None):
+    def __init__(self, weights_path: str | None = None, repo_path: str | None = None):
         super().__init__()
+        if weights_path and "dinov2" in weights_path.lower():
+            import os
+            import sys
+            from pathlib import Path
+
+            repo = Path(repo_path or "data/downloads/dinov2-main")
+            if not repo.exists():
+                raise FileNotFoundError(f"DINOv2 repo not found at {repo}; run scripts/download.sh first")
+            os.environ.setdefault("XFORMERS_DISABLED", "1")
+            sys.path.insert(0, str(repo.resolve()))
+            from dinov2.hub.backbones import dinov2_vitb14
+
+            self.encoder = dinov2_vitb14(pretrained=True, weights=str(Path(weights_path).resolve()))
+            self.out_dim = 768
+            self.mode = "dinov2_vitb14"
+            for p in self.parameters():
+                p.requires_grad_(False)
+            self.eval()
+            return
+
         try:
             from torchvision.models import resnet50
 
