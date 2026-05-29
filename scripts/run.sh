@@ -13,8 +13,9 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+CROSSJEPA_EPOCHS="${CROSSJEPA_EPOCHS:-12}" \
+CROSSJEPA_BATCH_SIZE="${CROSSJEPA_BATCH_SIZE:-32}" \
+CROSSJEPA_VIEWS="${CROSSJEPA_VIEWS:-6}" \
+bash scripts/method.sh
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+python validate.py --compare

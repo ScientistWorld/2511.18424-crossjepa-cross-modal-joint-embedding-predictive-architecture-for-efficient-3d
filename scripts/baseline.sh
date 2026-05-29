@@ -17,4 +17,7 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python -m baseline.random_encoder \
+  --output "${BASELINE_OUTPUT:-checkpoints/random_encoder}"
+
+bash scripts/evaluate.sh

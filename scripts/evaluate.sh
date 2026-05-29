@@ -26,5 +26,22 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+features=()
+names=()
+
+if [ -f checkpoints/crossjepa_scaled/features.npz ]; then
+  features+=(checkpoints/crossjepa_scaled/features.npz)
+  names+=(crossjepa_6_view)
+fi
+
+if [ "$#" -gt 0 ]; then
+  features=("$1")
+  names=("${2:-crossjepa_6_view}")
+fi
+
+if [ "${#features[@]}" -eq 0 ]; then
+  echo "No feature artifacts found. Run scripts/method.sh or pass a feature .npz path." >&2
+  exit 1
+fi
+
+python -m eval.evaluate_features --features "${features[@]}" --names "${names[@]}" --output scoring/scores.json

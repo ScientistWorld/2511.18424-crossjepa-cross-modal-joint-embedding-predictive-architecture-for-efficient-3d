@@ -10,5 +10,10 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.train_crossjepa \
+  --epochs "${CROSSJEPA_EPOCHS:-20}" \
+  --batch-size "${CROSSJEPA_BATCH_SIZE:-32}" \
+  --views-per-sample "${CROSSJEPA_VIEWS:-6}" \
+  --output "${CROSSJEPA_OUTPUT:-checkpoints/crossjepa_scaled}"
+
+bash scripts/evaluate.sh

@@ -1,5 +1,6 @@
 # Large files — do not commit (applies everywhere, including tmp/)
 checkpoints/
+!checkpoints/.gitkeep
 *.pt
 *.pth
 *.ckpt
@@ -70,6 +71,7 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+!logs/.gitkeep
 .venv/
 venv/
 env/
@@ -80,6 +82,7 @@ shared/
 
 # Credentials — never commit
 .git-credentials
+.git-shims/
 .env
 .envrc
 .claude/
@@ -227,6 +230,7 @@ core.*
 environment/overlay.img
 jobs/
 tmp/
+!tmp/.gitkeep
 protocol.md
 *.egg-info
 core.[0-9]*

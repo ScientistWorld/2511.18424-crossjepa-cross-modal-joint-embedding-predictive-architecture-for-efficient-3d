@@ -7,17 +7,15 @@
 # This script should be idempotent — safe to run multiple times.
 # It should skip files that already exist.
 #
-# Estimated total download size: ~0.73 GB for default point-cloud data +
-# DINOv2 ViT-B/14 checkpoint. The optional original ModelNet40 mesh archive is
-# ~1.90 GB compressed.
-# Estimated disk usage after extraction: ~1.1 GB for the HDF5 point-cloud data.
+# Estimated total download size: ~0.10 GB for the default reproduction teacher.
+# Optional paper-scale data/model downloads add ~0.78 GB for ModelNet40 HDF5 and
+# DINOv2 ViT-B/14, plus ~1.90 GB for original ModelNet40 meshes.
+# Estimated disk usage after extraction: ~0.10 GB default; ~1.2 GB with optional
+# HDF5 point-cloud data extracted.
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This portability script downloads to workspace-local paths under data/downloads/.
+# The compute jobs have no internet, so run this before submitting jobs on a
+# fresh clone.
 
 set -euo pipefail
 
@@ -46,21 +44,30 @@ extract_zip_once() {
   unzip -q "$archive" -d "$dest_dir"
 }
 
-# ModelNet40 point clouds in PointNet HDF5 format, 2048 points per shape.
+# Default scaled reproduction teacher checkpoint.
+download \
+  "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" \
+  "data/downloads/resnet50-11ad3fa6.pth"
+
+# Optional ModelNet40 point clouds in PointNet HDF5 format, 2048 points per shape.
 # The Stanford/ShapeNet canonical URL timed out during verification from this
 # environment; this Hugging Face mirror was verified with curl -I.
-download \
-  "https://huggingface.co/datasets/Msun/modelnet40/resolve/main/modelnet40_ply_hdf5_2048.zip" \
-  "data/downloads/modelnet40_ply_hdf5_2048.zip"
-extract_zip_once \
-  "data/downloads/modelnet40_ply_hdf5_2048.zip" \
-  "data/downloads/modelnet40_ply_hdf5_2048/train_files.txt" \
-  "data/downloads"
+if [ "${DOWNLOAD_MODELNET40_H5:-0}" = "1" ]; then
+  download \
+    "https://huggingface.co/datasets/Msun/modelnet40/resolve/main/modelnet40_ply_hdf5_2048.zip" \
+    "data/downloads/modelnet40_ply_hdf5_2048.zip"
+  extract_zip_once \
+    "data/downloads/modelnet40_ply_hdf5_2048.zip" \
+    "data/downloads/modelnet40_ply_hdf5_2048/train_files.txt" \
+    "data/downloads"
+fi
 
-# Frozen image teacher used by CrossJEPA: DINOv2 ViT-B/14 pretrained weights.
-download \
-  "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth" \
-  "checkpoints/dinov2/dinov2_vitb14_pretrain.pth"
+# Optional paper-matching frozen image teacher: DINOv2 ViT-B/14 pretrained weights.
+if [ "${DOWNLOAD_DINOV2:-0}" = "1" ]; then
+  download \
+    "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth" \
+    "data/downloads/dinov2_vitb14_pretrain.pth"
+fi
 
 # Optional original ModelNet40 mesh archive. Set DOWNLOAD_MODELNET40_MESHES=1
 # when meshes are needed for custom point sampling or rendering.

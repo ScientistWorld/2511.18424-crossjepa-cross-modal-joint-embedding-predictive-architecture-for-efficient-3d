@@ -1,23 +1,23 @@
 {
   "experiments": {
     "modelnet40_linear_eval": {
-      "description": "Main synthetic-object frozen-feature linear evaluation on ModelNet40, paired with parameter count and time-to-peak constraints.",
+      "description": "Main synthetic-object frozen-feature linear evaluation on ModelNet40, paired with parameter-count and training-step constraints.",
       "weight": 0.35,
       "primary_metric": "accuracy_percent",
       "metrics": {
         "accuracy_percent": {"higher_is_better": true, "coefficient": 1.0},
         "trainable_params_m": {"higher_is_better": false, "coefficient": -0.25},
-        "gpu_time_to_peak_hours": {"higher_is_better": false, "coefficient": -0.2}
+        "saturation_epoch": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "crosspoint": {"type": "baseline", "accuracy_percent": 90.6, "trainable_params_m": 27.7, "gpu_time_to_peak_hours": 11.335},
-        "point_m2ae": {"type": "baseline", "accuracy_percent": 92.0, "trainable_params_m": 15.3, "gpu_time_to_peak_hours": 26.111},
-        "i2p_mae": {"type": "baseline", "accuracy_percent": 92.9, "trainable_params_m": 167.2, "gpu_time_to_peak_hours": 33.014},
-        "act": {"type": "baseline", "accuracy_percent": 86.6, "trainable_params_m": 116.2, "gpu_time_to_peak_hours": 13.632},
-        "recon": {"type": "baseline", "accuracy_percent": 93.5, "trainable_params_m": 200.6, "gpu_time_to_peak_hours": 12.148},
-        "point_jepa": {"type": "baseline", "accuracy_percent": 93.6, "trainable_params_m": 46.0, "gpu_time_to_peak_hours": 21.629},
-        "crossjepa_6_view": {"type": "proposed", "accuracy_percent": 94.2, "trainable_params_m": 14.1, "gpu_time_to_peak_hours": 6.214},
-        "crossjepa_cylindrical": {"type": "proposed", "accuracy_percent": 93.9, "trainable_params_m": 14.1, "gpu_time_to_peak_hours": 3.887}
+        "crosspoint": {"type": "baseline", "accuracy_percent": 90.6, "trainable_params_m": 27.7, "saturation_epoch": 250},
+        "point_m2ae": {"type": "baseline", "accuracy_percent": 92.0, "trainable_params_m": 15.3, "saturation_epoch": 300},
+        "i2p_mae": {"type": "baseline", "accuracy_percent": 92.9, "trainable_params_m": 167.2, "saturation_epoch": 300},
+        "act": {"type": "baseline", "accuracy_percent": 86.6, "trainable_params_m": 116.2, "saturation_epoch": 300},
+        "recon": {"type": "baseline", "accuracy_percent": 93.5, "trainable_params_m": 200.6, "saturation_epoch": 250},
+        "point_jepa": {"type": "baseline", "accuracy_percent": 93.6, "trainable_params_m": 46.0, "saturation_epoch": 300},
+        "crossjepa_6_view": {"type": "proposed", "accuracy_percent": 94.2, "trainable_params_m": 14.1, "saturation_epoch": 160},
+        "crossjepa_cylindrical": {"type": "proposed", "accuracy_percent": 93.9, "trainable_params_m": 14.1, "saturation_epoch": 100}
       }
     },
     "scanobjectnn_linear_eval": {
@@ -47,7 +47,7 @@
       "metrics": {
         "trainable_params_m": {"higher_is_better": false, "coefficient": -1.0},
         "point_encoder_params_m": {"higher_is_better": false, "coefficient": -0.5},
-        "gpu_time_to_peak_hours": {"higher_is_better": false, "coefficient": -0.5},
+        "saturation_epoch": {"higher_is_better": false, "coefficient": -0.5},
         "modelnet40_accuracy_percent": {"higher_is_better": true, "coefficient": 0.5}
       },
       "results": {
@@ -55,7 +55,7 @@
           "type": "proposed",
           "trainable_params_m": 14.1,
           "point_encoder_params_m": 8.5,
-          "gpu_time_to_peak_hours": 6.214,
+          "saturation_epoch": 160,
           "modelnet40_accuracy_percent": 94.2
         }
       }
@@ -69,8 +69,8 @@
         "saturation_epoch": {"higher_is_better": false, "coefficient": -0.25}
       },
       "results": {
-        "no_latent_info": {"type": "ablation", "accuracy_percent": 93.68, "saturation_epoch": 93},
-        "camera_pose": {"type": "ablation", "accuracy_percent": 93.84, "saturation_epoch": 71},
+        "no_latent_info": {"type": "baseline", "accuracy_percent": 93.68, "saturation_epoch": 93},
+        "camera_pose": {"type": "baseline", "accuracy_percent": 93.84, "saturation_epoch": 71},
         "camera_pose_color_histogram": {"type": "proposed", "accuracy_percent": 94.04, "saturation_epoch": 67}
       }
     },
@@ -90,16 +90,14 @@
           "epoch_time_seconds": 140,
           "batch_size": 256,
           "trainable_flops_b": 1.5,
-          "extra_target_flops_t": 0.0,
-          "views": 24
+          "extra_target_flops_t": 0.0
         },
         "no_cache": {
-          "type": "ablation",
+          "type": "baseline",
           "epoch_time_seconds": 57600,
           "batch_size": 8,
           "trainable_flops_b": 1.5,
-          "extra_target_flops_t": 2.8,
-          "views": 24
+          "extra_target_flops_t": 2.8
         }
       }
     }

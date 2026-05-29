@@ -2,20 +2,9 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
-
-## Stop Justification
-- Completed at milestone `none`.
+### [2026-05-29 03:55] - none
+- Read the CrossJEPA paper and extracted the core method: point encoder plus pose-conditioned predictor trained to match cached frozen image-view embeddings with Smooth L1 loss.
+- Implemented a scaled CrossJEPA reproduction on a procedural CAD-like point-cloud benchmark, preserving the paper's P2I JEPA computation while reducing dataset/model scale for the first job.
+- Added evaluation through frozen point features and linear SVM probing, with parameter-count and epoch-count constraints.
