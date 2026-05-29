@@ -3,9 +3,9 @@
     "modelnet40_linear_eval": {
       "results": {
         "crossjepa_6_view": {
-          "accuracy_percent": 38.81685575364668,
+          "accuracy_percent": 60.21069692058347,
           "trainable_params_m": 1.741696,
-          "saturation_epoch": 12.0
+          "saturation_epoch": 60.0
         },
         "random_encoder": {
           "accuracy_percent": 3.079416531604538,
@@ -19,8 +19,8 @@
         "crossjepa": {
           "trainable_params_m": 1.741696,
           "point_encoder_params_m": 0.822784,
-          "saturation_epoch": 12.0,
-          "modelnet40_accuracy_percent": 38.81685575364668
+          "saturation_epoch": 60.0,
+          "modelnet40_accuracy_percent": 60.21069692058347
         }
       }
     }
