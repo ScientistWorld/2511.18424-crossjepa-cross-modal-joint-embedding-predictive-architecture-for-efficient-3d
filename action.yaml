@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Run a seeded 20-epoch ModelNet40 DINOv2-target CrossJEPA follow-up at lower learning rate from the completed target cache."
+notes: "Run a seeded 40-epoch ModelNet40 DINOv2-target CrossJEPA follow-up at the successful lower learning rate from the completed target cache."

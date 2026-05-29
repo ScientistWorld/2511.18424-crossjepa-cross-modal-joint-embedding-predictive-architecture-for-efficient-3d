@@ -23,5 +23,10 @@
 - Kept the milestone at `core_claim_plus` based on the verified ModelNet40 ResNet-target artifact and the shorter DINOv2-target artifact above random.
 - Added deterministic seeding for training and prepared a lower-learning-rate 20-epoch DINOv2 follow-up from the completed target cache.
 
+### [2026-05-29 06:15] - core_claim_plus
+- Reviewed job `a542c399-83c`: the seeded lower-learning-rate DINOv2-target follow-up reached 61.91% ModelNet40 linear accuracy, versus 3.08% random features.
+- This is the best packaged result so far and uses the paper-matching DINOv2 ViT-B/14 teacher path rather than the ResNet substitute.
+- Prepared a separate 40-epoch follow-up with the same seed and learning rate to test whether the improved configuration scales without collapse.
+
 ## Stop Justification
 - Not stopped. Continuing beyond the verified `core_claim_plus` result by testing the paper's DINOv2 teacher.

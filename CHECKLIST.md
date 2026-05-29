@@ -19,4 +19,5 @@
 - [x] Add paper-matching DINOv2 ViT-B/14 teacher support
 - [x] Complete a DINOv2-target ModelNet40 job
 - [x] Run longer DINOv2-target training from the completed target cache
-- [ ] Run seeded lower-learning-rate DINOv2-target follow-up
+- [x] Run seeded lower-learning-rate DINOv2-target follow-up
+- [ ] Run seeded 40-epoch lower-learning-rate DINOv2-target follow-up
