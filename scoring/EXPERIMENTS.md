@@ -4,7 +4,7 @@
 
 Tests whether the produced frozen 3D representation separates object categories well under a linear classifier. The current minimum reproduction uses a procedural CAD-like substitute, while the next expansion uses ModelNet40 HDF5 with the same artifact format expected for the standard benchmark.
 
-When a trivial input-independent random-feature artifact is present, this same experiment reports it beside the learned representation. The purpose is to show that the benchmark is not solved by label balance or evaluator leakage alone.
+When a trivial input-independent random-feature artifact is present, this same experiment reports it beside the learned representation. The current scaled reproduction entries are underscore-prefixed so the validator does not confuse reduced-scale ResNet-target runs with the paper's full DINOv2 CrossJEPA numbers.
 
 ## pretraining_efficiency
 

@@ -31,20 +31,20 @@ names=()
 
 if [ -f checkpoints/crossjepa_modelnet40/features.npz ]; then
   features+=(checkpoints/crossjepa_modelnet40/features.npz)
-  names+=(crossjepa_6_view)
+  names+=(_crossjepa_scaled_resnet)
 elif [ -f checkpoints/crossjepa_scaled/features.npz ]; then
   features+=(checkpoints/crossjepa_scaled/features.npz)
-  names+=(crossjepa_6_view)
+  names+=(_crossjepa_scaled_resnet)
 fi
 
 if [ -f checkpoints/random_encoder/features.npz ]; then
   features+=(checkpoints/random_encoder/features.npz)
-  names+=(random_encoder)
+  names+=(_random_encoder_input_independent)
 fi
 
 if [ "$#" -gt 0 ]; then
   features=("$1")
-  names=("${2:-crossjepa_6_view}")
+  names=("${2:-_crossjepa_scaled_resnet}")
 fi
 
 if [ "${#features[@]}" -eq 0 ]; then

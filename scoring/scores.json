@@ -2,12 +2,12 @@
   "experiments": {
     "modelnet40_linear_eval": {
       "results": {
-        "crossjepa_6_view": {
+        "_crossjepa_scaled_resnet": {
           "accuracy_percent": 38.81685575364668,
           "trainable_params_m": 1.741696,
           "saturation_epoch": 12.0
         },
-        "random_encoder": {
+        "_random_encoder_input_independent": {
           "accuracy_percent": 3.079416531604538,
           "trainable_params_m": 0.0,
           "saturation_epoch": 0.0
@@ -16,7 +16,7 @@
     },
     "pretraining_efficiency": {
       "results": {
-        "crossjepa": {
+        "_crossjepa_scaled_resnet": {
           "trainable_params_m": 1.741696,
           "point_encoder_params_m": 0.822784,
           "saturation_epoch": 12.0,
