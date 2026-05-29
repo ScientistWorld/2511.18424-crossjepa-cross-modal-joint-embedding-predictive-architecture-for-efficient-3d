@@ -31,4 +31,4 @@ action: done
 gpus: 1
 test: false
 milestone: none
-notes: "Filled owned briefing and scoring reference documentation for CrossJEPA; no job submitted."
+notes: "Documented verified ModelNet40 and DINOv2 ViT-B/14 data sources and updated the idempotent download script; no job submitted."
