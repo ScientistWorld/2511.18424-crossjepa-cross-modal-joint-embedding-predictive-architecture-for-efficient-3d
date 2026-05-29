@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run post-hoc evaluate_train.sh and evaluate_test.sh over existing checkpoints/features.npz to populate split scores."
+notes: "Re-run split scoring after removing underscore-prefixed method IDs so train/test method-score differentiation is validated."

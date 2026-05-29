@@ -19,7 +19,7 @@ SPLIT_SEED = 251118424
 def artifact_name(path: Path) -> str:
     parent = path.parent.name if path.name == "features.npz" else path.stem
     name = re.sub(r"[^A-Za-z0-9_.-]+", "_", parent).strip("_")
-    return f"_{name or 'method'}"
+    return name or "method"
 
 
 def discover_feature_files(root: Path) -> tuple[list[str], list[str]]:
