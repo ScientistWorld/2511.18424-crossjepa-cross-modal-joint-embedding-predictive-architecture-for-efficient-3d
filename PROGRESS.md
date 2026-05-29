@@ -18,7 +18,9 @@
 - Scaled CrossJEPA, 6 views/sample, 12 epochs: 67.92% frozen-feature linear SVM accuracy, versus 15.00% for random features. This is the minimum scaled `core_claim` reproduction.
 - GPU job `46083942-ad7` completed successfully on ModelNet40 HDF5.
 - ModelNet40, 6 views/sample, 12 epochs: 38.82% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. This expands the reproduction to `core_claim_plus`.
-- GPU job `db6e2987-aa3` completed successfully as a 60-epoch ModelNet40 follow-up, but the logged evaluator output dropped to 4.05% versus 3.08% random. The packaged `scores.json` therefore keeps the best verified ModelNet40 result from job `46083942-ad7`.
+- GPU job `db6e2987-aa3` completed successfully as an intermediate 60-epoch ModelNet40 follow-up, but the logged evaluator output dropped to 4.05% versus 3.08% random, so it was not used as the packaged score.
+- GPU job `6ddd1c30-2f7` completed successfully after the failed longer follow-up and produced the current best ModelNet40 artifact.
+- ModelNet40, 6 views/sample, 60 epochs: 60.21% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. `scoring/scores.json` has been updated to this evaluated artifact.
 
 ## Deviations From Paper
 
@@ -31,7 +33,7 @@
 ## What Remains
 
 - Higher milestones require a completed DINOv2 teacher run, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
-- The final reusable environment is packaged around the best verified ModelNet40 reproduction: 12 epochs, 6 rendered views, 1.742M trainable pretraining parameters, 0.823M point-encoder parameters, and 38.82% linear accuracy versus 3.08% random.
+- The final reusable environment is currently packaged around the best verified ModelNet40 reproduction: 60 epochs, 6 rendered views, 1.742M trainable pretraining parameters, 0.823M point-encoder parameters, and 60.21% linear accuracy versus 3.08% random.
 
 ## Issues Encountered
 
@@ -43,3 +45,5 @@
 - The 60-epoch ModelNet40 run reduced the evaluation score despite lower target-prediction loss, suggesting overfitting or representation collapse under the small ResNet-target configuration. This is documented rather than used as the final score.
 - Continuation audit found that `scripts/run.sh` defaulted to ModelNet40 HDF5 while `scripts/download.sh` only downloaded that dataset behind an opt-in flag. This has been fixed: the default downloader now fetches the required ModelNet40 HDF5 archive, while allowing `DOWNLOAD_MODELNET40_H5=0` only for synthetic smoke tests.
 - Direct host-side evaluation could not be rerun in this shell because the login-node `python` is a Node shim without NumPy and `apptainer` is not on `PATH`; previous compute jobs used the packaged container/overlay successfully, and shell syntax checks for all scripts pass.
+- Continuation audit found one protocol mismatch in the cache-ablation reference: wall-clock epoch time was listed as a scoring metric. It has been replaced with hardware-independent batch-size and FLOP constraints.
+- Continuation audit also clarified scoring scope: `TARGETS.md` and `EXPERIMENTS.md` now document only experiments present in `scores.json`, with ScanObjectNN and ablations marked as reference-only future extensions until measured artifacts exist.

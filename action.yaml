@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run ModelNet40 CrossJEPA with the paper-matching frozen DINOv2 ViT-B/14 teacher, caching DINO target embeddings, training the scaled P2I JEPA model, evaluating frozen features, and validating scores."
+notes: "Continuation audit restored core_claim_plus and fixed scoring docs. Submit the ModelNet40 DINOv2 ViT-B/14 CrossJEPA run to push beyond the ResNet-target reproduction."

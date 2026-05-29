@@ -9,5 +9,10 @@
 - Existing completed jobs show ModelNet40 HDF5 frozen-feature linear accuracy of 38.82% versus 3.08% for input-independent random features.
 - Added a paper-matching DINOv2 ViT-B/14 frozen teacher path and prepared a follow-up job; DINO results are not claimed until that job completes.
 
+### [2026-05-29 05:05] - core_claim_plus
+- Continuation audit restored `core_claim_plus`: the method implements the paper's point-to-image JEPA computation rather than a surrogate, and the evaluator reads saved feature artifacts independently from `method/`.
+- Confirmed the current ModelNet40 feature artifact is the later 60-epoch ResNet-target run and updated `scoring/scores.json` to the evaluator-reported 60.21% accuracy versus 3.08% random.
+- Fixed a scoring-reference protocol issue by removing wall-clock cache-ablation scoring in favor of machine-independent batch-size and FLOP metrics.
+
 ## Stop Justification
 - Not stopped. Continuing beyond the verified `core_claim_plus` result by testing the paper's DINOv2 teacher.

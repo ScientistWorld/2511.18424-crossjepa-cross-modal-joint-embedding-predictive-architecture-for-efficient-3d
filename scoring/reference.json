@@ -76,26 +76,23 @@
       }
     },
     "target_embedding_cache_ablation": {
-      "description": "Ablation measuring the efficiency benefit of precomputed frozen target embeddings versus online target computation.",
+      "description": "Ablation measuring the efficiency benefit of precomputed frozen target embeddings versus online target computation, expressed with hardware-independent batch-size and FLOP constraints.",
       "weight": 0.1,
-      "primary_metric": "epoch_time_seconds",
+      "primary_metric": "extra_target_flops_t",
       "metrics": {
-        "epoch_time_seconds": {"higher_is_better": false, "coefficient": -1.0},
         "batch_size": {"higher_is_better": true, "coefficient": 0.2},
         "trainable_flops_b": {"higher_is_better": false, "coefficient": -0.2},
-        "extra_target_flops_t": {"higher_is_better": false, "coefficient": -0.4}
+        "extra_target_flops_t": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
         "with_cache": {
           "type": "proposed",
-          "epoch_time_seconds": 140,
           "batch_size": 256,
           "trainable_flops_b": 1.5,
           "extra_target_flops_t": 0.0
         },
         "no_cache": {
           "type": "baseline",
-          "epoch_time_seconds": 57600,
           "batch_size": 8,
           "trainable_flops_b": 1.5,
           "extra_target_flops_t": 2.8
