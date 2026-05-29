@@ -3,13 +3,13 @@
     "modelnet40_linear_eval": {
       "results": {
         "crossjepa_6_view": {
-          "accuracy_percent": 67.08333333333333,
-          "trainable_params_m": 3.248288,
-          "saturation_epoch": 60.0
+          "accuracy_percent": 67.91666666666667,
+          "trainable_params_m": 1.741696,
+          "saturation_epoch": 12.0
         },
         "random_encoder": {
-          "accuracy_percent": 72.5,
-          "trainable_params_m": 1.5912,
+          "accuracy_percent": 15.0,
+          "trainable_params_m": 0.0,
           "saturation_epoch": 0.0
         }
       }
@@ -17,10 +17,10 @@
     "pretraining_efficiency": {
       "results": {
         "crossjepa": {
-          "trainable_params_m": 3.248288,
-          "point_encoder_params_m": 1.5912,
-          "saturation_epoch": 60.0,
-          "modelnet40_accuracy_percent": 67.08333333333333
+          "trainable_params_m": 1.741696,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 12.0,
+          "modelnet40_accuracy_percent": 67.91666666666667
         }
       }
     }
