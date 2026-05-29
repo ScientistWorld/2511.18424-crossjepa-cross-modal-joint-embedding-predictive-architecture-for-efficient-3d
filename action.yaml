@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: true
-milestone: method_runs
-notes: "Rerun the best scaled 12-epoch CrossJEPA configuration against an input-independent random-feature baseline, evaluate both artifacts, and validate whether the scaled core claim is supported."
+test: false
+milestone: core_claim
+notes: "Run the CrossJEPA pipeline on the downloaded ModelNet40 HDF5 split with a dataset-specific frozen-view target cache, then evaluate against input-independent random features for a core_claim_plus expansion."
