@@ -192,6 +192,45 @@ Use the standard ModelNet40 and ScanObjectNN OBJ-BG classification benchmarks. S
 
 </details>
 
+### Iteration 4: gpt-5.5 (designer_stage_1)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 11 total (10 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 04:55] - core_claim_plus
+- Verified the existing scaled CrossJEPA implementation and separated evaluator.
+- Existing completed jobs show ModelNet40 HDF5 frozen-feature linear accuracy of 38.82% versus 3.08% for input-independent random features.
+- Added a paper-matching DINOv2 ViT-B/14 frozen teacher path and prepared a follow-up job; DINO results are not claimed until that job completes.
+
+### [2026-05-29 05:05] - core_claim_plus
+- Continuation audit restored `core_claim_plus`: the method implements the paper's point-to-image JEPA computation rather than a surrogate, and the evaluator reads saved feature artifacts independently from `method/`.
+- Confirmed the current ModelNet40 feature artifact is the later 60-epoch ResNet-target run and updated `scoring/scores.json` to the evaluator-reported 60.21% accuracy versus 3.08% random.
+- Fixed a scoring-reference protocol issue by removing wall-clock cache-ablation scoring in favor of machine-independent batch-size and FLOP metrics.
+
+### [2026-05-29 05:42] - core_claim_plus
+- Completed the paper-matching DINOv2 ViT-B/14 target path on ModelNet40: 45.54% frozen-feature linear accuracy versus 3.08% random after 12 epochs.
+- Updated the runner for a cached-target 60-epoch DINOv2 follow-up and made the evaluator report all available CrossJEPA artifacts rather than only the first matching run.
+
+### [2026-05-29 06:05] - core_claim_plus
+- Reviewed job `6c3e2ebe-b8f`: the 60-epoch DINOv2-target follow-up completed but collapsed to 4.05% linear accuracy, close to the 3.08% random-feature baseline.
+- Kept the milestone at `core_claim_plus` based on the verified ModelNet40 ResNet-target artifact and the shorter DINOv2-target artifact above random.
+- Added deterministic seeding for training and prepared a lower-learning-rate 20-epoch DINOv2 follow-up from the completed target cache.
+
+### [2026-05-29 06:15] - core_claim_plus
+- Reviewed job `a542c399-83c`: the seeded lower-learning-rate DINOv2-target follow-up reached 61.91% ModelNet40 linear accuracy, versus 3.08% random features.
+- This is the best packaged result so far and uses the paper-matching DINOv2 ViT-B/14 teacher path rather than the ResNet substitute.
+- Prepared a separate 40-epoch follow-up with the same seed and learning rate to test whether the improved configuration scales without collapse.
+
+### [2026-05-29 06:30] - core_claim_plus
+- Reviewed job `257a38f1-e78`: the 40-epoch seeded lower-learning-rate DINOv2-target follow-up completed cleanly and reached 63.78% ModelNet40 linear accuracy, versus 3.08% random features.
+- The final packaged result uses the paper-matching DINOv2 ViT-B/14 target path, cached frozen targets, the paper's CrossJEPA latent prediction computation, and reduced-scale point/predictor networks.
+- `validate.py --compare` passed in the job, including scoring JSON validation, import separation, eval-output checks, and shared-path checks.
+
+</details>
+
 
 ---
 
