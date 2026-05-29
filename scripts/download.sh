@@ -7,11 +7,12 @@
 # This script should be idempotent — safe to run multiple times.
 # It should skip files that already exist.
 #
-# Estimated total download size: ~0.10 GB for the default reproduction teacher.
-# Optional paper-scale data/model downloads add ~0.78 GB for ModelNet40 HDF5 and
-# DINOv2 ViT-B/14, plus ~1.90 GB for original ModelNet40 meshes.
-# Estimated disk usage after extraction: ~0.10 GB default; ~1.2 GB with optional
-# HDF5 point-cloud data extracted.
+# Estimated total download size: ~0.53 GB for the default reproduction
+# (ResNet-50 teacher checkpoint plus ModelNet40 HDF5 point clouds).
+# Optional paper-scale downloads add ~0.33 GB for DINOv2 ViT-B/14 and ~1.90 GB
+# for original ModelNet40 meshes.
+# Estimated disk usage after extraction: ~1.1 GB default, excluding generated
+# target-embedding caches created by the method job.
 #
 # This portability script downloads to workspace-local paths under data/downloads/.
 # The compute jobs have no internet, so run this before submitting jobs on a
@@ -49,10 +50,11 @@ download \
   "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" \
   "data/downloads/resnet50-11ad3fa6.pth"
 
-# Optional ModelNet40 point clouds in PointNet HDF5 format, 2048 points per shape.
-# The Stanford/ShapeNet canonical URL timed out during verification from this
-# environment; this Hugging Face mirror was verified with curl -I.
-if [ "${DOWNLOAD_MODELNET40_H5:-0}" = "1" ]; then
+# Required for the packaged ModelNet40 reproduction: PointNet HDF5 format,
+# 2048 points per shape. The Stanford/ShapeNet canonical URL timed out during
+# verification from this environment; this Hugging Face mirror was verified
+# with curl -I. Set DOWNLOAD_MODELNET40_H5=0 only for synthetic smoke tests.
+if [ "${DOWNLOAD_MODELNET40_H5:-1}" = "1" ]; then
   download \
     "https://huggingface.co/datasets/Msun/modelnet40/resolve/main/modelnet40_ply_hdf5_2048.zip" \
     "data/downloads/modelnet40_ply_hdf5_2048.zip"

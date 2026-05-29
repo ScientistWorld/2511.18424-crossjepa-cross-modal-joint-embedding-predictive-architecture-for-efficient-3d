@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaged CrossJEPA reproduction. Best verified ModelNet40 run reaches 38.82% linear accuracy versus 3.08% random features, with parameter-count and epoch-count constraints recorded."
+notes: "Continuation audit restored core_claim_plus. Fixed scripts/download.sh so the packaged default ModelNet40 run has its required dataset fetched by default; prior verified ModelNet40 result remains 38.82% versus 3.08% random features."

@@ -5,6 +5,7 @@
 - Paper analysis and briefing/scoring references are filled in for CrossJEPA.
 - The method code implements the paper's actual training computation at reduced scale: fixed multi-view point renderings, cached frozen image-teacher targets, a trainable point transformer encoder, a pose-conditioned predictor, and Smooth L1 latent prediction loss.
 - Evaluation is separated from `method/` and reads feature artifacts from `checkpoints/<run>/features.npz`.
+- Continuation audit on 2026-05-29 confirmed that the implementation is not a surrogate: the code contains the paper's point-to-image JEPA target-prediction computation, uses cached frozen image-view embeddings, and evaluates saved frozen point features independently from `method/`.
 
 ## Results Achieved
 
@@ -38,3 +39,5 @@
 - The second run showed that an untrained point transformer is not an acceptable trivial baseline on this synthetic data, because it preserves enough geometry for a linear probe to exceed the learned representation.
 - The corrected random-feature baseline is now near chance, so the scaled benchmark distinguishes the learned method from a trivial artifact.
 - The 60-epoch ModelNet40 run reduced the evaluation score despite lower target-prediction loss, suggesting overfitting or representation collapse under the small ResNet-target configuration. This is documented rather than used as the final score.
+- Continuation audit found that `scripts/run.sh` defaulted to ModelNet40 HDF5 while `scripts/download.sh` only downloaded that dataset behind an opt-in flag. This has been fixed: the default downloader now fetches the required ModelNet40 HDF5 archive, while allowing `DOWNLOAD_MODELNET40_H5=0` only for synthetic smoke tests.
+- Direct host-side evaluation could not be rerun in this shell because the login-node `python` is a Node shim without NumPy and `apptainer` is not on `PATH`; previous compute jobs used the packaged container/overlay successfully, and shell syntax checks for all scripts pass.
