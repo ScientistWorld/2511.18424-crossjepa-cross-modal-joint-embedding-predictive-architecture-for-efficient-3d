@@ -53,10 +53,10 @@ def main():
         for name, vals in results.items()
     }
     eff_results = {}
-    crossjepa_name = next((name for name in results if "crossjepa" in name), None)
-    if crossjepa_name:
-        vals = results[crossjepa_name]
-        eff_results[crossjepa_name] = {
+    for name, vals in results.items():
+        if "crossjepa" not in name:
+            continue
+        eff_results[name] = {
             "trainable_params_m": vals["trainable_params_m"],
             "point_encoder_params_m": vals["point_encoder_params_m"],
             "saturation_epoch": vals["saturation_epoch"],

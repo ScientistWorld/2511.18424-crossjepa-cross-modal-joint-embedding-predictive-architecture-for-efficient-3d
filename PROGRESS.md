@@ -21,18 +21,19 @@
 - GPU job `db6e2987-aa3` completed successfully as an intermediate 60-epoch ModelNet40 follow-up, but the logged evaluator output dropped to 4.05% versus 3.08% random, so it was not used as the packaged score.
 - GPU job `6ddd1c30-2f7` completed successfully after the failed longer follow-up and produced the current best ModelNet40 artifact.
 - ModelNet40, 6 views/sample, 60 epochs: 60.21% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. `scoring/scores.json` has been updated to this evaluated artifact.
+- GPU job `90390fe4-be2` completed successfully with the paper-matching DINOv2 ViT-B/14 target path.
+- ModelNet40 with DINOv2 targets, 6 views/sample, 12 epochs: 45.54% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. The DINOv2 run validates the paper-matching teacher path but underperforms the longer ResNet-target artifact at this training budget.
 
 ## Deviations From Paper
 
-- The paper pretrains on ShapeNet plus Objaverse-XL with DINOv2 ViT-B/14 targets. The first runnable reproduction uses a small procedural CAD-like substitute and a ResNet-50 frozen image teacher checkpoint to fit the initial smoke job and avoid large downloads. The algorithmic procedure is unchanged: predict frozen 2D view embeddings from 3D point features conditioned on view pose.
+- The paper pretrains on ShapeNet plus Objaverse-XL with DINOv2 ViT-B/14 targets. The first runnable reproduction used a small procedural CAD-like substitute and a ResNet-50 frozen image teacher checkpoint to fit the initial smoke job and avoid large downloads. The current ModelNet40 path now also runs the paper-matching DINOv2 ViT-B/14 teacher. The algorithmic procedure is unchanged: predict frozen 2D view embeddings from 3D point features conditioned on view pose.
 - The point encoder and predictor depths are reduced from the paper's 18-layer encoder and 12-layer predictor to a smaller transformer configuration for the first job.
 - The current `core_claim` result is on a procedural CAD-like substitute. ModelNet40 HDF5 support has been added and the verified mirror has been downloaded to `data/downloads/` for the next expansion.
-- The ModelNet40 expansion still uses ResNet-50 target embeddings instead of the paper's DINOv2 ViT-B/14 target. This is a resource/implementation deviation, not an algorithmic replacement: the P2I JEPA target-prediction computation is unchanged.
-- As of 2026-05-29 04:55, DINOv2 support is implemented and a compute job is being submitted to build cached DINO targets and run the same ModelNet40 protocol. No DINOv2 score is reported yet.
+- The best-scoring packaged ModelNet40 artifact still uses ResNet-50 target embeddings, while the paper-matching DINOv2 target run is currently shorter and lower scoring. This is tracked explicitly in `scores.json` through underscore-prefixed reduced-scale method names.
 
 ## What Remains
 
-- Higher milestones require a completed DINOv2 teacher run, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
+- Higher milestones require improving the DINOv2-target run, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
 - The final reusable environment is currently packaged around the best verified ModelNet40 reproduction: 60 epochs, 6 rendered views, 1.742M trainable pretraining parameters, 0.823M point-encoder parameters, and 60.21% linear accuracy versus 3.08% random.
 
 ## Issues Encountered
@@ -47,3 +48,4 @@
 - Direct host-side evaluation could not be rerun in this shell because the login-node `python` is a Node shim without NumPy and `apptainer` is not on `PATH`; previous compute jobs used the packaged container/overlay successfully, and shell syntax checks for all scripts pass.
 - Continuation audit found one protocol mismatch in the cache-ablation reference: wall-clock epoch time was listed as a scoring metric. It has been replaced with hardware-independent batch-size and FLOP constraints.
 - Continuation audit also clarified scoring scope: `TARGETS.md` and `EXPERIMENTS.md` now document only experiments present in `scores.json`, with ScanObjectNN and ablations marked as reference-only future extensions until measured artifacts exist.
+- A duplicated DINOv2 job (`f9264e2c-451`) was still marked running after the successful DINOv2 job but had no log updates for about 19 minutes. The next submitted run writes to a distinct output directory so it will not collide with the completed 12-epoch artifact.

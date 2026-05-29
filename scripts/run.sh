@@ -13,7 +13,7 @@ set -e
 
 cd /home/user
 
-: "${CROSSJEPA_EPOCHS:=12}"
+: "${CROSSJEPA_EPOCHS:=60}"
 : "${CROSSJEPA_BATCH_SIZE:=32}"
 : "${CROSSJEPA_VIEWS:=6}"
 : "${CROSSJEPA_EMBED_DIM:=128}"
@@ -24,7 +24,7 @@ cd /home/user
 : "${CROSSJEPA_TEACHER_WEIGHTS:=data/downloads/dinov2_vitb14_pretrain.pth}"
 : "${CROSSJEPA_TEACHER_REPO:=data/downloads/dinov2-main}"
 : "${CROSSJEPA_IMAGE_SIZE:=98}"
-: "${CROSSJEPA_OUTPUT:=checkpoints/crossjepa_modelnet40_dinov2}"
+: "${CROSSJEPA_OUTPUT:=checkpoints/crossjepa_modelnet40_dinov2_60ep}"
 
 python -m baseline.random_encoder \
   --data "$CROSSJEPA_DATA" \

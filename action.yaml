@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Continuation audit restored core_claim_plus and fixed scoring docs. Submit the ModelNet40 DINOv2 ViT-B/14 CrossJEPA run to push beyond the ResNet-target reproduction."
+notes: "Run a 60-epoch ModelNet40 CrossJEPA follow-up using the completed DINOv2 ViT-B/14 target cache and a distinct output directory."

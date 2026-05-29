@@ -17,4 +17,5 @@
 - [x] Try longer ModelNet40 training from cached targets
 - [x] Package final reproducible script around the best verified ModelNet40 run
 - [x] Add paper-matching DINOv2 ViT-B/14 teacher support
-- [ ] Complete a DINOv2-target ModelNet40 job
+- [x] Complete a DINOv2-target ModelNet40 job
+- [ ] Run longer DINOv2-target training from the completed target cache

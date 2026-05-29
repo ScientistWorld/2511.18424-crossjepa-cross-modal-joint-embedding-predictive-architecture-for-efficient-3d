@@ -29,10 +29,18 @@ mkdir -p scoring
 features=()
 names=()
 
-if [ -f checkpoints/crossjepa_modelnet40_dinov2/features.npz ]; then
-  features+=(checkpoints/crossjepa_modelnet40_dinov2/features.npz)
-  names+=(_crossjepa_scaled_dinov2)
-elif [ -f checkpoints/crossjepa_modelnet40/features.npz ]; then
+add_artifact() {
+  local feature_path="$1"
+  local run_name="$2"
+  if [ -f "$feature_path" ]; then
+    features+=("$feature_path")
+    names+=("$run_name")
+  fi
+}
+
+add_artifact checkpoints/crossjepa_modelnet40_dinov2_60ep/features.npz _crossjepa_scaled_dinov2_60ep
+add_artifact checkpoints/crossjepa_modelnet40_dinov2/features.npz _crossjepa_scaled_dinov2
+if [ -f checkpoints/crossjepa_modelnet40/features.npz ]; then
   features+=(checkpoints/crossjepa_modelnet40/features.npz)
   names+=(_crossjepa_scaled_resnet)
 elif [ -f checkpoints/crossjepa_scaled/features.npz ]; then

@@ -14,5 +14,9 @@
 - Confirmed the current ModelNet40 feature artifact is the later 60-epoch ResNet-target run and updated `scoring/scores.json` to the evaluator-reported 60.21% accuracy versus 3.08% random.
 - Fixed a scoring-reference protocol issue by removing wall-clock cache-ablation scoring in favor of machine-independent batch-size and FLOP metrics.
 
+### [2026-05-29 05:42] - core_claim_plus
+- Completed the paper-matching DINOv2 ViT-B/14 target path on ModelNet40: 45.54% frozen-feature linear accuracy versus 3.08% random after 12 epochs.
+- Updated the runner for a cached-target 60-epoch DINOv2 follow-up and made the evaluator report all available CrossJEPA artifacts rather than only the first matching run.
+
 ## Stop Justification
 - Not stopped. Continuing beyond the verified `core_claim_plus` result by testing the paper's DINOv2 teacher.
