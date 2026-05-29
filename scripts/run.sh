@@ -13,7 +13,7 @@ set -e
 
 cd /home/user
 
-: "${CROSSJEPA_EPOCHS:=60}"
+: "${CROSSJEPA_EPOCHS:=12}"
 : "${CROSSJEPA_BATCH_SIZE:=32}"
 : "${CROSSJEPA_VIEWS:=6}"
 : "${CROSSJEPA_EMBED_DIM:=128}"

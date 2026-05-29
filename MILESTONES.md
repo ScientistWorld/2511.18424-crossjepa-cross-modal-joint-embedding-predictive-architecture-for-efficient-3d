@@ -29,3 +29,8 @@
 - ModelNet40 HDF5 expansion completed with the same CrossJEPA pipeline and a dataset-specific frozen-view target cache.
 - CrossJEPA reached 38.82% frozen-feature linear accuracy on ModelNet40, versus 3.08% for input-independent random features.
 - The result is far below the paper's 94.2% because this reproduction still uses a small point encoder, ResNet-50 rendered-view targets, and 12 epochs rather than the paper's DINOv2 target and full-scale pretraining, but it reproduces the central effect on a real benchmark split.
+
+### [2026-05-29 05:00] - core_claim_plus
+- A 60-epoch ModelNet40 follow-up ran to completion, but its logged linear-evaluation accuracy was 4.05%, only slightly above the 3.08% random-feature sanity baseline.
+- Kept the final packaged score on the best verified ModelNet40 run, the 12-epoch result at 38.82% versus 3.08% random, because it is the run that supports the real-dataset expansion.
+- Updated `scripts/reproduce.sh` to invoke the complete run script so future reproductions execute the random baseline, CrossJEPA method, evaluator, and validation in one loop.

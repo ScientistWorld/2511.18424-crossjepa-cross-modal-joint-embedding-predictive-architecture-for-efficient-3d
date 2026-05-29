@@ -14,4 +14,5 @@
 - [x] Reach scaled `core_claim`
 - [x] Run ModelNet40 HDF5 expansion
 - [x] Reach `core_claim_plus`
-- [ ] Try longer ModelNet40 training from cached targets
+- [x] Try longer ModelNet40 training from cached targets
+- [x] Package final reproducible script around the best verified ModelNet40 run

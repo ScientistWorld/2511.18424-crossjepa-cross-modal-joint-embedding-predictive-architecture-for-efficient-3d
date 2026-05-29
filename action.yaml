@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Reuse the completed ModelNet40 frozen-view target cache for a 60-epoch CrossJEPA run, then evaluate whether longer training improves the real-dataset core_claim_plus result."
+notes: "Reproduced CrossJEPA core claim at scaled size and expanded to ModelNet40: 38.82% linear accuracy vs 3.08% random, with parameter and epoch constraints tracked and the reusable environment packaged."

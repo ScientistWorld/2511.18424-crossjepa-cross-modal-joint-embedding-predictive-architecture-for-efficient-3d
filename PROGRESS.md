@@ -16,6 +16,7 @@
 - Scaled CrossJEPA, 6 views/sample, 12 epochs: 67.92% frozen-feature linear SVM accuracy, versus 15.00% for random features. This is the minimum scaled `core_claim` reproduction.
 - GPU job `46083942-ad7` completed successfully on ModelNet40 HDF5.
 - ModelNet40, 6 views/sample, 12 epochs: 38.82% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. This expands the reproduction to `core_claim_plus`.
+- GPU job `db6e2987-aa3` completed successfully as a 60-epoch ModelNet40 follow-up, but the logged evaluator output dropped to 4.05% versus 3.08% random. The packaged `scores.json` therefore keeps the best verified ModelNet40 result from job `46083942-ad7`.
 
 ## Deviations From Paper
 
@@ -26,8 +27,8 @@
 
 ## What Remains
 
-- Reuse the completed ModelNet40 target cache for a longer training run; training itself is now cheap compared with target caching.
-- If longer training improves ModelNet40 accuracy, update `scores.json` and the progress notes; otherwise keep the 12-epoch result as the best real-dataset expansion.
+- Higher milestones would require replacing the ResNet-50 target with the paper's DINOv2 target, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
+- The final reusable environment is packaged around the best verified ModelNet40 reproduction: 12 epochs, 6 rendered views, 1.742M trainable pretraining parameters, and 38.82% linear accuracy versus 3.08% random.
 
 ## Issues Encountered
 
@@ -36,3 +37,4 @@
 - The first run was intentionally short and below the paper's accuracy scale; it qualifies as `method_runs`, not yet as `core_claim`.
 - The second run showed that an untrained point transformer is not an acceptable trivial baseline on this synthetic data, because it preserves enough geometry for a linear probe to exceed the learned representation.
 - The corrected random-feature baseline is now near chance, so the scaled benchmark distinguishes the learned method from a trivial artifact.
+- The 60-epoch ModelNet40 run reduced the evaluation score despite lower target-prediction loss, suggesting overfitting or representation collapse under the small ResNet-target configuration. This is documented rather than used as the final score.
