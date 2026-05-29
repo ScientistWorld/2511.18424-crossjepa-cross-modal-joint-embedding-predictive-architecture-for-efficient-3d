@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Smoke-test the scaled CrossJEPA pipeline: build cached frozen view embeddings, train the pose-conditioned P2I JEPA for 12 epochs on the procedural point-cloud benchmark, evaluate frozen features, and validate scores."
+test: false
+milestone: method_runs
+notes: "Run the scaled CrossJEPA reproduction longer with a modestly larger encoder/predictor, include random-encoder sanity features, evaluate both artifacts, and validate the updated scores."
