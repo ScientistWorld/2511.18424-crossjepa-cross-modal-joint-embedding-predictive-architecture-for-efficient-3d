@@ -1,50 +1,31 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: modelnet40_linear_eval
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether the learned 3D representation performs well under the paper's main synthetic-object linear-evaluation benchmark.
+- **Metric**: accuracy_percent (higher is better)
+- **How to run evaluation**: pretrain the representation model, freeze the point encoder, train the standard linear classifier on ModelNet40 features, and report test accuracy together with pretraining efficiency metrics.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+## Primary: scanobjectnn_linear_eval
 
-Three kinds of targets:
+Tests whether the learned representation transfers to real-world scanned objects under the ScanObjectNN OBJ-BG linear-evaluation setting.
+- **Metric**: obj_bg_accuracy_percent (higher is better)
+- **How to run evaluation**: freeze the pretrained point encoder, train the standard linear classifier on ScanObjectNN OBJ-BG features, and report test accuracy with the same point count as the paper.
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+## Constraint: pretraining_efficiency
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+Tests whether accuracy is achieved without exceeding the paper's small-model and single-GPU pretraining-efficiency claim.
+- **Metric**: trainable_params_m (lower is better)
+- **How to run evaluation**: count all learnable pretraining parameters and measure time to peak ModelNet40 linear accuracy on the declared hardware.
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Ablation: latent_conditioning_ablation
 
-Example for a steganography paper:
+Tests whether target-domain conditioning is associated with better representation quality and faster convergence.
+- **Metric**: accuracy_percent (higher is better)
+- **How to run evaluation**: compare linear-evaluation accuracy and saturation epoch across otherwise matched settings that vary only the amount of target-domain conditioning information provided during pretraining.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
+## Ablation: target_embedding_cache_ablation
 
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+Tests whether precomputing frozen target embeddings preserves the objective while reducing training cost.
+- **Metric**: epoch_time_seconds (lower is better)
+- **How to run evaluation**: compare per-epoch time, feasible batch size, and per-sample FLOPs with cached targets versus online target computation under the same target encoder and number of rendered views.

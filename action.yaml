@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: done
 gpus: 1
 test: false
 milestone: none
-notes: ""
+notes: "Filled owned briefing and scoring reference documentation for CrossJEPA; no job submitted."

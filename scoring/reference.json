@@ -1,0 +1,107 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "description": "Main synthetic-object frozen-feature linear evaluation on ModelNet40, paired with parameter count and time-to-peak constraints.",
+      "weight": 0.35,
+      "primary_metric": "accuracy_percent",
+      "metrics": {
+        "accuracy_percent": {"higher_is_better": true, "coefficient": 1.0},
+        "trainable_params_m": {"higher_is_better": false, "coefficient": -0.25},
+        "gpu_time_to_peak_hours": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "crosspoint": {"type": "baseline", "accuracy_percent": 90.6, "trainable_params_m": 27.7, "gpu_time_to_peak_hours": 11.335},
+        "point_m2ae": {"type": "baseline", "accuracy_percent": 92.0, "trainable_params_m": 15.3, "gpu_time_to_peak_hours": 26.111},
+        "i2p_mae": {"type": "baseline", "accuracy_percent": 92.9, "trainable_params_m": 167.2, "gpu_time_to_peak_hours": 33.014},
+        "act": {"type": "baseline", "accuracy_percent": 86.6, "trainable_params_m": 116.2, "gpu_time_to_peak_hours": 13.632},
+        "recon": {"type": "baseline", "accuracy_percent": 93.5, "trainable_params_m": 200.6, "gpu_time_to_peak_hours": 12.148},
+        "point_jepa": {"type": "baseline", "accuracy_percent": 93.6, "trainable_params_m": 46.0, "gpu_time_to_peak_hours": 21.629},
+        "crossjepa_6_view": {"type": "proposed", "accuracy_percent": 94.2, "trainable_params_m": 14.1, "gpu_time_to_peak_hours": 6.214},
+        "crossjepa_cylindrical": {"type": "proposed", "accuracy_percent": 93.9, "trainable_params_m": 14.1, "gpu_time_to_peak_hours": 3.887}
+      }
+    },
+    "scanobjectnn_linear_eval": {
+      "description": "Real-world scanned-object frozen-feature linear evaluation on ScanObjectNN OBJ-BG.",
+      "weight": 0.25,
+      "primary_metric": "obj_bg_accuracy_percent",
+      "metrics": {
+        "obj_bg_accuracy_percent": {"higher_is_better": true, "coefficient": 1.0},
+        "num_points": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "strl": {"type": "baseline", "obj_bg_accuracy_percent": 77.9, "num_points": 2000},
+        "occo": {"type": "baseline", "obj_bg_accuracy_percent": 78.3, "num_points": 2000},
+        "crosspoint": {"type": "baseline", "obj_bg_accuracy_percent": 81.7, "num_points": 2000},
+        "pic_at_point": {"type": "baseline", "obj_bg_accuracy_percent": 85.7, "num_points": 2000},
+        "act": {"type": "baseline", "obj_bg_accuracy_percent": 85.2, "num_points": 2000},
+        "recon": {"type": "baseline", "obj_bg_accuracy_percent": 89.5, "num_points": 2000},
+        "ds_mae": {"type": "baseline", "obj_bg_accuracy_percent": 86.5, "num_points": 2000},
+        "i2p_mae": {"type": "baseline", "obj_bg_accuracy_percent": 87.1, "num_points": 2000},
+        "crossjepa": {"type": "proposed", "obj_bg_accuracy_percent": 88.30, "num_points": 2000}
+      }
+    },
+    "pretraining_efficiency": {
+      "description": "Small-model and fast-pretraining constraint for the main representation-learning claim.",
+      "weight": 0.2,
+      "primary_metric": "trainable_params_m",
+      "metrics": {
+        "trainable_params_m": {"higher_is_better": false, "coefficient": -1.0},
+        "point_encoder_params_m": {"higher_is_better": false, "coefficient": -0.5},
+        "gpu_time_to_peak_hours": {"higher_is_better": false, "coefficient": -0.5},
+        "modelnet40_accuracy_percent": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "crossjepa": {
+          "type": "proposed",
+          "trainable_params_m": 14.1,
+          "point_encoder_params_m": 8.5,
+          "gpu_time_to_peak_hours": 6.214,
+          "modelnet40_accuracy_percent": 94.2
+        }
+      }
+    },
+    "latent_conditioning_ablation": {
+      "description": "Ablation measuring whether additional target-domain conditioning improves linear accuracy and convergence speed.",
+      "weight": 0.1,
+      "primary_metric": "accuracy_percent",
+      "metrics": {
+        "accuracy_percent": {"higher_is_better": true, "coefficient": 1.0},
+        "saturation_epoch": {"higher_is_better": false, "coefficient": -0.25}
+      },
+      "results": {
+        "no_latent_info": {"type": "ablation", "accuracy_percent": 93.68, "saturation_epoch": 93},
+        "camera_pose": {"type": "ablation", "accuracy_percent": 93.84, "saturation_epoch": 71},
+        "camera_pose_color_histogram": {"type": "proposed", "accuracy_percent": 94.04, "saturation_epoch": 67}
+      }
+    },
+    "target_embedding_cache_ablation": {
+      "description": "Ablation measuring the efficiency benefit of precomputed frozen target embeddings versus online target computation.",
+      "weight": 0.1,
+      "primary_metric": "epoch_time_seconds",
+      "metrics": {
+        "epoch_time_seconds": {"higher_is_better": false, "coefficient": -1.0},
+        "batch_size": {"higher_is_better": true, "coefficient": 0.2},
+        "trainable_flops_b": {"higher_is_better": false, "coefficient": -0.2},
+        "extra_target_flops_t": {"higher_is_better": false, "coefficient": -0.4}
+      },
+      "results": {
+        "with_cache": {
+          "type": "proposed",
+          "epoch_time_seconds": 140,
+          "batch_size": 256,
+          "trainable_flops_b": 1.5,
+          "extra_target_flops_t": 0.0,
+          "views": 24
+        },
+        "no_cache": {
+          "type": "ablation",
+          "epoch_time_seconds": 57600,
+          "batch_size": 8,
+          "trainable_flops_b": 1.5,
+          "extra_target_flops_t": 2.8,
+          "views": 24
+        }
+      }
+    }
+  }
+}
