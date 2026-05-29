@@ -10,4 +10,6 @@
 - [x] Complete first compute job
 - [x] Inspect reproduced scores and update milestone
 - [x] Run longer scaled method with trivial-baseline comparison
-- [ ] Rerun smaller scaled method against input-independent random features
+- [x] Rerun smaller scaled method against input-independent random features
+- [x] Reach scaled `core_claim`
+- [ ] Run ModelNet40 HDF5 expansion

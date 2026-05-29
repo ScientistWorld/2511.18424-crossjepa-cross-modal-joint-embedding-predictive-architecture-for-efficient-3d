@@ -11,6 +11,8 @@ set -e
 cd /home/user
 
 python -m method.train_crossjepa \
+  --data "${CROSSJEPA_DATA:-data/synthetic_modelnet.npz}" \
+  --target-cache "${CROSSJEPA_TARGET_CACHE:-data/downloads/synthetic_view_resnet_targets.npz}" \
   --epochs "${CROSSJEPA_EPOCHS:-20}" \
   --batch-size "${CROSSJEPA_BATCH_SIZE:-32}" \
   --views-per-sample "${CROSSJEPA_VIEWS:-6}" \

@@ -19,11 +19,18 @@ cd /home/user
 : "${CROSSJEPA_EMBED_DIM:=128}"
 : "${CROSSJEPA_ENCODER_DEPTH:=4}"
 : "${CROSSJEPA_PREDICTOR_DEPTH:=3}"
+: "${CROSSJEPA_DATA:=data/downloads/modelnet40_ply_hdf5_2048}"
+: "${CROSSJEPA_TARGET_CACHE:=data/downloads/modelnet40_resnet_targets.npz}"
+: "${CROSSJEPA_OUTPUT:=checkpoints/crossjepa_modelnet40}"
 
 python -m baseline.random_encoder \
+  --data "$CROSSJEPA_DATA" \
   --output checkpoints/random_encoder \
   --feature-dim "$((CROSSJEPA_EMBED_DIM * 3))"
 
+CROSSJEPA_DATA="$CROSSJEPA_DATA" \
+CROSSJEPA_TARGET_CACHE="$CROSSJEPA_TARGET_CACHE" \
+CROSSJEPA_OUTPUT="$CROSSJEPA_OUTPUT" \
 CROSSJEPA_EPOCHS="$CROSSJEPA_EPOCHS" \
 CROSSJEPA_BATCH_SIZE="$CROSSJEPA_BATCH_SIZE" \
 CROSSJEPA_VIEWS="$CROSSJEPA_VIEWS" \

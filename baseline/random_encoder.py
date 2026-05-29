@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from data.synthetic_shapes import load_or_create
+from data.loaders import load_point_dataset
 
 
 def main():
@@ -16,7 +16,7 @@ def main():
     p.add_argument("--feature-dim", type=int, default=384)
     p.add_argument("--seed", type=int, default=2026)
     args = p.parse_args()
-    data = load_or_create(args.data)
+    data = load_point_dataset(args.data)
     rng = np.random.default_rng(args.seed)
     features = rng.normal(size=(len(data["labels"]), args.feature_dim)).astype("float32")
     meta = {"method": "random_encoder", "pretrain_params_M": 0.0, "epochs": 0, "target_cache_used": 0}

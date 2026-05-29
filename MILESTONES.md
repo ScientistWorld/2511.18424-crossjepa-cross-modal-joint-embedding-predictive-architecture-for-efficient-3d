@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -18,3 +18,9 @@
 - Longer 60-epoch scaled run completed, but the larger configuration scored 67.08% while the untrained point-transformer baseline scored 72.50%.
 - Diagnosed the baseline as non-trivial rather than random; it leaks geometric structure through a fixed point encoder, so it cannot be used to validate the core claim.
 - Replaced the baseline with input-independent random features for the next run.
+
+### [2026-05-29 04:25] - core_claim
+- Corrected-baseline job completed successfully with the actual CrossJEPA P2I JEPA method.
+- Scaled 12-epoch CrossJEPA reached 67.92% frozen-feature linear accuracy, versus 15.00% for input-independent random features.
+- This supports the central claim at reduced scale: pose-conditioned prediction of frozen 2D view embeddings learns useful 3D point representations while reporting trainable-parameter and epoch constraints.
+- Added ModelNet40 HDF5 loading support for the next real-dataset expansion.

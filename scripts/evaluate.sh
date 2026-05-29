@@ -29,7 +29,10 @@ mkdir -p scoring
 features=()
 names=()
 
-if [ -f checkpoints/crossjepa_scaled/features.npz ]; then
+if [ -f checkpoints/crossjepa_modelnet40/features.npz ]; then
+  features+=(checkpoints/crossjepa_modelnet40/features.npz)
+  names+=(crossjepa_6_view)
+elif [ -f checkpoints/crossjepa_scaled/features.npz ]; then
   features+=(checkpoints/crossjepa_scaled/features.npz)
   names+=(crossjepa_6_view)
 fi

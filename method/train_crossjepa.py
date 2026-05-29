@@ -9,7 +9,8 @@ import torch
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
-from data.synthetic_shapes import load_or_create, render_points, view_grid
+from data.loaders import load_point_dataset
+from data.synthetic_shapes import render_points, view_grid
 from method.models import FrozenImageTeacher, ModelConfig, build_models, count_params
 
 
@@ -81,7 +82,7 @@ def main():
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = p.parse_args()
 
-    data = load_or_create(args.data)
+    data = load_point_dataset(args.data)
     points, labels, splits = data["points"], data["labels"], data["splits"]
     weights = args.weights if Path(args.weights).exists() else None
     targets, teacher_mode = build_target_cache(points, Path(args.target_cache), weights, args.image_size, 32, args.device)
