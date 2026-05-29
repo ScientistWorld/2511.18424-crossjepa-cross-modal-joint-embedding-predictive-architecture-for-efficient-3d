@@ -5,7 +5,7 @@
 Tests whether a learned 3D representation supports accurate object classification with a frozen encoder and a linear classifier.
 - **Metric**: accuracy_percent (higher is better)
 - **How to run evaluation**: run `bash scripts/evaluate.sh` after a method has written frozen point features to `checkpoints/<run>/features.npz`.
-- **Sanity check**: when `checkpoints/random_encoder/features.npz` exists, the evaluator includes `random_encoder`; CrossJEPA must separate clearly from this trivial baseline before claiming the scaled core result.
+- **Sanity check**: when `checkpoints/random_encoder/features.npz` exists, the evaluator includes input-independent random features as `random_encoder`; CrossJEPA must separate clearly from this trivial baseline before claiming the scaled core result.
 
 ## Constraint: pretraining_efficiency
 

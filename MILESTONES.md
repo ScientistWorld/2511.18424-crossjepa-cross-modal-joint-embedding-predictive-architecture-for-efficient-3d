@@ -13,3 +13,8 @@
 - First GPU smoke job completed with the actual CrossJEPA P2I JEPA pipeline: ResNet-50 frozen image teacher, cached multi-view targets, point transformer encoder, pose-conditioned predictor, and Smooth L1 target prediction.
 - The 12-epoch scaled run produced `checkpoints/crossjepa_scaled/features.npz` and `scoring/scores.json`; linear evaluation reached 70.83% on the procedural CAD-like benchmark.
 - Validation passed with import separation and evaluator-output checks.
+
+### [2026-05-29 04:15] - method_runs
+- Longer 60-epoch scaled run completed, but the larger configuration scored 67.08% while the untrained point-transformer baseline scored 72.50%.
+- Diagnosed the baseline as non-trivial rather than random; it leaks geometric structure through a fixed point encoder, so it cannot be used to validate the core claim.
+- Replaced the baseline with input-independent random features for the next run.

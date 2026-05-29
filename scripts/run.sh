@@ -13,17 +13,16 @@ set -e
 
 cd /home/user
 
-: "${CROSSJEPA_EPOCHS:=60}"
+: "${CROSSJEPA_EPOCHS:=12}"
 : "${CROSSJEPA_BATCH_SIZE:=32}"
 : "${CROSSJEPA_VIEWS:=6}"
-: "${CROSSJEPA_EMBED_DIM:=160}"
-: "${CROSSJEPA_ENCODER_DEPTH:=5}"
-: "${CROSSJEPA_PREDICTOR_DEPTH:=4}"
+: "${CROSSJEPA_EMBED_DIM:=128}"
+: "${CROSSJEPA_ENCODER_DEPTH:=4}"
+: "${CROSSJEPA_PREDICTOR_DEPTH:=3}"
 
 python -m baseline.random_encoder \
   --output checkpoints/random_encoder \
-  --embed-dim "$CROSSJEPA_EMBED_DIM" \
-  --encoder-depth "$CROSSJEPA_ENCODER_DEPTH"
+  --feature-dim "$((CROSSJEPA_EMBED_DIM * 3))"
 
 CROSSJEPA_EPOCHS="$CROSSJEPA_EPOCHS" \
 CROSSJEPA_BATCH_SIZE="$CROSSJEPA_BATCH_SIZE" \

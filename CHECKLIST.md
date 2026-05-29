@@ -9,4 +9,5 @@
 - [x] Validate reference/scaffold with `python validate.py --reference-only`
 - [x] Complete first compute job
 - [x] Inspect reproduced scores and update milestone
-- [ ] Run longer scaled method with trivial-baseline comparison
+- [x] Run longer scaled method with trivial-baseline comparison
+- [ ] Rerun smaller scaled method against input-independent random features
