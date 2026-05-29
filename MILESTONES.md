@@ -28,5 +28,10 @@
 - This is the best packaged result so far and uses the paper-matching DINOv2 ViT-B/14 teacher path rather than the ResNet substitute.
 - Prepared a separate 40-epoch follow-up with the same seed and learning rate to test whether the improved configuration scales without collapse.
 
+### [2026-05-29 06:30] - core_claim_plus
+- Reviewed job `257a38f1-e78`: the 40-epoch seeded lower-learning-rate DINOv2-target follow-up completed cleanly and reached 63.78% ModelNet40 linear accuracy, versus 3.08% random features.
+- The final packaged result uses the paper-matching DINOv2 ViT-B/14 target path, cached frozen targets, the paper's CrossJEPA latent prediction computation, and reduced-scale point/predictor networks.
+- `validate.py --compare` passed in the job, including scoring JSON validation, import separation, eval-output checks, and shared-path checks.
+
 ## Stop Justification
-- Not stopped. Continuing beyond the verified `core_claim_plus` result by testing the paper's DINOv2 teacher.
+- Stopping at `core_claim_plus`. The core claim is reproduced on ModelNet40 with the paper-matching DINOv2 teacher and a chance-level random-feature sanity baseline; higher milestones would require adding another benchmark or ablation axis rather than another same-setting epoch sweep.

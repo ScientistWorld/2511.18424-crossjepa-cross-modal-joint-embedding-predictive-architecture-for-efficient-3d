@@ -27,6 +27,8 @@
 - The training script now seeds NumPy, PyTorch, DataLoader shuffling, and per-worker view sampling so follow-up DINOv2 runs are reproducible.
 - GPU job `a542c399-83c` completed successfully with the seeded lower-learning-rate DINOv2-target configuration.
 - ModelNet40 with DINOv2 targets, seed 0, learning rate 3e-4, 20 epochs: 61.91% frozen-feature linear SVM accuracy, versus 3.08% random. This is now the best packaged paper-matching teacher artifact and slightly exceeds the earlier 60.21% ResNet-target substitute.
+- GPU job `257a38f1-e78` completed successfully with the same seeded lower-learning-rate DINOv2-target configuration extended to 40 epochs.
+- ModelNet40 with DINOv2 targets, seed 0, learning rate 3e-4, 40 epochs: 63.78% frozen-feature linear SVM accuracy, versus 3.08% random. This is the best packaged paper-matching teacher artifact. The run used 1.577M trainable pretraining parameters, 0.823M point-encoder parameters, cached frozen DINOv2 targets, and finished with pretraining loss 0.2132.
 
 ## Deviations From Paper
 
@@ -37,8 +39,8 @@
 
 ## What Remains
 
-- Higher milestones require adding ScanObjectNN/ShapeNetPart evaluations or a paper ablation axis. The next submitted job tests whether the successful seeded lower-learning-rate DINOv2 setup continues to improve at 40 epochs without collapsing.
-- The final reusable environment is currently packaged around the best verified ModelNet40 reproduction: 20 epochs, 6 rendered views, DINOv2 ViT-B/14 targets, 1.577M trainable pretraining parameters, 0.823M point-encoder parameters, and 61.91% linear accuracy versus 3.08% random.
+- Higher milestones require adding ScanObjectNN/ShapeNetPart evaluations or a paper ablation axis. More epochs on the same ModelNet40 setting may improve the number, but would not materially expand the reproduced claim.
+- The final reusable environment is packaged around the best verified ModelNet40 reproduction: 40 epochs, 6 rendered views, DINOv2 ViT-B/14 targets, 1.577M trainable pretraining parameters, 0.823M point-encoder parameters, and 63.78% linear accuracy versus 3.08% random.
 
 ## Issues Encountered
 
@@ -54,4 +56,4 @@
 - Continuation audit also clarified scoring scope: `TARGETS.md` and `EXPERIMENTS.md` now document only experiments present in `scores.json`, with ScanObjectNN and ablations marked as reference-only future extensions until measured artifacts exist.
 - A duplicated DINOv2 job (`f9264e2c-451`) was still marked running after the successful DINOv2 job but had no log updates for about 19 minutes. The next submitted run writes to a distinct output directory so it will not collide with the completed 12-epoch artifact.
 - The 60-epoch DINOv2-target follow-up (`6c3e2ebe-b8f`) scored only 4.05%, close to the 3.08% random-feature baseline. Because the training loss did not diverge, the likely issue is representation collapse or a poor optimizer schedule for the scaled DINOv2 target; the next run reduces learning rate and fixes the random seed.
-- The seeded lower-learning-rate DINOv2 run fixed the collapse and improved the best reduced-scale result, so the next tuning step keeps that optimizer setting and extends training to 40 epochs in a new output directory.
+- The seeded lower-learning-rate DINOv2 run fixed the collapse. Extending that setting to 40 epochs improved the reduced-scale ModelNet40 result from 61.91% to 63.78%, so the 40-epoch artifact is now the packaged default.

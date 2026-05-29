@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Run a seeded 40-epoch ModelNet40 DINOv2-target CrossJEPA follow-up at the successful lower learning rate from the completed target cache."
+notes: "Reproduced core claim plus on ModelNet40 with the paper-matching DINOv2 teacher: 63.78% linear accuracy versus 3.08% random, with efficiency constraints and reusable scripts packaged."
