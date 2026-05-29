@@ -14,6 +14,13 @@ from data.synthetic_shapes import render_points, view_grid
 from method.models import FrozenImageTeacher, ModelConfig, build_models, count_params
 
 
+def seed_everything(seed: int) -> None:
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
 class CrossJEPADataset(Dataset):
     def __init__(self, points: np.ndarray, targets: np.ndarray, split_idx: np.ndarray, views_per_sample: int):
         self.points = points[split_idx]
@@ -88,8 +95,10 @@ def main():
     p.add_argument("--embed-dim", type=int, default=128)
     p.add_argument("--encoder-depth", type=int, default=4)
     p.add_argument("--predictor-depth", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = p.parse_args()
+    seed_everything(args.seed)
 
     data = load_point_dataset(args.data)
     points, labels, splits = data["points"], data["labels"], data["splits"]
@@ -106,7 +115,22 @@ def main():
     opt = torch.optim.Adam(list(encoder.parameters()) + list(predictor.parameters()), lr=args.lr, weight_decay=1e-6)
     train_idx = np.where(splits == "train")[0]
     ds = CrossJEPADataset(points, targets, train_idx, args.views_per_sample)
-    dl = DataLoader(ds, batch_size=args.batch_size, shuffle=True, num_workers=2, drop_last=False)
+
+    def seed_worker(worker_id: int) -> None:
+        worker_seed = args.seed + worker_id + 1
+        np.random.seed(worker_seed)
+        torch.manual_seed(worker_seed)
+
+    dl_generator = torch.Generator().manual_seed(args.seed)
+    dl = DataLoader(
+        ds,
+        batch_size=args.batch_size,
+        shuffle=True,
+        num_workers=2,
+        drop_last=False,
+        worker_init_fn=seed_worker,
+        generator=dl_generator,
+    )
     total_steps = max(1, args.epochs * len(dl))
     step = 0
     losses = []
@@ -150,6 +174,8 @@ def main():
         "point_encoder_params_M": encoder_params / 1e6,
         "final_pretrain_loss": losses[-1],
         "target_cache_used": 1,
+        "lr": args.lr,
+        "seed": args.seed,
     }
     write_features(encoder, points, labels, splits, out / "features.npz", args.batch_size, args.device, metadata)
     print(json.dumps(metadata), flush=True)

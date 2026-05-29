@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Run a 60-epoch ModelNet40 CrossJEPA follow-up using the completed DINOv2 ViT-B/14 target cache and a distinct output directory."
+notes: "Run a seeded 20-epoch ModelNet40 DINOv2-target CrossJEPA follow-up at lower learning rate from the completed target cache."

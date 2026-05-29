@@ -23,6 +23,7 @@ python -m method.train_crossjepa \
   --embed-dim "${CROSSJEPA_EMBED_DIM:-128}" \
   --encoder-depth "${CROSSJEPA_ENCODER_DEPTH:-4}" \
   --predictor-depth "${CROSSJEPA_PREDICTOR_DEPTH:-3}" \
+  --seed "${CROSSJEPA_SEED:-0}" \
   --output "${CROSSJEPA_OUTPUT:-checkpoints/crossjepa_scaled}"
 
 bash scripts/evaluate.sh

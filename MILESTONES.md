@@ -18,5 +18,10 @@
 - Completed the paper-matching DINOv2 ViT-B/14 target path on ModelNet40: 45.54% frozen-feature linear accuracy versus 3.08% random after 12 epochs.
 - Updated the runner for a cached-target 60-epoch DINOv2 follow-up and made the evaluator report all available CrossJEPA artifacts rather than only the first matching run.
 
+### [2026-05-29 06:05] - core_claim_plus
+- Reviewed job `6c3e2ebe-b8f`: the 60-epoch DINOv2-target follow-up completed but collapsed to 4.05% linear accuracy, close to the 3.08% random-feature baseline.
+- Kept the milestone at `core_claim_plus` based on the verified ModelNet40 ResNet-target artifact and the shorter DINOv2-target artifact above random.
+- Added deterministic seeding for training and prepared a lower-learning-rate 20-epoch DINOv2 follow-up from the completed target cache.
+
 ## Stop Justification
 - Not stopped. Continuing beyond the verified `core_claim_plus` result by testing the paper's DINOv2 teacher.

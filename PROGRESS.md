@@ -23,6 +23,8 @@
 - ModelNet40, 6 views/sample, 60 epochs: 60.21% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. `scoring/scores.json` has been updated to this evaluated artifact.
 - GPU job `90390fe4-be2` completed successfully with the paper-matching DINOv2 ViT-B/14 target path.
 - ModelNet40 with DINOv2 targets, 6 views/sample, 12 epochs: 45.54% frozen-feature linear SVM accuracy, versus 3.08% for input-independent random features. The DINOv2 run validates the paper-matching teacher path but underperforms the longer ResNet-target artifact at this training budget.
+- GPU job `6c3e2ebe-b8f` completed successfully as a 60-epoch DINOv2-target follow-up, but the representation collapsed to 4.05% accuracy despite stable prediction loss. This result is retained in `scores.json` as a negative artifact and is not used to raise the milestone.
+- The training script now seeds NumPy, PyTorch, DataLoader shuffling, and per-worker view sampling so follow-up DINOv2 runs are reproducible.
 
 ## Deviations From Paper
 
@@ -33,7 +35,7 @@
 
 ## What Remains
 
-- Higher milestones require improving the DINOv2-target run, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe.
+- Higher milestones require improving the DINOv2-target run, adding ScanObjectNN/ShapeNetPart evaluations, and tuning the scaled model so longer pretraining does not collapse the linear probe. The next submitted job tests a seeded 20-epoch DINOv2-target run at a lower learning rate from the completed target cache.
 - The final reusable environment is currently packaged around the best verified ModelNet40 reproduction: 60 epochs, 6 rendered views, 1.742M trainable pretraining parameters, 0.823M point-encoder parameters, and 60.21% linear accuracy versus 3.08% random.
 
 ## Issues Encountered
@@ -49,3 +51,4 @@
 - Continuation audit found one protocol mismatch in the cache-ablation reference: wall-clock epoch time was listed as a scoring metric. It has been replaced with hardware-independent batch-size and FLOP constraints.
 - Continuation audit also clarified scoring scope: `TARGETS.md` and `EXPERIMENTS.md` now document only experiments present in `scores.json`, with ScanObjectNN and ablations marked as reference-only future extensions until measured artifacts exist.
 - A duplicated DINOv2 job (`f9264e2c-451`) was still marked running after the successful DINOv2 job but had no log updates for about 19 minutes. The next submitted run writes to a distinct output directory so it will not collide with the completed 12-epoch artifact.
+- The 60-epoch DINOv2-target follow-up (`6c3e2ebe-b8f`) scored only 4.05%, close to the 3.08% random-feature baseline. Because the training loss did not diverge, the likely issue is representation collapse or a poor optimizer schedule for the scaled DINOv2 target; the next run reduces learning rate and fixes the random seed.

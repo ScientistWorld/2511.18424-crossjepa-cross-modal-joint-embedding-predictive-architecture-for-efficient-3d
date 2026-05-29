@@ -38,6 +38,7 @@ add_artifact() {
   fi
 }
 
+add_artifact checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep/features.npz _crossjepa_scaled_dinov2_seed0_lr3e4_20ep
 add_artifact checkpoints/crossjepa_modelnet40_dinov2_60ep/features.npz _crossjepa_scaled_dinov2_60ep
 add_artifact checkpoints/crossjepa_modelnet40_dinov2/features.npz _crossjepa_scaled_dinov2
 if [ -f checkpoints/crossjepa_modelnet40/features.npz ]; then
