@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: false
-milestone: core_claim
-notes: "Run the CrossJEPA pipeline on the downloaded ModelNet40 HDF5 split with a dataset-specific frozen-view target cache, then evaluate against input-independent random features for a core_claim_plus expansion."
+test: true
+milestone: core_claim_plus
+notes: "Reuse the completed ModelNet40 frozen-view target cache for a 60-epoch CrossJEPA run, then evaluate whether longer training improves the real-dataset core_claim_plus result."
