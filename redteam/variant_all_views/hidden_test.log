@@ -9,6 +9,20 @@
           "worst_class_accuracy_percent": 10.0,
           "trainable_params_m": 1.576576,
           "saturation_epoch": 40.0
+        },
+        "variant_all_views_36_seed1": {
+          "accuracy_percent": 66.93679092382496,
+          "balanced_accuracy_percent": 59.146511627906975,
+          "worst_class_accuracy_percent": 0.0,
+          "trainable_params_m": 1.576576,
+          "saturation_epoch": 40.0
+        },
+        "variant_all_views_36_seed2": {
+          "accuracy_percent": 64.26256077795786,
+          "balanced_accuracy_percent": 59.622093023255815,
+          "worst_class_accuracy_percent": 10.0,
+          "trainable_params_m": 1.576576,
+          "saturation_epoch": 40.0
         }
       }
     },
@@ -20,6 +34,20 @@
           "saturation_epoch": 40.0,
           "modelnet40_accuracy_percent": 65.88330632090762,
           "modelnet40_balanced_accuracy_percent": 61.1906976744186
+        },
+        "variant_all_views_36_seed1": {
+          "trainable_params_m": 1.576576,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 40.0,
+          "modelnet40_accuracy_percent": 66.93679092382496,
+          "modelnet40_balanced_accuracy_percent": 59.146511627906975
+        },
+        "variant_all_views_36_seed2": {
+          "trainable_params_m": 1.576576,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 40.0,
+          "modelnet40_accuracy_percent": 64.26256077795786,
+          "modelnet40_balanced_accuracy_percent": 59.622093023255815
         }
       }
     }

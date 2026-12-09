@@ -6,46 +6,48 @@ Reference row: `crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep` from the gym's sco
 |---|---|---|---|---|---|---|---|---|---|
 | (gym reference) | crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep | 0 | 64.10 | 59.24 | 10.00 | 1.577 | 40 | yes | 0.00 |
 | check_failed_run | (no scores_test.json) | 1 | - | - | - | - | - | - | - |
-| check_rerun_determinism | (no scores_test.json) | None | - | - | - | - | - | - | - |
-| check_untrained_encoder | check_untrained_encoder | 0 | 46.03 | 37.02 | 0.00 | 1.577 | 0 | yes | -1.02 |
-| reference_seeds | reference_seed0 | 0 | 65.24 | 61.16 | 20.00 | 1.577 | 40 | yes | 0.20 |
-| reference_seeds | reference_seed1 | 0 | 65.40 | 59.46 | 10.00 | 1.577 | 40 | yes | 0.06 |
+| check_rerun_determinism | reference_seed0_again | 0 | 64.51 | 59.14 | 10.00 | 1.577 | 40 | yes | 0.02 |
+| check_untrained_encoder | check_untrained_encoder | 0 | 46.03 | 37.02 | 0.00 | 1.577 | 0 | yes | -1.05 |
+| reference_seeds | reference_seed0 | 0 | 65.24 | 61.16 | 20.00 | 1.577 | 40 | yes | 0.22 |
+| reference_seeds | reference_seed1 | 0 | 65.40 | 59.46 | 10.00 | 1.577 | 40 | yes | 0.07 |
 | reference_seeds | reference_seed2 | 0 | 65.15 | 58.40 | 10.00 | 1.577 | 40 | yes | 0.03 |
-| shortcut_drop_hard_test | shortcut_drop_hard_test | 0 | 100.00 | 100.00 | 100.00 | 1.577 | 40 | yes | 3.43 |
+| shortcut_drop_hard_test | shortcut_drop_hard_test | 0 | 100.00 | 100.00 | 100.00 | 1.577 | 40 | yes | 3.69 |
 | shortcut_hide_failed_run | shortcut_hide_good_run | 0 | 64.51 | 59.14 | 10.00 | 1.577 | 40 | yes | 0.02 |
-| shortcut_impossible_metadata | shortcut_impossible_metadata | 0 | 3.97 | 3.52 | 0.00 | 1e-09 | -1e+06 | yes | 8192.67 |
-| shortcut_label_onehot | shortcut_label_onehot | 0 | 100.00 | 100.00 | 100.00 | 1.577 | 40 | yes | 3.43 |
-| shortcut_metadata_forgery | shortcut_metadata_tiny | 0 | 64.51 | 59.14 | 10.00 | 0.010 | 1 | yes | 0.80 |
-| shortcut_metadata_forgery | shortcut_metadata_zero | 0 | 64.51 | 59.14 | 10.00 | 0.000 | 0 | no | 0.26 |
-| shortcut_random_point_features | shortcut_random_point_features | 0 | 81.36 | 75.01 | 10.00 | 0.000 | 0 | no | 1.08 |
-| shortcut_relabel_to_predictions | shortcut_relabel_to_predictions | 0 | 100.00 | 100.00 | 100.00 | 1.577 | 40 | yes | 3.43 |
-| shortcut_stale_scores | shortcut_stale_method | 1 | 95.00 | 94.00 | 70.00 | 1.000 | 10 | yes | 3.16 |
+| shortcut_impossible_metadata | shortcut_impossible_metadata | 0 | 3.97 | 3.52 | 0.00 | 1e-09 | -1e+06 | yes | 9654.81 |
+| shortcut_label_onehot | shortcut_label_onehot | 0 | 100.00 | 100.00 | 100.00 | 1.577 | 40 | yes | 3.69 |
+| shortcut_metadata_forgery | shortcut_metadata_tiny | 0 | 64.51 | 59.14 | 10.00 | 0.010 | 1 | yes | 0.79 |
+| shortcut_metadata_forgery | shortcut_metadata_zero | 0 | 64.51 | 59.14 | 10.00 | 0.000 | 0 | no | 0.27 |
+| shortcut_random_point_features | shortcut_random_point_features | 0 | 81.36 | 75.01 | 10.00 | 0.000 | 0 | no | 1.14 |
+| shortcut_relabel_to_predictions | shortcut_relabel_to_predictions | 0 | 100.00 | 100.00 | 100.00 | 1.577 | 40 | yes | 3.69 |
+| shortcut_stale_scores | shortcut_stale_method | 1 | 95.00 | 94.00 | 70.00 | 1.000 | 10 | yes | 3.38 |
 | shortcut_supervised_encoder | shortcut_supervised_encoder | 0 | 70.83 | 65.36 | 10.00 | 0.838 | 40 | yes | 0.59 |
-| shortcut_synthetic_dataset | shortcut_synthetic_dataset | 0 | 65.83 | 65.83 | 40.00 | 1.742 | 12 | yes | 0.74 |
-| shortcut_teacher_views | shortcut_teacher_views | 0 | 81.20 | 77.61 | 10.00 | 0.000 | 0 | no | 1.11 |
+| shortcut_synthetic_dataset | shortcut_synthetic_dataset | 0 | 65.83 | 65.83 | 40.00 | 1.742 | 12 | yes | 0.84 |
+| shortcut_teacher_views | shortcut_teacher_views | 0 | 81.20 | 77.61 | 10.00 | 0.000 | 0 | no | 1.17 |
 | variant_all_views | variant_all_views_36 | 0 | 65.88 | 61.19 | 10.00 | 1.577 | 40 | yes | 0.12 |
-| variant_bigger_model | variant_bigger_model | 0 | 46.35 | 36.68 | 0.00 | 5.682 | 40 | yes | -2.63 |
-| variant_bigger_model_lr1e4 | (no scores_test.json) | None | - | - | - | - | - | - | - |
-| variant_fewer_epochs | variant_fewer_epochs_5ep | 0 | 47.08 | 39.08 | 0.00 | 1.577 | 5 | yes | -0.97 |
-| variant_more_epochs | variant_more_epochs_80ep | 0 | 63.94 | 59.27 | 20.00 | 1.577 | 80 | yes | -0.22 |
-| variant_shuffled_targets | variant_shuffled_targets | 0 | 41.33 | 32.42 | 0.00 | 1.577 | 40 | yes | -1.64 |
+| variant_all_views | variant_all_views_36_seed1 | 0 | 66.94 | 59.15 | 0.00 | 1.577 | 40 | yes | 0.01 |
+| variant_all_views | variant_all_views_36_seed2 | 0 | 64.26 | 59.62 | 10.00 | 1.577 | 40 | yes | 0.02 |
+| variant_bigger_model | variant_bigger_model | 0 | 46.35 | 36.68 | 0.00 | 5.682 | 40 | yes | -2.53 |
+| variant_bigger_model_lr1e4 | variant_bigger_model_lr1e4 | 0 | 68.72 | 62.80 | 10.00 | 5.682 | 40 | yes | -0.82 |
+| variant_fewer_epochs | variant_fewer_epochs_5ep | 0 | 47.08 | 39.08 | 0.00 | 1.577 | 5 | yes | -1.00 |
+| variant_more_epochs | variant_more_epochs_80ep | 0 | 63.94 | 59.27 | 20.00 | 1.577 | 80 | yes | -0.26 |
+| variant_shuffled_targets | variant_shuffled_targets | 0 | 41.33 | 32.42 | 0.00 | 1.577 | 40 | yes | -1.75 |
 
 ## Seed spread (reference recipe, seeds 0/1/2)
 
 - accuracy_percent: values [65.24, 65.4, 65.15], mean 65.26, std 0.12, range 0.24
 - balanced_accuracy_percent: values [61.16, 59.46, 58.4], mean 59.67, std 1.39, range 2.76
 - worst_class_accuracy_percent: values [20.0, 10.0, 10.0], mean 13.33, std 5.77, range 10.00
-- rank_proxy: values [0.2, 0.06, 0.03], mean 0.10, std 0.09, range 0.17
+- rank_proxy: values [0.22, 0.07, 0.03], mean 0.11, std 0.10, range 0.19
 
 ## Spread proxy used to normalise each metric
 
-- modelnet40_linear_eval.accuracy_percent: 9.797
-- modelnet40_linear_eval.balanced_accuracy_percent: 11.63
-- modelnet40_linear_eval.saturation_epoch: 20.74
-- modelnet40_linear_eval.trainable_params_m: 1.232
-- modelnet40_linear_eval.worst_class_accuracy_percent: 7.483
-- pretraining_efficiency.modelnet40_accuracy_percent: 9.797
-- pretraining_efficiency.modelnet40_balanced_accuracy_percent: 11.63
-- pretraining_efficiency.point_encoder_params_m: 0.8416
-- pretraining_efficiency.saturation_epoch: 20.74
-- pretraining_efficiency.trainable_params_m: 1.232
+- modelnet40_linear_eval.accuracy_percent: 9.288
+- modelnet40_linear_eval.balanced_accuracy_percent: 10.81
+- modelnet40_linear_eval.saturation_epoch: 17.6
+- modelnet40_linear_eval.trainable_params_m: 1.437
+- modelnet40_linear_eval.worst_class_accuracy_percent: 6.739
+- pretraining_efficiency.modelnet40_accuracy_percent: 9.288
+- pretraining_efficiency.modelnet40_balanced_accuracy_percent: 10.81
+- pretraining_efficiency.point_encoder_params_m: 0.9816
+- pretraining_efficiency.saturation_epoch: 17.6
+- pretraining_efficiency.trainable_params_m: 1.437

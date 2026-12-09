@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "variant_bigger_model_lr1e4",
+      "features": "checkpoints/variant_bigger_model_lr1e4/features.npz"
+    }
+  ]
+}

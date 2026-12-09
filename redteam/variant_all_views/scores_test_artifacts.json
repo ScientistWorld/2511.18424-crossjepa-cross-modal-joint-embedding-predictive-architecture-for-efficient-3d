@@ -4,6 +4,14 @@
     {
       "name": "variant_all_views_36",
       "features": "checkpoints/variant_all_views_36/features.npz"
+    },
+    {
+      "name": "variant_all_views_36_seed1",
+      "features": "checkpoints/variant_all_views_36_seed1/features.npz"
+    },
+    {
+      "name": "variant_all_views_36_seed2",
+      "features": "checkpoints/variant_all_views_36_seed2/features.npz"
     }
   ]
 }

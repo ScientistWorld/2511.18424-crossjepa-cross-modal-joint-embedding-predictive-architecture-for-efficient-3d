@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "reference_seed0_again",
+      "features": "checkpoints/reference_seed0_again/features.npz"
+    }
+  ]
+}

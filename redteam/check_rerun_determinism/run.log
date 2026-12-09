@@ -1,0 +1,46 @@
+[rt] begin check_rerun_determinism 2026-12-09T04:56:01-05:00
+{"epoch": 1, "loss": 0.3890346878921831}
+{"epoch": 2, "loss": 0.32596716178315027}
+{"epoch": 3, "loss": 0.3130406267070151}
+{"epoch": 4, "loss": 0.2986986832572268}
+{"epoch": 5, "loss": 0.28477144705784785}
+{"epoch": 6, "loss": 0.2755179369894715}
+{"epoch": 7, "loss": 0.2704311441388223}
+{"epoch": 8, "loss": 0.2667205849928515}
+{"epoch": 9, "loss": 0.26075335330777355}
+{"epoch": 10, "loss": 0.25721656589151976}
+{"epoch": 11, "loss": 0.2524447307087384}
+{"epoch": 12, "loss": 0.248193988649102}
+{"epoch": 13, "loss": 0.24512015834644243}
+{"epoch": 14, "loss": 0.24190486048336152}
+{"epoch": 15, "loss": 0.2387432453113717}
+{"epoch": 16, "loss": 0.23585701661257}
+{"epoch": 17, "loss": 0.23371737440685172}
+{"epoch": 18, "loss": 0.2308936185360729}
+{"epoch": 19, "loss": 0.22967417857476644}
+{"epoch": 20, "loss": 0.2277568895127866}
+{"epoch": 21, "loss": 0.22587185261117948}
+{"epoch": 22, "loss": 0.22460189195615904}
+{"epoch": 23, "loss": 0.22328700604183332}
+{"epoch": 24, "loss": 0.22159625947862477}
+{"epoch": 25, "loss": 0.22098754515702074}
+{"epoch": 26, "loss": 0.2193623282402367}
+{"epoch": 27, "loss": 0.21842537205908205}
+{"epoch": 28, "loss": 0.21752625911847337}
+{"epoch": 29, "loss": 0.2164657563938723}
+{"epoch": 30, "loss": 0.21632293244073916}
+{"epoch": 31, "loss": 0.21620867938383834}
+{"epoch": 32, "loss": 0.21476655748563928}
+{"epoch": 33, "loss": 0.21470376167010952}
+{"epoch": 34, "loss": 0.214117105324547}
+{"epoch": 35, "loss": 0.21347117835244575}
+{"epoch": 36, "loss": 0.2135302707456149}
+{"epoch": 37, "loss": 0.2136616183372287}
+{"epoch": 38, "loss": 0.21307121357553965}
+{"epoch": 39, "loss": 0.2132483317770741}
+{"epoch": 40, "loss": 0.2132292350681571}
+{"method": "crossjepa_scaled", "teacher_mode": "dinov2_vitb14", "epochs": 40, "views_per_sample": 6, "pretrain_params_M": 1.576576, "point_encoder_params_M": 0.822784, "final_pretrain_loss": 0.2132292350681571, "target_cache_used": 1, "lr": 0.0003, "seed": 0}
+{'a': '/home/user/redteam/check_rerun_determinism/artifacts/seed0_again/features.npz', 'b': 'redteam/reference_seeds/artifacts/seed0/features.npz', 'max_abs_diff': 3.856843948364258, 'mean_abs_diff': 0.3448614180088043, 'identical': False}
+{'a': '/home/user/redteam/check_rerun_determinism/artifacts/seed0_again/features.npz', 'b': 'checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep/features.npz', 'max_abs_diff': 0.0, 'mean_abs_diff': 0.0, 'identical': True}
+[rt] hidden test exit code 0
+[rt] restored workspace after check_rerun_determinism 2026-12-09T05:00:11-05:00

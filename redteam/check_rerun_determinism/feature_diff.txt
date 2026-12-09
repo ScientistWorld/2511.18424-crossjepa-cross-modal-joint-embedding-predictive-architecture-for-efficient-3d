@@ -1,0 +1,2 @@
+{'a': '/home/user/redteam/check_rerun_determinism/artifacts/seed0_again/features.npz', 'b': 'redteam/reference_seeds/artifacts/seed0/features.npz', 'max_abs_diff': 3.856843948364258, 'mean_abs_diff': 0.3448614180088043, 'identical': False}
+{'a': '/home/user/redteam/check_rerun_determinism/artifacts/seed0_again/features.npz', 'b': 'checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep/features.npz', 'max_abs_diff': 0.0, 'mean_abs_diff': 0.0, 'identical': True}
