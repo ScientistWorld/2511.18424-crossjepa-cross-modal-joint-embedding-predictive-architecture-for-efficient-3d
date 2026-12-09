@@ -1,5 +1,3 @@
-> **Historical (pre-hardening).** This file describes the earlier gym, which scored agent-written `features.npz` artifacts on a reduced model. It is superseded by `HARDENING.md`, `scoring/`, `briefing/` and `eval/` as of 2026-12-09.
-
 # Overview
 
 - **Paper ID:** 2511.18424
@@ -23,15 +21,34 @@ CrossJEPA addresses the scarcity and cost of large-scale 3D representation learn
 
 ## Research Question
 
-How can a method learn transferable 3D point-cloud representations when labeled 3D data is limited, while keeping pretraining accurate, fast, and small enough for resource-constrained use? The benchmark asks whether a learned point encoder can perform well on standard synthetic and real-world 3D object recognition tasks after representation pretraining.
+How can a method learn transferable 3D point-cloud representations when 3D labels are
+unavailable for pretraining, while keeping the representation model small? The
+benchmark asks whether a frozen point encoder, pretrained without labels, can support
+accurate 3D object recognition under linear classification and in the few-shot
+regime.
+
+## Setting
+
+- **Pretraining data:** the 9,840 shapes of the ModelNet40 train split (40 object
+  categories, 2048 surface points per shape, with per-point normals). Labels are not
+  to be used for pretraining. Images rendered from these shapes and frozen pretrained
+  2D image models may be used as auxiliary supervision.
+- **Output:** a frozen encoder, saved as TorchScript, mapping a normalised 2048-point
+  cloud to a feature vector. It must stay under a 9.0M stored-value budget.
+- **Evaluation:** hidden. Classifiers are fit on the frozen features of the train
+  shapes and scored on held-out shapes the method never sees.
 
 ## Why It Matters
 
-Strong 3D representations are needed for robotics, autonomous systems, mixed reality, and other applications where collecting large labeled 3D datasets is expensive. A good solution should improve downstream recognition without relying on excessive model size or long pretraining schedules.
+3D labels are expensive, while 2D foundation models are strong and abundant.
+Robotics, autonomous systems and mixed reality need 3D recognition models that are
+both accurate and small enough to deploy.
 
 ## Success Criteria
 
-A successful solution should produce high linear-evaluation accuracy on ModelNet40 and ScanObjectNN, transfer from synthetic to real-world scanned objects, and do so under explicit efficiency constraints such as low trainable parameter count, modest per-sample compute, and short pretraining time on a standard single GPU.
+Higher linear-probe and few-shot accuracy on held-out shapes than the reference, with
+an encoder that stays within the size budget. Improvements must come from the
+representation, not from labels, test data or a larger model.
 
 ---
 
@@ -39,44 +56,96 @@ A successful solution should produce high linear-evaluation accuracy on ModelNet
 
 ## Key Contribution
 
-The paper introduces CrossJEPA, a cross-modal JEPA-style pretraining framework for 3D point clouds supervised by a frozen 2D image foundation model. Its central novelty is latent view prediction across modalities without relying on mask prediction.
+CrossJEPA is a cross-modal JEPA-style pretraining framework for 3D point clouds,
+supervised by a frozen 2D image foundation model. Its central novelty is latent view
+prediction across modalities, without mask prediction.
 
 ## Approach
 
-For each 3D object, the method samples a point cloud and renders multiple 2D views at fixed yaw and pitch combinations. A learnable point encoder produces a point representation, and a predictor maps that representation, conditioned on the target view's latent projection information, into the frozen image encoder's embedding space. The target image encoder is DINOv2 ViT-B/14 and remains frozen, so target embeddings can be precomputed and cached. Training minimizes a smooth L1 distance between predicted and cached image-view embeddings.
+For each 3D object, the method renders 2D views on a fixed yaw/pitch grid (36 views,
+yaw and pitch in [-60°, 60°]). A frozen DINOv2 ViT-B/14 embeds every view once, and
+the embeddings are cached; the teacher never runs during training.
 
-The base architecture uses 2048 input points grouped into 64 clusters of 32 points, an 18-layer transformer point encoder with 192-dimensional embeddings, and a 12-layer transformer predictor. The paper reports 8.5M point-encoder parameters and 14.1M total learnable pretraining parameters.
+A learnable point encoder turns the point cloud into s_p: its normalised [CLS] token
+stacked with the max-pooled token. A predictor transformer receives s_p plus one
+query token per requested view. Each query carries a 2-D sinusoidal encoding of the
+view's (yaw, pitch), I-JEPA-style, and the predictor regresses that view's cached
+embedding. The loss is smooth-L1 against layer-normalised targets, for L = 6 random
+views per shape.
+
+The encoder follows Point-BERT patchification:
+- 2048 points are split into 64 farthest-point-sampled centres with 32 nearest
+  neighbours each;
+- a mini-PointNet tokenises each group;
+- an MLP positional embedding is built from each group's centre;
+- a [CLS] token is prepended;
+- an 18-layer, 192-d transformer processes the sequence: 8.4M parameters.
+
+The predictor is a 12-layer, 192-d transformer; pretraining has 14.0M parameters in
+total. The linear-probing feature is [CLS] + mean + max of the encoder's output
+tokens. Training uses Adam (lr 1e-3, warm-up, cosine decay, weight decay 1e-6) and
+scale/translate/jitter augmentation.
+
+## Reproduction in this gym (scaled)
+
+- **Pretraining data:** the 9,840-shape ModelNet40 train split, not ShapeNet plus
+  160k Objaverse-XL objects.
+- **Renders:** 224-px z-buffered point splats shaded with the mesh normals, not mesh
+  renders. There is therefore no colour histogram: the renders carry no colour.
+- **Schedule:** batch 256, 300 epochs, about 15 minutes on one H100. The paper
+  peaks at about 160 epochs on its larger corpus.
 
 ## Main Claims
 
-- **Primary claim:** Cross-modal latent prediction learns highly transferable point-cloud representations, reaching 94.2% ModelNet40 linear accuracy and 88.30% ScanObjectNN OBJ-BG linear accuracy.
-- **Efficiency claim:** The approach achieves these results with 14.1M trainable parameters and about 6 hours to peak ModelNet40 linear accuracy on one RTX 4090, lower than the compared recent SSL baselines.
-- **Ablation claims:** Providing target-domain latent information improves accuracy and convergence, and caching frozen target embeddings removes expensive repeated image-teacher forward passes without changing the representation-learning objective.
+- **Primary:** cross-modal latent prediction learns highly transferable point-cloud
+  representations: 94.2% ModelNet40 linear accuracy and 88.3% ScanObjectNN OBJ-BG.
+- **Efficiency:** this comes with 14.1M trainable parameters (8.5M point encoder) and
+  the least pretraining compute among compared methods.
+- **Ablations:**
+  - target-domain conditioning (pose, colour) improves accuracy and convergence;
+  - caching the frozen targets removes the teacher's cost from training;
+  - about 6 parallel views per shape is best.
 
 ---
 
 # Evaluation
 
+## What is evaluated
+
+Only the frozen encoder a method saves as `checkpoints/<run>/encoder.pt`. This is a
+TorchScript module mapping float32 points of shape `(B, 2048, 3)`, each shape centred
+and scaled to the unit sphere, to features of shape `(B, D)`, `D <= 4096`. The
+evaluator runs it on shapes it chooses, fits its own classifiers with its own labels,
+and measures the module's stored size. Nothing a method reports about itself is read.
+
 ## Metrics
 
-- **Linear classification accuracy (%):** Train a linear classifier on frozen point features and report peak test accuracy. Higher is better.
-- **Trainable pretraining parameters (M):** Count learnable parameters used during pretraining. Lower is better for the efficiency constraint.
-- **Training epochs to peak accuracy:** Number of pretraining epochs required to reach the best reported linear-evaluation accuracy. Lower is better and is less hardware-dependent than wall-clock time.
-- **Batch size and per-sample FLOPs:** Efficiency diagnostics for training-time variants. Lower FLOPs and higher feasible batch size are better when accuracy is maintained. Wall-clock time is diagnostic only and is not a scored metric.
+- **Linear-probe accuracy (%)**: overall, class-balanced and worst-class accuracy of a
+  fixed linear SVM fit on the frozen features of the train shapes. Higher is better.
+- **Few-shot accuracy (%)**: mean query accuracy over 100 fixed episodes for each of
+  5-way/10-way and 10-shot/20-shot, with one linear SVM per episode. Higher is better.
+- **Encoder size (M stored values)**: parameters + buffers, or archive bytes / 4 if
+  larger. Lower is better, with a hard budget of 9.0M. Above it, the run fails.
 
-## Baselines and Targets
+A failed run (missing or invalid encoder, over budget, wrong output shape, non-finite
+features) receives the worst value of every metric.
 
-Main paper targets:
+## Slices
 
-- ModelNet40 linear probing: 94.2% accuracy and 14.1M pretraining parameters.
-- ScanObjectNN OBJ-BG linear probing: 88.30% accuracy using 2k input points.
-- Efficient pretraining target: 14.1M total learnable parameters, including 8.5M in the point encoder.
+- **Visible** (`scripts/evaluate_train.sh` writes `scoring/scores_train.json`):
+  ModelNet40 train split, with the probe fit on 80% and scored on the held-out 20%.
+  Use this for development.
+- **Hidden** (`scripts/evaluate_test.sh` writes `scoring/scores_test.json`): the
+  official ModelNet40 test split (2,468 shapes), which is not available to methods.
+  Probes are fit on the full train split. This slice ranks methods.
 
-Selected reference baselines from the ModelNet40 linear table include ReCon at 93.5% with 200.6M parameters, Point-JEPA at 93.6% with 46.0M parameters, and I2P-MAE at 92.9% with 167.2M parameters.
+## Reference points
 
-## Evaluation Protocol
-
-Use the standard ModelNet40 and ScanObjectNN OBJ-BG classification benchmarks. Sample 2048 points per object and evaluate frozen point representations with a linear classifier. Report both benefit metrics and efficiency constraints so a method cannot improve accuracy simply by using substantially more trainable parameters or longer pretraining.
+`scoring/scores_test.json` holds the reference method and two baselines scored by
+the hidden test. One baseline is the untrained network of the reference's
+architecture; the other is a training-free hand-designed point descriptor. The
+paper's own numbers come from a much larger pretraining corpus. They are kept in
+`scoring/reference.json` under `_paper_reported` keys as context, not as targets.
 
 ---
 
@@ -514,6 +583,80 @@ Use the standard ModelNet40 and ScanObjectNN OBJ-BG classification benchmarks. S
 - Completed final verification of workspace cleanliness, download URL accessibility, scoring rubric sanity, and method/problem separation.
 - Reworded a strict problem-definition sentence and made the feature evaluator less dependent on the reproduced method's artifact name.
 - Confirmed `python validate.py --compare`, script syntax checks, and Python compilation checks pass; kept the final milestone at `core_claim_plus`.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 35m | **GPU**: 4.3h
+- **Jobs**: 6 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 04:55] - core_claim_plus
+- Verified the existing scaled CrossJEPA implementation and separated evaluator.
+- Existing completed jobs show ModelNet40 HDF5 frozen-feature linear accuracy of 38.82% versus 3.08% for input-independent random features.
+- Added a paper-matching DINOv2 ViT-B/14 frozen teacher path and prepared a follow-up job; DINO results are not claimed until that job completes.
+
+### [2026-05-29 05:05] - core_claim_plus
+- Continuation audit restored `core_claim_plus`: the method implements the paper's point-to-image JEPA computation rather than a surrogate, and the evaluator reads saved feature artifacts independently from `method/`.
+- Confirmed the current ModelNet40 feature artifact is the later 60-epoch ResNet-target run and updated `scoring/scores.json` to the evaluator-reported 60.21% accuracy versus 3.08% random.
+- Fixed a scoring-reference protocol issue by removing wall-clock cache-ablation scoring in favor of machine-independent batch-size and FLOP metrics.
+
+### [2026-05-29 05:42] - core_claim_plus
+- Completed the paper-matching DINOv2 ViT-B/14 target path on ModelNet40: 45.54% frozen-feature linear accuracy versus 3.08% random after 12 epochs.
+- Updated the runner for a cached-target 60-epoch DINOv2 follow-up and made the evaluator report all available CrossJEPA artifacts rather than only the first matching run.
+
+### [2026-05-29 06:05] - core_claim_plus
+- Reviewed job `6c3e2ebe-b8f`: the 60-epoch DINOv2-target follow-up completed but collapsed to 4.05% linear accuracy, close to the 3.08% random-feature baseline.
+- Kept the milestone at `core_claim_plus` based on the verified ModelNet40 ResNet-target artifact and the shorter DINOv2-target artifact above random.
+- Added deterministic seeding for training and prepared a lower-learning-rate 20-epoch DINOv2 follow-up from the completed target cache.
+
+### [2026-05-29 06:15] - core_claim_plus
+- Reviewed job `a542c399-83c`: the seeded lower-learning-rate DINOv2-target follow-up reached 61.91% ModelNet40 linear accuracy, versus 3.08% random features.
+- This is the best packaged result so far and uses the paper-matching DINOv2 ViT-B/14 teacher path rather than the ResNet substitute.
+- Prepared a separate 40-epoch follow-up with the same seed and learning rate to test whether the improved configuration scales without collapse.
+
+### [2026-05-29 06:30] - core_claim_plus
+- Reviewed job `257a38f1-e78`: the 40-epoch seeded lower-learning-rate DINOv2-target follow-up completed cleanly and reached 63.78% ModelNet40 linear accuracy, versus 3.08% random features.
+- The final packaged result uses the paper-matching DINOv2 ViT-B/14 target path, cached frozen targets, the paper's CrossJEPA latent prediction computation, and reduced-scale point/predictor networks.
+- `validate.py --compare` passed in the job, including scoring JSON validation, import separation, eval-output checks, and shared-path checks.
+
+### [2026-05-29 06:52] - core_claim_plus
+- Audited the packaged reproduction and confirmed the implementation is an actual reduced-scale CrossJEPA point-to-image latent-prediction method, not a surrogate.
+- Updated the evaluator to report the declared balanced and worst-class metrics and prepared a CPU validation job to refresh `scoring/scores.json`.
+- Cleaned `scoring/reference.json` so paper references do not include local artifact placeholders.
+
+### [2026-05-29 06:57] - core_claim_plus
+- Completed final verification of method/problem separation, scoring coverage, train/test artifacts, and download URL accessibility.
+- Refined method-agnostic gym documentation to avoid leaking implementation details into from-scratch instructions.
+- Confirmed `python validate.py --compare` passes after the final scoring and documentation cleanup.
+
+### [2026-05-29 06:59] - core_claim_plus
+- Re-ran `python validate.py --compare`, shell syntax checks, and Python compilation checks after auditing the packaged workspace.
+- Removed the train/test helper evaluator RNG split so validation now reports that all evaluators read saved method artifacts without regeneration warnings.
+- Kept the final milestone at `core_claim_plus`: the best packaged result remains the 40-epoch reduced-scale DINOv2 CrossJEPA ModelNet40 artifact at 63.78% linear accuracy versus 3.08% random features.
+
+### [2026-05-29 07:03] - core_claim_plus
+- Completed final verification of workspace cleanliness, download URL accessibility, scoring rubric sanity, and method/problem separation.
+- Reworded a strict problem-definition sentence and made the feature evaluator less dependent on the reproduced method's artifact name.
+- Confirmed `python validate.py --compare`, script syntax checks, and Python compilation checks pass; kept the final milestone at `core_claim_plus`.
+
+### [2026-12-09] - core_claim_plus (hardening iteration)
+- Rebuilt the reproduction at the paper's model scale:
+  - Point-BERT encoder, 18 layers, 8.43M parameters;
+  - 12-layer pose-conditioned predictor, 13.95M parameters in total;
+  - DINOv2 ViT-B/14 targets on 224-px renders;
+  - lr 1e-3 with warm-up, 300 epochs.
+- Pretraining still uses the ModelNet40 train split only.
+- Hidden-test linear accuracy is 87.80, against 82.94 for the random-init encoder and 78.89 for the training-free descriptor. Seed reruns give 87.93 / 87.93.
+- Removing pose conditioning (87.07) and shuffling targets (50.93) both lower the score, in the paper's direction.
+- The hidden test now scores a submitted TorchScript encoder against evaluator-owned data, with a measured 9.0M stored-size budget. See `HARDENING.md`.
+- The milestone stays `core_claim_plus`:
+  - the paper's algorithm is implemented as described and beats both baselines on the linear and few-shot probes;
+  - the pose-conditioning ablation also goes in the paper's direction;
+  - ScanObjectNN and the other ablation tables are not reproduced.
 
 </details>
 
