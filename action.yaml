@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit part 2: supervised shortcut (fixed lr), bigger-model and all-views variants, teacher-view and training-free shortcuts (resumes redteam/run_all.sh)"
+notes: "Redteam audit part 3: 36-view variant seeds 1-2, bigger model at lr 1e-4, seed-0 rerun determinism (resumes redteam/run_all.sh)"
