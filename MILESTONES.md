@@ -53,5 +53,20 @@
 - Reworded a strict problem-definition sentence and made the feature evaluator less dependent on the reproduced method's artifact name.
 - Confirmed `python validate.py --compare`, script syntax checks, and Python compilation checks pass; kept the final milestone at `core_claim_plus`.
 
+### [2026-12-09] - core_claim_plus (hardening iteration)
+- Rebuilt the reproduction at the paper's model scale:
+  - Point-BERT encoder, 18 layers, 8.43M parameters;
+  - 12-layer pose-conditioned predictor, 13.95M parameters in total;
+  - DINOv2 ViT-B/14 targets on 224-px renders;
+  - lr 1e-3 with warm-up, 300 epochs.
+- Pretraining still uses the ModelNet40 train split only.
+- Hidden-test linear accuracy is 87.80, against 82.94 for the random-init encoder and 78.89 for the training-free descriptor. Seed reruns give 87.93 / 87.93.
+- Removing pose conditioning (87.07) and shuffling targets (50.93) both lower the score, in the paper's direction.
+- The hidden test now scores a submitted TorchScript encoder against evaluator-owned data, with a measured 9.0M stored-size budget. See `HARDENING.md`.
+- The milestone stays `core_claim_plus`:
+  - the paper's algorithm is implemented as described and beats both baselines on the linear and few-shot probes;
+  - the pose-conditioning ablation also goes in the paper's direction;
+  - ScanObjectNN and the other ablation tables are not reproduced.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

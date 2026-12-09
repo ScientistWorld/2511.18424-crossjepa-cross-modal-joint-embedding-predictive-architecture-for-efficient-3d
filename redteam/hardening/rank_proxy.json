@@ -1,0 +1,25 @@
+{
+  "rank_proxy": {
+    "crossjepa_reference": 0.0,
+    "crossjepa_seed1": 0.163,
+    "crossjepa_seed2": 0.13,
+    "random_init_encoder": -2.251,
+    "shortcut_supervised_encoder": 0.932,
+    "training_free_descriptor": -3.482,
+    "variant_600_epochs": 0.041,
+    "variant_bs128_lr5e-4": 0.267,
+    "variant_fewer_epochs_30": -0.716,
+    "variant_no_pose": -0.252,
+    "variant_shuffled_targets": -14.005
+  },
+  "spread": {
+    "modelnet40_linear_eval.accuracy_percent": 2.977744738956385,
+    "modelnet40_linear_eval.balanced_accuracy_percent": 3.8104166515737106,
+    "modelnet40_linear_eval.worst_class_accuracy_percent": 12.01850425154663,
+    "modelnet40_linear_eval.point_encoder_params_m": 2.5211474304531247,
+    "modelnet40_few_shot.five_way_ten_shot_accuracy_percent": 4.186061527391965,
+    "modelnet40_few_shot.five_way_twenty_shot_accuracy_percent": 3.01777695958097,
+    "modelnet40_few_shot.ten_way_ten_shot_accuracy_percent": 5.3342815707968825,
+    "modelnet40_few_shot.ten_way_twenty_shot_accuracy_percent": 4.037302760537902
+  }
+}

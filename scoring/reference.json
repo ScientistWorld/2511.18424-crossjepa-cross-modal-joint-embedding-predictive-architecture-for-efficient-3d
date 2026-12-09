@@ -30,15 +30,15 @@
       "results": {
         "crossjepa_reference": {
           "type": "proposed",
-          "accuracy_percent": 87.7229,
-          "balanced_accuracy_percent": 83.4762,
+          "accuracy_percent": 87.8039,
+          "balanced_accuracy_percent": 83.5302,
           "worst_class_accuracy_percent": 30.0,
           "point_encoder_params_m": 8.4308
         },
         "random_init_encoder": {
           "type": "baseline",
-          "accuracy_percent": 83.0632,
-          "balanced_accuracy_percent": 78.4244,
+          "accuracy_percent": 82.9417,
+          "balanced_accuracy_percent": 78.1453,
           "worst_class_accuracy_percent": 0.0,
           "point_encoder_params_m": 8.4308
         },
@@ -144,14 +144,14 @@
           "five_way_ten_shot_accuracy_percent": 92.65,
           "five_way_twenty_shot_accuracy_percent": 94.43,
           "ten_way_ten_shot_accuracy_percent": 87.585,
-          "ten_way_twenty_shot_accuracy_percent": 90.76
+          "ten_way_twenty_shot_accuracy_percent": 90.77
         },
         "random_init_encoder": {
           "type": "baseline",
           "five_way_ten_shot_accuracy_percent": 85.14,
           "five_way_twenty_shot_accuracy_percent": 89.47,
           "ten_way_ten_shot_accuracy_percent": 77.05,
-          "ten_way_twenty_shot_accuracy_percent": 83.635
+          "ten_way_twenty_shot_accuracy_percent": 83.665
         },
         "training_free_descriptor": {
           "type": "baseline",

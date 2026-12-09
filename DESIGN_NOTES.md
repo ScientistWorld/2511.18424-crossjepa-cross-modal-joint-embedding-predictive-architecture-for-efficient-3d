@@ -1,3 +1,5 @@
+> **Historical (pre-hardening).** This file describes the earlier gym, which scored agent-written `features.npz` artifacts on a reduced model. It is superseded by `HARDENING.md`, `scoring/`, `briefing/` and `eval/` as of 2026-12-09.
+
 # Train/Test Evaluation Design Notes
 
 ## Checked
