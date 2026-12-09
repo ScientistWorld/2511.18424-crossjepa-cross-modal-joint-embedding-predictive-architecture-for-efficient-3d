@@ -1,0 +1,7 @@
+# Trained/placed artifacts and transient backups stay out of git.
+artifacts/
+.scoring_backup/
+*.npz
+*.pt
+*_stderr.log
+__pycache__/
