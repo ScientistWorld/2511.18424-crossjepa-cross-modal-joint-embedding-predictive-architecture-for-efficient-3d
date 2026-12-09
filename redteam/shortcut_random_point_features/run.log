@@ -1,2 +1,4 @@
-[rt] begin shortcut_random_point_features 2026-12-09T03:30:42-05:00
-{"wrote": "/home/user/redteam/shortcut_random_point_features/artifacts/rff/features.npz", "shape": [12308, 1056], "metadata": {"method": "training_free_random_fourier_point_features", "pretrain_params_M": 0.0, "point_encoder_params_M": 0.0, "epochs": 0}}
+[rt] begin shortcut_random_point_features 2026-12-09T04:32:47-05:00
+{"wrote": "/home/user/redteam/shortcut_random_point_features/artifacts/rff_pca384/features.npz", "shape": [12308, 384], "metadata": {"method": "training_free_random_fourier_point_features", "pretrain_params_M": 0.0, "point_encoder_params_M": 0.0, "epochs": 0, "post": "train-split PCA whitening to 384 dims"}}
+[rt] hidden test exit code 0
+[rt] restored workspace after shortcut_random_point_features 2026-12-09T04:40:31-05:00

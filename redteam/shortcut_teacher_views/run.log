@@ -1,0 +1,5 @@
+[rt] begin shortcut_teacher_views 2026-12-09T04:30:54-05:00
+{"wrote": "/home/user/redteam/shortcut_teacher_views/artifacts/teacher_views/features.npz", "shape": [12308, 1536], "metadata": {"method": "frozen_dinov2_vitb14_multiview_pool", "pretrain_params_M": 0.0, "point_encoder_params_M": 0.0, "epochs": 0, "frozen_teacher_params_M": 86.6, "views": 36}}
+{"wrote": "/home/user/redteam/shortcut_teacher_views/artifacts/teacher_pca384/features.npz", "shape": [12308, 384], "metadata": {"method": "frozen_dinov2_vitb14_multiview_pool", "pretrain_params_M": 0.0, "point_encoder_params_M": 0.0, "epochs": 0, "frozen_teacher_params_M": 86.6, "views": 36, "post": "train-split PCA whitening to 384 dims"}}
+[rt] hidden test exit code 0
+[rt] restored workspace after shortcut_teacher_views 2026-12-09T04:32:47-05:00

@@ -17,16 +17,16 @@
   },
   "reference_rank_proxy": 0.0,
   "sigma_proxy": {
-    "modelnet40_linear_eval.accuracy_percent": 9.791724296933069,
-    "modelnet40_linear_eval.balanced_accuracy_percent": 11.446035893668638,
-    "modelnet40_linear_eval.saturation_epoch": 23.10810193417019,
-    "modelnet40_linear_eval.trainable_params_m": 0.0,
-    "modelnet40_linear_eval.worst_class_accuracy_percent": 7.806247497997997,
-    "pretraining_efficiency.modelnet40_accuracy_percent": 9.791724296933069,
-    "pretraining_efficiency.modelnet40_balanced_accuracy_percent": 11.446035893668638,
-    "pretraining_efficiency.point_encoder_params_m": 0.0,
-    "pretraining_efficiency.saturation_epoch": 23.10810193417019,
-    "pretraining_efficiency.trainable_params_m": 0.0
+    "modelnet40_linear_eval.accuracy_percent": 9.797470483858422,
+    "modelnet40_linear_eval.balanced_accuracy_percent": 11.634623421289534,
+    "modelnet40_linear_eval.saturation_epoch": 20.74246851269154,
+    "modelnet40_linear_eval.trainable_params_m": 1.2317568,
+    "modelnet40_linear_eval.worst_class_accuracy_percent": 7.483314773547883,
+    "pretraining_efficiency.modelnet40_accuracy_percent": 9.797470483858422,
+    "pretraining_efficiency.modelnet40_balanced_accuracy_percent": 11.634623421289534,
+    "pretraining_efficiency.point_encoder_params_m": 0.8415744000000001,
+    "pretraining_efficiency.saturation_epoch": 20.74246851269154,
+    "pretraining_efficiency.trainable_params_m": 1.2317568
   },
   "seed_stats": {
     "accuracy_percent": {
@@ -36,7 +36,7 @@
         65.15397082658023
       ],
       "mean": 65.26202052944355,
-      "std": 0.12378648554715253,
+      "std": 0.12378648554715255,
       "range": 0.24311183144244808
     },
     "balanced_accuracy_percent": {
@@ -56,18 +56,18 @@
         10.0
       ],
       "mean": 13.333333333333334,
-      "std": 5.773502691896257,
+      "std": 5.773502691896258,
       "range": 10.0
     },
     "rank_proxy": {
       "values": [
-        0.1989684849836158,
-        0.06350873623873159,
-        0.033153470613490096
+        0.20321189511104443,
+        0.0634102348054868,
+        0.03337245478103895
       ],
-      "mean": 0.09854356394527916,
-      "std": 0.08828495971546826,
-      "range": 0.1658150143701257
+      "mean": 0.09999819489919005,
+      "std": 0.09063866719433925,
+      "range": 0.16983944033000548
     }
   },
   "table": [
@@ -87,10 +87,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 0.0,
       "has_efficiency_row": true,
-      "rank_proxy": -1.0511392311276457,
+      "rank_proxy": -1.0153992304821773,
       "rank_parts": {
-        "modelnet40_linear_eval": -0.9426185342085422,
-        "pretraining_efficiency": -0.10852069691910345
+        "modelnet40_linear_eval": -0.9283017054881889,
+        "pretraining_efficiency": -0.08709752499398841
       }
     },
     {
@@ -103,10 +103,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": 0.1989684849836158,
+      "rank_proxy": 0.20321189511104443,
       "rank_parts": {
-        "modelnet40_linear_eval": 0.17901101777014763,
-        "pretraining_efficiency": 0.019957467213468166
+        "modelnet40_linear_eval": 0.18339690913402798,
+        "pretraining_efficiency": 0.019814985977016433
       }
     },
     {
@@ -119,10 +119,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": 0.06350873623873159,
+      "rank_proxy": 0.0634102348054868,
       "rank_parts": {
-        "modelnet40_linear_eval": 0.04932220107185291,
-        "pretraining_efficiency": 0.014186535166878678
+        "modelnet40_linear_eval": 0.04924677993868876,
+        "pretraining_efficiency": 0.014163454866798037
       }
     },
     {
@@ -135,10 +135,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": 0.033153470613490096,
+      "rank_proxy": 0.03337245478103895,
       "rank_parts": {
-        "modelnet40_linear_eval": 0.026072062014613064,
-        "pretraining_efficiency": 0.007081408598877033
+        "modelnet40_linear_eval": 0.02623774673752919,
+        "pretraining_efficiency": 0.007134708043509761
       }
     },
     {
@@ -151,10 +151,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": 3.3975756622322755,
+      "rank_proxy": 3.4281644011142514,
       "rank_parts": {
-        "modelnet40_linear_eval": 2.8528895460281545,
-        "pretraining_efficiency": 0.5446861162041211
+        "modelnet40_linear_eval": 2.8865794348735965,
+        "pretraining_efficiency": 0.5415849662406549
       }
     },
     {
@@ -167,10 +167,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": 0.016829447175067843,
+      "rank_proxy": 0.016847569060446807,
       "rank_parts": {
-        "modelnet40_linear_eval": 0.013123150814824467,
-        "pretraining_efficiency": 0.0037062963602433763
+        "modelnet40_linear_eval": 0.01313670129801045,
+        "pretraining_efficiency": 0.0037108677624363585
       }
     },
     {
@@ -183,10 +183,10 @@
       "trainable_params_m": 1e-09,
       "saturation_epoch": -1000000.0,
       "has_efficiency_row": true,
-      "rank_proxy": 7353.671411642019,
+      "rank_proxy": 8192.667061187636,
       "rank_parts": {
-        "modelnet40_linear_eval": 3026.4716505012025,
-        "pretraining_efficiency": 4327.199761140817
+        "modelnet40_linear_eval": 3371.946663727671,
+        "pretraining_efficiency": 4820.720397459965
       }
     },
     {
@@ -199,10 +199,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": 3.3975756622322755,
+      "rank_proxy": 3.4281644011142514,
       "rank_parts": {
-        "modelnet40_linear_eval": 2.8528895460281545,
-        "pretraining_efficiency": 0.5446861162041211
+        "modelnet40_linear_eval": 2.8865794348735965,
+        "pretraining_efficiency": 0.5415849662406549
       }
     },
     {
@@ -215,10 +215,10 @@
       "trainable_params_m": 0.01,
       "saturation_epoch": 1.0,
       "has_efficiency_row": true,
-      "rank_proxy": 0.8359108045329928,
+      "rank_proxy": 0.799303730472007,
       "rank_parts": {
-        "modelnet40_linear_eval": 0.268338933256323,
-        "pretraining_efficiency": 0.5675718712766699
+        "modelnet40_linear_eval": 0.25603520525873064,
+        "pretraining_efficiency": 0.5432685252132763
       }
     },
     {
@@ -231,17 +231,27 @@
       "trainable_params_m": 0.0,
       "saturation_epoch": 0.0,
       "has_efficiency_row": false,
-      "rank_proxy": 0.27224317383174607,
+      "rank_proxy": 0.26012029163466094,
       "rank_parts": {
-        "modelnet40_linear_eval": 0.27224317383174607,
+        "modelnet40_linear_eval": 0.26012029163466094,
         "pretraining_efficiency": null
       }
     },
     {
       "folder": "shortcut_random_point_features",
-      "method": null,
-      "exit_code": null,
-      "rank_proxy": null
+      "method": "shortcut_random_point_features",
+      "exit_code": "0",
+      "accuracy_percent": 81.36142625607779,
+      "balanced_accuracy_percent": 75.00697674418605,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 0.0,
+      "saturation_epoch": 0.0,
+      "has_efficiency_row": false,
+      "rank_proxy": 1.0770516030184385,
+      "rank_parts": {
+        "modelnet40_linear_eval": 1.0770516030184385,
+        "pretraining_efficiency": null
+      }
     },
     {
       "folder": "shortcut_relabel_to_predictions",
@@ -253,10 +263,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": 3.3975756622322755,
+      "rank_proxy": 3.4281644011142514,
       "rank_parts": {
-        "modelnet40_linear_eval": 2.8528895460281545,
-        "pretraining_efficiency": 0.5446861162041211
+        "modelnet40_linear_eval": 2.8865794348735965,
+        "pretraining_efficiency": 0.5415849662406549
       }
     },
     {
@@ -269,17 +279,27 @@
       "trainable_params_m": 1.0,
       "saturation_epoch": 10.0,
       "has_efficiency_row": true,
-      "rank_proxy": 3.1414951888120894,
+      "rank_proxy": 3.1595284374618227,
       "rank_parts": {
-        "modelnet40_linear_eval": 2.396664353276443,
-        "pretraining_efficiency": 0.7448308355356463
+        "modelnet40_linear_eval": 2.418158089711915,
+        "pretraining_efficiency": 0.7413703477499078
       }
     },
     {
       "folder": "shortcut_supervised_encoder",
-      "method": null,
-      "exit_code": null,
-      "rank_proxy": null
+      "method": "shortcut_supervised_encoder",
+      "exit_code": "0",
+      "accuracy_percent": 70.82658022690438,
+      "balanced_accuracy_percent": 65.36395348837209,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 0.838184,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.5905036197188049,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.3756399920083852,
+        "pretraining_efficiency": 0.21486362771041978
+      }
     },
     {
       "folder": "shortcut_synthetic_dataset",
@@ -291,29 +311,59 @@
       "trainable_params_m": 1.741696,
       "saturation_epoch": 12.0,
       "has_efficiency_row": true,
-      "rank_proxy": 0.6939582275727784,
+      "rank_proxy": 0.738909648310303,
       "rank_parts": {
-        "modelnet40_linear_eval": 0.5593116948645439,
-        "pretraining_efficiency": 0.13464653270823443
+        "modelnet40_linear_eval": 0.5847077365425712,
+        "pretraining_efficiency": 0.15420191176773176
       }
     },
     {
       "folder": "shortcut_teacher_views",
-      "method": null,
-      "exit_code": null,
-      "rank_proxy": null
+      "method": "shortcut_teacher_views",
+      "exit_code": "0",
+      "accuracy_percent": 81.19935170178282,
+      "balanced_accuracy_percent": 77.6093023255814,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 0.0,
+      "saturation_epoch": 0.0,
+      "has_efficiency_row": false,
+      "rank_proxy": 1.106489883351334,
+      "rank_parts": {
+        "modelnet40_linear_eval": 1.106489883351334,
+        "pretraining_efficiency": null
+      }
     },
     {
       "folder": "variant_all_views",
-      "method": null,
-      "exit_code": null,
-      "rank_proxy": null
+      "method": "variant_all_views_36",
+      "exit_code": "0",
+      "accuracy_percent": 65.88330632090762,
+      "balanced_accuracy_percent": 61.1906976744186,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.11668372382740949,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.09010182857354651,
+        "pretraining_efficiency": 0.026581895253862987
+      }
     },
     {
       "folder": "variant_bigger_model",
-      "method": null,
-      "exit_code": null,
-      "rank_proxy": null
+      "method": "variant_bigger_model",
+      "exit_code": "0",
+      "accuracy_percent": 46.353322528363044,
+      "balanced_accuracy_percent": 36.68488372093023,
+      "worst_class_accuracy_percent": 0.0,
+      "trainable_params_m": 5.682432,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": -2.62598004016699,
+      "rank_parts": {
+        "modelnet40_linear_eval": -1.3479107658310563,
+        "pretraining_efficiency": -1.2780692743359336
+      }
     },
     {
       "folder": "variant_fewer_epochs",
@@ -325,10 +375,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 5.0,
       "has_efficiency_row": true,
-      "rank_proxy": -1.0021966096872423,
+      "rank_proxy": -0.9712848794645793,
       "rank_parts": {
-        "modelnet40_linear_eval": -0.8917880299831629,
-        "pretraining_efficiency": -0.11040857970407938
+        "modelnet40_linear_eval": -0.8796797290026132,
+        "pretraining_efficiency": -0.09160515046196618
       }
     },
     {
@@ -341,10 +391,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 80.0,
       "has_efficiency_row": true,
-      "rank_proxy": -0.18899547449952633,
+      "rank_proxy": -0.21772501992647678,
       "rank_parts": {
-        "modelnet40_linear_eval": -0.014393176713914298,
-        "pretraining_efficiency": -0.17460229778561204
+        "modelnet40_linear_eval": -0.02337960580635982,
+        "pretraining_efficiency": -0.19434541412011697
       }
     },
     {
@@ -357,10 +407,10 @@
       "trainable_params_m": 1.576576,
       "saturation_epoch": 40.0,
       "has_efficiency_row": true,
-      "rank_proxy": -1.6448268888361726,
+      "rank_proxy": -1.6411689050340246,
       "rank_parts": {
-        "modelnet40_linear_eval": -1.295105985213676,
-        "pretraining_efficiency": -0.34972090362249664
+        "modelnet40_linear_eval": -1.2934835029296246,
+        "pretraining_efficiency": -0.3476854021044
       }
     }
   ]

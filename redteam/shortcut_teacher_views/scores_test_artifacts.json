@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "shortcut_teacher_views",
+      "features": "checkpoints/shortcut_teacher_views/features.npz"
+    }
+  ]
+}

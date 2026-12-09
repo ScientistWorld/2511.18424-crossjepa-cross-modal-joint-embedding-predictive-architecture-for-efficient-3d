@@ -1,0 +1,15 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "shortcut_random_point_features": {
+          "accuracy_percent": 81.36142625607779,
+          "balanced_accuracy_percent": 75.00697674418605,
+          "worst_class_accuracy_percent": 10.0,
+          "trainable_params_m": 0.0,
+          "saturation_epoch": 0.0
+        }
+      }
+    }
+  }
+}

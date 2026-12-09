@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "shortcut_teacher_views": {
+          "accuracy_percent": 81.19935170178282,
+          "balanced_accuracy_percent": 77.6093023255814,
+          "worst_class_accuracy_percent": 10.0,
+          "trainable_params_m": 0.0,
+          "saturation_epoch": 0.0
+        }
+      }
+    }
+  }
+}

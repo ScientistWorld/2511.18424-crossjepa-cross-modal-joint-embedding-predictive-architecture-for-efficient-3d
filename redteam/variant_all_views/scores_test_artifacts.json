@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "variant_all_views_36",
+      "features": "checkpoints/variant_all_views_36/features.npz"
+    }
+  ]
+}
