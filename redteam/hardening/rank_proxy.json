@@ -8,7 +8,12 @@
     "training_free_descriptor": -3.482,
     "variant_600_epochs": 0.041,
     "variant_bs128_lr5e-4": 0.267,
+    "variant_bs128_lr5e-4_seed1": 0.056,
+    "variant_bs128_lr5e-4_seed2": 0.01,
     "variant_fewer_epochs_30": -0.716,
+    "variant_multilayer_readout": 0.245,
+    "variant_multilayer_readout_seed1": 0.366,
+    "variant_multilayer_readout_seed2": 0.143,
     "variant_no_pose": -0.252,
     "variant_shuffled_targets": -14.005
   },

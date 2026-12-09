@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Main hardening job: paper-scale CrossJEPA reference (300 ep) + baselines -> gym scores; seeds 1-2; weaker (30 ep, no pose, shuffled targets) and better (600 ep, bs128) variants; supervised shortcut; shortcut sandbox through scripts/evaluate_test.sh; validate."
+notes: "Job C (headroom check): paired seeds 1-2 of the better bs128/lr5e-4 variant, multi-layer read-out variant on reference + seeds (no retraining), rescore all runs with the hidden-test code, recompute rank proxies."

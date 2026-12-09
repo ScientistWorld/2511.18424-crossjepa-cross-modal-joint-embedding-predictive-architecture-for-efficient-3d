@@ -50,10 +50,40 @@
           "worst_class_accuracy_percent": 30.0,
           "point_encoder_params_m": 8.43085
         },
+        "variant_bs128_lr5e-4_seed1": {
+          "accuracy_percent": 88.83274381000506,
+          "balanced_accuracy_percent": 84.56810367524187,
+          "worst_class_accuracy_percent": 20.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_bs128_lr5e-4_seed2": {
+          "accuracy_percent": 88.8832743810005,
+          "balanced_accuracy_percent": 84.39724521806006,
+          "worst_class_accuracy_percent": 20.0,
+          "point_encoder_params_m": 8.43085
+        },
         "variant_fewer_epochs_30": {
           "accuracy_percent": 86.91258211217787,
           "balanced_accuracy_percent": 82.28157426339354,
           "worst_class_accuracy_percent": 10.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_multilayer_readout": {
+          "accuracy_percent": 89.74229408792318,
+          "balanced_accuracy_percent": 85.3045836894637,
+          "worst_class_accuracy_percent": 6.666666666666667,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_multilayer_readout_seed1": {
+          "accuracy_percent": 89.38858009095503,
+          "balanced_accuracy_percent": 85.30628839923884,
+          "worst_class_accuracy_percent": 16.666666666666664,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_multilayer_readout_seed2": {
+          "accuracy_percent": 89.79282465891865,
+          "balanced_accuracy_percent": 85.22163524685105,
+          "worst_class_accuracy_percent": 16.666666666666664,
           "point_encoder_params_m": 8.43085
         },
         "variant_no_pose": {
@@ -120,11 +150,41 @@
           "ten_way_ten_shot_accuracy_percent": 87.59236781356164,
           "ten_way_twenty_shot_accuracy_percent": 90.7100680670049
         },
+        "variant_bs128_lr5e-4_seed1": {
+          "five_way_ten_shot_accuracy_percent": 92.56282769101209,
+          "five_way_twenty_shot_accuracy_percent": 94.87020319473892,
+          "ten_way_ten_shot_accuracy_percent": 87.9861325914813,
+          "ten_way_twenty_shot_accuracy_percent": 91.08110368952187
+        },
+        "variant_bs128_lr5e-4_seed2": {
+          "five_way_ten_shot_accuracy_percent": 92.21511708965896,
+          "five_way_twenty_shot_accuracy_percent": 94.7266919310655,
+          "ten_way_ten_shot_accuracy_percent": 87.73330917062108,
+          "ten_way_twenty_shot_accuracy_percent": 91.0047523839807
+        },
         "variant_fewer_epochs_30": {
           "five_way_ten_shot_accuracy_percent": 91.65875319274599,
           "five_way_twenty_shot_accuracy_percent": 93.70939848259874,
           "ten_way_ten_shot_accuracy_percent": 86.93194516250107,
           "ten_way_twenty_shot_accuracy_percent": 89.7210811595192
+        },
+        "variant_multilayer_readout": {
+          "five_way_ten_shot_accuracy_percent": 92.06705116180053,
+          "five_way_twenty_shot_accuracy_percent": 94.60589430378859,
+          "ten_way_ten_shot_accuracy_percent": 87.56817992565317,
+          "ten_way_twenty_shot_accuracy_percent": 90.70506883468873
+        },
+        "variant_multilayer_readout_seed1": {
+          "five_way_ten_shot_accuracy_percent": 91.91460388350538,
+          "five_way_twenty_shot_accuracy_percent": 94.36669483431177,
+          "ten_way_ten_shot_accuracy_percent": 87.7225006308549,
+          "ten_way_twenty_shot_accuracy_percent": 90.7184154856116
+        },
+        "variant_multilayer_readout_seed2": {
+          "five_way_ten_shot_accuracy_percent": 91.9112527204595,
+          "five_way_twenty_shot_accuracy_percent": 94.488578062795,
+          "ten_way_ten_shot_accuracy_percent": 87.79168753636758,
+          "ten_way_twenty_shot_accuracy_percent": 90.80998061896392
         },
         "variant_no_pose": {
           "five_way_ten_shot_accuracy_percent": 91.97308007336514,
@@ -150,7 +210,12 @@
     "training_free_descriptor": "ok",
     "variant_600_epochs": "ok",
     "variant_bs128_lr5e-4": "ok",
+    "variant_bs128_lr5e-4_seed1": "ok",
+    "variant_bs128_lr5e-4_seed2": "ok",
     "variant_fewer_epochs_30": "ok",
+    "variant_multilayer_readout": "ok",
+    "variant_multilayer_readout_seed1": "ok",
+    "variant_multilayer_readout_seed2": "ok",
     "variant_no_pose": "ok",
     "variant_shuffled_targets": "ok"
   }
