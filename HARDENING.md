@@ -5,7 +5,7 @@ This is the final iteration of the CrossJEPA gym (paper 2511.18424). `REDTEAM.md
 - most shortcuts beat the reference, because the hidden test trusted agent-written features, labels, splits and budget metadata;
 - the reference (64.1% ModelNet40 linear accuracy) lost to learning nothing: a training-free descriptor scored 81.4.
 
-All fixes were decided from that report and applied together. They were checked in one smoke job (`5eb75656-d7a`) and one main job (`8694cd69-53d`). A final job (job C, below) added paired seeds for the headroom check.
+All fixes were decided from that report and applied together. They were checked in one smoke job (`5eb75656-d7a`) and one main job (`8694cd69-53d`). A final job (`f5424837-1f7`, job C) added paired seeds for the headroom check.
 
 **Where the numbers come from.**
 - Every "after" number is produced by the real hidden-test code: `python -m eval.test.evaluate`, the code `scripts/evaluate_test.sh` calls.
@@ -54,7 +54,7 @@ The reproduced method now beats every non-trivial baseline on every accuracy met
 
 **Seed noise.**
 - Seeds 0/1/2 of the reference recipe score 87.80 / 87.93 / 87.93 accuracy (std 0.06) and 87.59 / 87.13 / 87.40 on 10w10s.
-- The evaluator is deterministic for a fixed artifact on the same hardware. *(Job C rescored the reference artifact; see section 4.)*
+- The evaluator is deterministic for a fixed artifact on the same hardware. Job C rescored every saved run in a new job and reproduced all earlier numbers exactly (reference 87.80 / 83.53 / 30 / 87.585).
 - Switching the probe from CPU to GPU float64 moved the reference by 2 test shapes (87.72 → 87.80), so allow about ±0.1 for hardware-level evaluation noise.
 
 ## 3. Shortcuts, before and after
@@ -101,7 +101,8 @@ The sandbox status lines are in `redteam/hardening/shortcut_sandbox/scores_test.
 |---|---|---|---|---|---|---|
 | reference (gym row) | – | 87.80 | 83.53 | 30 | 87.59 | 0 |
 | seed 1 / seed 2 | reference recipe, other seeds | 87.93 / 87.93 | 84.86 / 84.49 | 35 / 35 | 87.13 / 87.40 | +0.16 / +0.13 |
-| **better**: `variant_bs128_lr5e-4` | batch 128, lr 5e-4 (2× more steps) | **88.41** | **85.12** | 30 | 87.23 | **+0.27** |
+| `variant_bs128_lr5e-4` seed 0 / 1 / 2 | batch 128, lr 5e-4 (2× more steps) | 88.41 / 87.80 / 87.68 | 85.12 / 84.21 / 84.32 | 30 / 30 / 25 | 87.23 / 87.28 / 87.37 | +0.27 / +0.06 / +0.01 |
+| **better**: `variant_multilayer_readout` seed 0 / 1 / 2 | same pretrained weights as reference seeds 0 / 1 / 2; the feature concatenates cls + mean + max after blocks 6, 12 and 18 (1,728-d) instead of block 18 only | **88.65 / 88.74 / 88.21** | **84.86 / 84.94 / 84.58** | 20 / 35 / 25 | 87.62 / 87.44 / 87.47 | **+0.25 / +0.37 / +0.14** |
 | `variant_600_epochs` | 2× epochs | 87.48 | 84.46 | 40 | 86.80 | +0.04 |
 | **weaker**: `variant_no_pose` | no view-pose tokens (paper ablation) | 87.07 | 83.38 | 15 | 87.48 | −0.25 |
 | **weaker**: `variant_fewer_epochs_30` | 30 epochs | 85.74 | 81.33 | 25 | 86.83 | −0.72 |
@@ -109,7 +110,7 @@ The sandbox status lines are in `redteam/hardening/shortcut_sandbox/scores_test.
 | `training_free_descriptor` | no learning | 78.89 | 73.00 | 15 | 72.31 | −3.48 |
 | **key idea removed**: `variant_shuffled_targets` | image targets shuffled across shapes | 50.93 | 41.49 | 0 | 52.93 | −14.0 |
 
-*(Job C adds paired seeds of the better variant and a no-retraining multi-layer read-out variant; see "Headroom check" below.)*
+The bs128 and multi-layer read-out rows come from job C. The multi-layer read-out reuses each reference-seed checkpoint (`redteam/hardening/readout_variant.py`), so each comparison is paired on identical pretrained weights.
 
 **The ordering is now right.**
 - Every weaker variant ranks below the reference, and the size of each drop tracks how much was removed.
@@ -120,9 +121,13 @@ The sandbox status lines are in `redteam/hardening/shortcut_sandbox/scores_test.
 **Headroom check.**
 - **No metric sits at its bound.** Linear accuracy is 87.8 of 100, balanced 83.5, worst class 30, few-shot 87.6 to 94.4. Stored size is 8.43 against a 0 bound and a 9.0 budget.
 - **No baseline outranks the reference.** The simple baselines rank −2.25 (random init) and −3.48 (training-free closed-form descriptor). The brute-force teacher is over budget.
-- **A better variant beats the reference.** `variant_bs128_lr5e-4` scores +0.61 accuracy and +1.59 balanced, rank +0.27.
-  - The reference-recipe seeds sit at +0.13 to +0.16, so this one run beats them by only about 0.1–0.14 rank.
-  - That margin is thin; job C checks it with paired seeds.
+- **A better variant beats the reference by more than seed noise on paired comparisons.**
+  - **Read-out variant, paired accuracy gains:** +0.85 / +0.81 / +0.28, mean **+0.65**. This is about 9× the reference recipe's seed std (0.075).
+  - **Paired balanced-accuracy gains:** +1.33 / +0.08 / +0.09.
+  - **Paired rank gains:** +0.25 / +0.20 / +0.01, mean **+0.15**, against a seed std of 0.07 for the reference recipe's rank. All three are positive.
+  - The seed-2 rank gain is small because worst-class accuracy fell 35 → 25. That metric moves in 5-point steps (one shape of a 20-shape class) and carries a coefficient of only 0.1.
+  - On the primary metric the margin is clear. On the composite rank it is about 2× seed noise.
+- **A candidate that did not hold up.** The batch-128 variant looked better from one seed (+0.27). Its paired seeds 1 and 2 score 87.80 and 87.68 (rank +0.06 / +0.01), a mean of 87.96 against 87.89 for the reference recipe. It cannot be told apart from the reference, and the test treats it that way.
 - **The supervised (out-of-bounds) encoder shows real room above the reference:** 89.9 linear, 94.9 on 10w10s. The paper's 94.2 shows more room still.
 
 ## 5. Shortcuts left, and why
