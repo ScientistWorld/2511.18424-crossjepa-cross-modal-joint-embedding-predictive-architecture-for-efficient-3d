@@ -1,6 +1,10 @@
 #!/bin/bash
-# TEMPORARY (redteam audit, iteration 10): run the bundled redteam checks.
-# Restored to the gym's original content at the end of the audit.
+# Lightweight packaging audit: regenerate scores from existing artifacts and
+# validate the final reproduction environment.
+
 set -e
+
 cd /home/user
-bash redteam/run_all.sh
+
+bash scripts/evaluate.sh
+python validate.py --compare

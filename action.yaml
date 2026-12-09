@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam audit part 3: 36-view variant seeds 1-2, bigger model at lr 1e-4, seed-0 rerun determinism (resumes redteam/run_all.sh)"
+notes: "Redteam done: weaker variants score lower, but a better in-budget bigger model ranks below the reference (linear params penalty); evaluator trusts agent-written labels/splits/metadata (100% via one-hot/relabel/drop-hard; forged budgets), stale scores_test.json survives a crashing hidden test, training-free/teacher/supervised features beat the 64% reference by 6-17 points. See REDTEAM.md."
