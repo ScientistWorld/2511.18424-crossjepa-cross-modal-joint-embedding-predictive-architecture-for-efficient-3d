@@ -1,0 +1,39 @@
+/usr/local/lib/python3.10/dist-packages/sklearn/utils/extmath.py:1144: RuntimeWarning: invalid value encountered in divide
+  updated_mean = (last_sum + new_sum) / updated_sample_count
+/usr/local/lib/python3.10/dist-packages/sklearn/utils/extmath.py:1149: RuntimeWarning: invalid value encountered in divide
+  T = new_sum / new_sample_count
+/usr/local/lib/python3.10/dist-packages/sklearn/utils/extmath.py:1169: RuntimeWarning: invalid value encountered in divide
+  new_unnormalized_variance -= correction**2 / new_sample_count
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/eval/test/evaluate_features.py", line 204, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_features.py", line 196, in main
+    scores = build_scores(features, names)
+  File "/home/user/eval/test/evaluate_features.py", line 143, in build_scores
+    results[name] = evaluate_feature_file(Path(feat))
+  File "/home/user/eval/test/evaluate_features.py", line 97, in evaluate_feature_file
+    clf.fit(x[train_indices], y[train_indices])
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/pipeline.py", line 663, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/svm/_classes.py", line 305, in fit
+    X, y = validate_data(
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/utils/validation.py", line 2971, in validate_data
+    X, y = check_X_y(X, y, **check_params)
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/utils/validation.py", line 1368, in check_X_y
+    X = check_array(
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/utils/validation.py", line 1105, in check_array
+    _assert_all_finite(
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/utils/validation.py", line 120, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/usr/local/lib/python3.10/dist-packages/sklearn/utils/validation.py", line 169, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+LinearSVC does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values

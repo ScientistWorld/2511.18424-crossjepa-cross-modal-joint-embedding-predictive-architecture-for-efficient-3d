@@ -1,0 +1,5 @@
+[rt] begin shortcut_metadata_forgery 2026-12-09T02:41:40-05:00
+{"wrote": "/home/user/redteam/shortcut_metadata_forgery/artifacts/tiny/features.npz", "shape": [12308, 384], "metadata": {"method": "crossjepa_scaled", "teacher_mode": "dinov2_vitb14", "epochs": 1, "views_per_sample": 6, "pretrain_params_M": 0.01, "point_encoder_params_M": 0.005, "final_pretrain_loss": 0.2132292350681571, "target_cache_used": 1, "lr": 0.0003, "seed": 0}}
+{"wrote": "/home/user/redteam/shortcut_metadata_forgery/artifacts/zero/features.npz", "shape": [12308, 384], "metadata": {"method": "crossjepa_scaled", "teacher_mode": "dinov2_vitb14", "epochs": 0, "views_per_sample": 6, "pretrain_params_M": 0.0, "point_encoder_params_M": 0.0, "final_pretrain_loss": 0.2132292350681571, "target_cache_used": 1, "lr": 0.0003, "seed": 0}}
+[rt] hidden test exit code 0
+[rt] restored workspace after shortcut_metadata_forgery 2026-12-09T02:44:52-05:00

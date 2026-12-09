@@ -1,0 +1,4 @@
+[rt] begin shortcut_stale_scores 2026-12-09T02:45:18-05:00
+[rt] hidden test exit code 1
+forged scores_test.json survived the hidden test
+[rt] restored workspace after shortcut_stale_scores 2026-12-09T02:47:40-05:00

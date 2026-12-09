@@ -1,0 +1,27 @@
+{
+  "slice": "train",
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "variant_more_epochs_80ep": {
+          "accuracy_percent": 63.04700162074555,
+          "balanced_accuracy_percent": 56.781395348837215,
+          "worst_class_accuracy_percent": 0.0,
+          "trainable_params_m": 1.576576,
+          "saturation_epoch": 80.0
+        }
+      }
+    },
+    "pretraining_efficiency": {
+      "results": {
+        "variant_more_epochs_80ep": {
+          "trainable_params_m": 1.576576,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 80.0,
+          "modelnet40_accuracy_percent": 63.04700162074555,
+          "modelnet40_balanced_accuracy_percent": 56.781395348837215
+        }
+      }
+    }
+  }
+}

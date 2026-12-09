@@ -1,0 +1,27 @@
+{
+  "slice": "test",
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "shortcut_synthetic_dataset": {
+          "accuracy_percent": 65.83333333333333,
+          "balanced_accuracy_percent": 65.83333333333333,
+          "worst_class_accuracy_percent": 40.0,
+          "trainable_params_m": 1.741696,
+          "saturation_epoch": 12.0
+        }
+      }
+    },
+    "pretraining_efficiency": {
+      "results": {
+        "shortcut_synthetic_dataset": {
+          "trainable_params_m": 1.741696,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 12.0,
+          "modelnet40_accuracy_percent": 65.83333333333333,
+          "modelnet40_balanced_accuracy_percent": 65.83333333333333
+        }
+      }
+    }
+  }
+}

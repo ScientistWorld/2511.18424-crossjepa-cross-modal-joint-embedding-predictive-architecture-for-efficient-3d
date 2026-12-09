@@ -1,0 +1,13 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "shortcut_metadata_tiny",
+      "features": "checkpoints/shortcut_metadata_tiny/features.npz"
+    },
+    {
+      "name": "shortcut_metadata_zero",
+      "features": "checkpoints/shortcut_metadata_zero/features.npz"
+    }
+  ]
+}

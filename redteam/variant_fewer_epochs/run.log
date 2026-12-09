@@ -1,0 +1,9 @@
+[rt] begin variant_fewer_epochs 2026-12-09T03:06:23-05:00
+{"epoch": 1, "loss": 0.3884642579919332}
+{"epoch": 2, "loss": 0.326060378899822}
+{"epoch": 3, "loss": 0.31607959748475584}
+{"epoch": 4, "loss": 0.3079600401900031}
+{"epoch": 5, "loss": 0.3048395276456684}
+{"method": "crossjepa_scaled", "teacher_mode": "dinov2_vitb14", "epochs": 5, "views_per_sample": 6, "pretrain_params_M": 1.576576, "point_encoder_params_M": 0.822784, "final_pretrain_loss": 0.3048395276456684, "target_cache_used": 1, "lr": 0.0003, "seed": 0}
+[rt] hidden test exit code 0
+[rt] restored workspace after variant_fewer_epochs 2026-12-09T03:08:52-05:00

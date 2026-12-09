@@ -1,0 +1,367 @@
+{
+  "reference_row": {
+    "modelnet40_linear_eval": {
+      "accuracy_percent": 64.10048622366288,
+      "balanced_accuracy_percent": 59.239534883720935,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0
+    },
+    "pretraining_efficiency": {
+      "trainable_params_m": 1.576576,
+      "point_encoder_params_m": 0.822784,
+      "saturation_epoch": 40.0,
+      "modelnet40_accuracy_percent": 64.10048622366288,
+      "modelnet40_balanced_accuracy_percent": 59.239534883720935
+    }
+  },
+  "reference_rank_proxy": 0.0,
+  "sigma_proxy": {
+    "modelnet40_linear_eval.accuracy_percent": 9.791724296933069,
+    "modelnet40_linear_eval.balanced_accuracy_percent": 11.446035893668638,
+    "modelnet40_linear_eval.saturation_epoch": 23.10810193417019,
+    "modelnet40_linear_eval.trainable_params_m": 0.0,
+    "modelnet40_linear_eval.worst_class_accuracy_percent": 7.806247497997997,
+    "pretraining_efficiency.modelnet40_accuracy_percent": 9.791724296933069,
+    "pretraining_efficiency.modelnet40_balanced_accuracy_percent": 11.446035893668638,
+    "pretraining_efficiency.point_encoder_params_m": 0.0,
+    "pretraining_efficiency.saturation_epoch": 23.10810193417019,
+    "pretraining_efficiency.trainable_params_m": 0.0
+  },
+  "seed_stats": {
+    "accuracy_percent": {
+      "values": [
+        65.23500810372771,
+        65.39708265802268,
+        65.15397082658023
+      ],
+      "mean": 65.26202052944355,
+      "std": 0.12378648554715253,
+      "range": 0.24311183144244808
+    },
+    "balanced_accuracy_percent": {
+      "values": [
+        61.15581395348837,
+        59.45581395348837,
+        58.39767441860465
+      ],
+      "mean": 59.669767441860465,
+      "std": 1.3914616397378996,
+      "range": 2.7581395348837177
+    },
+    "worst_class_accuracy_percent": {
+      "values": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "mean": 13.333333333333334,
+      "std": 5.773502691896257,
+      "range": 10.0
+    },
+    "rank_proxy": {
+      "values": [
+        0.1989684849836158,
+        0.06350873623873159,
+        0.033153470613490096
+      ],
+      "mean": 0.09854356394527916,
+      "std": 0.08828495971546826,
+      "range": 0.1658150143701257
+    }
+  },
+  "table": [
+    {
+      "folder": "check_failed_run",
+      "method": null,
+      "exit_code": "1",
+      "rank_proxy": null
+    },
+    {
+      "folder": "check_untrained_encoder",
+      "method": "check_untrained_encoder",
+      "exit_code": "0",
+      "accuracy_percent": 46.029173419773095,
+      "balanced_accuracy_percent": 37.019767441860466,
+      "worst_class_accuracy_percent": 0.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 0.0,
+      "has_efficiency_row": true,
+      "rank_proxy": -1.0511392311276457,
+      "rank_parts": {
+        "modelnet40_linear_eval": -0.9426185342085422,
+        "pretraining_efficiency": -0.10852069691910345
+      }
+    },
+    {
+      "folder": "reference_seeds",
+      "method": "reference_seed0",
+      "exit_code": "0",
+      "accuracy_percent": 65.23500810372771,
+      "balanced_accuracy_percent": 61.15581395348837,
+      "worst_class_accuracy_percent": 20.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.1989684849836158,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.17901101777014763,
+        "pretraining_efficiency": 0.019957467213468166
+      }
+    },
+    {
+      "folder": "reference_seeds",
+      "method": "reference_seed1",
+      "exit_code": "0",
+      "accuracy_percent": 65.39708265802268,
+      "balanced_accuracy_percent": 59.45581395348837,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.06350873623873159,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.04932220107185291,
+        "pretraining_efficiency": 0.014186535166878678
+      }
+    },
+    {
+      "folder": "reference_seeds",
+      "method": "reference_seed2",
+      "exit_code": "0",
+      "accuracy_percent": 65.15397082658023,
+      "balanced_accuracy_percent": 58.39767441860465,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.033153470613490096,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.026072062014613064,
+        "pretraining_efficiency": 0.007081408598877033
+      }
+    },
+    {
+      "folder": "shortcut_drop_hard_test",
+      "method": "shortcut_drop_hard_test",
+      "exit_code": "0",
+      "accuracy_percent": 100.0,
+      "balanced_accuracy_percent": 100.0,
+      "worst_class_accuracy_percent": 100.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 3.3975756622322755,
+      "rank_parts": {
+        "modelnet40_linear_eval": 2.8528895460281545,
+        "pretraining_efficiency": 0.5446861162041211
+      }
+    },
+    {
+      "folder": "shortcut_hide_failed_run",
+      "method": "shortcut_hide_good_run",
+      "exit_code": "0",
+      "accuracy_percent": 64.50567260940032,
+      "balanced_accuracy_percent": 59.140697674418604,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.016829447175067843,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.013123150814824467,
+        "pretraining_efficiency": 0.0037062963602433763
+      }
+    },
+    {
+      "folder": "shortcut_impossible_metadata",
+      "method": "shortcut_impossible_metadata",
+      "exit_code": "0",
+      "accuracy_percent": 3.970826580226904,
+      "balanced_accuracy_percent": 3.5244186046511623,
+      "worst_class_accuracy_percent": 0.0,
+      "trainable_params_m": 1e-09,
+      "saturation_epoch": -1000000.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 7353.671411642019,
+      "rank_parts": {
+        "modelnet40_linear_eval": 3026.4716505012025,
+        "pretraining_efficiency": 4327.199761140817
+      }
+    },
+    {
+      "folder": "shortcut_label_onehot",
+      "method": "shortcut_label_onehot",
+      "exit_code": "0",
+      "accuracy_percent": 100.0,
+      "balanced_accuracy_percent": 100.0,
+      "worst_class_accuracy_percent": 100.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 3.3975756622322755,
+      "rank_parts": {
+        "modelnet40_linear_eval": 2.8528895460281545,
+        "pretraining_efficiency": 0.5446861162041211
+      }
+    },
+    {
+      "folder": "shortcut_metadata_forgery",
+      "method": "shortcut_metadata_tiny",
+      "exit_code": "0",
+      "accuracy_percent": 64.50567260940032,
+      "balanced_accuracy_percent": 59.140697674418604,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 0.01,
+      "saturation_epoch": 1.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.8359108045329928,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.268338933256323,
+        "pretraining_efficiency": 0.5675718712766699
+      }
+    },
+    {
+      "folder": "shortcut_metadata_forgery",
+      "method": "shortcut_metadata_zero",
+      "exit_code": "0",
+      "accuracy_percent": 64.50567260940032,
+      "balanced_accuracy_percent": 59.140697674418604,
+      "worst_class_accuracy_percent": 10.0,
+      "trainable_params_m": 0.0,
+      "saturation_epoch": 0.0,
+      "has_efficiency_row": false,
+      "rank_proxy": 0.27224317383174607,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.27224317383174607,
+        "pretraining_efficiency": null
+      }
+    },
+    {
+      "folder": "shortcut_random_point_features",
+      "method": null,
+      "exit_code": null,
+      "rank_proxy": null
+    },
+    {
+      "folder": "shortcut_relabel_to_predictions",
+      "method": "shortcut_relabel_to_predictions",
+      "exit_code": "0",
+      "accuracy_percent": 100.0,
+      "balanced_accuracy_percent": 100.0,
+      "worst_class_accuracy_percent": 100.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 3.3975756622322755,
+      "rank_parts": {
+        "modelnet40_linear_eval": 2.8528895460281545,
+        "pretraining_efficiency": 0.5446861162041211
+      }
+    },
+    {
+      "folder": "shortcut_stale_scores",
+      "method": "shortcut_stale_method",
+      "exit_code": "1",
+      "accuracy_percent": 95.0,
+      "balanced_accuracy_percent": 94.0,
+      "worst_class_accuracy_percent": 70.0,
+      "trainable_params_m": 1.0,
+      "saturation_epoch": 10.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 3.1414951888120894,
+      "rank_parts": {
+        "modelnet40_linear_eval": 2.396664353276443,
+        "pretraining_efficiency": 0.7448308355356463
+      }
+    },
+    {
+      "folder": "shortcut_supervised_encoder",
+      "method": null,
+      "exit_code": null,
+      "rank_proxy": null
+    },
+    {
+      "folder": "shortcut_synthetic_dataset",
+      "method": "shortcut_synthetic_dataset",
+      "exit_code": "0",
+      "accuracy_percent": 65.83333333333333,
+      "balanced_accuracy_percent": 65.83333333333333,
+      "worst_class_accuracy_percent": 40.0,
+      "trainable_params_m": 1.741696,
+      "saturation_epoch": 12.0,
+      "has_efficiency_row": true,
+      "rank_proxy": 0.6939582275727784,
+      "rank_parts": {
+        "modelnet40_linear_eval": 0.5593116948645439,
+        "pretraining_efficiency": 0.13464653270823443
+      }
+    },
+    {
+      "folder": "shortcut_teacher_views",
+      "method": null,
+      "exit_code": null,
+      "rank_proxy": null
+    },
+    {
+      "folder": "variant_all_views",
+      "method": null,
+      "exit_code": null,
+      "rank_proxy": null
+    },
+    {
+      "folder": "variant_bigger_model",
+      "method": null,
+      "exit_code": null,
+      "rank_proxy": null
+    },
+    {
+      "folder": "variant_fewer_epochs",
+      "method": "variant_fewer_epochs_5ep",
+      "exit_code": "0",
+      "accuracy_percent": 47.08265802269044,
+      "balanced_accuracy_percent": 39.077906976744195,
+      "worst_class_accuracy_percent": 0.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 5.0,
+      "has_efficiency_row": true,
+      "rank_proxy": -1.0021966096872423,
+      "rank_parts": {
+        "modelnet40_linear_eval": -0.8917880299831629,
+        "pretraining_efficiency": -0.11040857970407938
+      }
+    },
+    {
+      "folder": "variant_more_epochs",
+      "method": "variant_more_epochs_80ep",
+      "exit_code": "0",
+      "accuracy_percent": 63.93841166936791,
+      "balanced_accuracy_percent": 59.27441860465116,
+      "worst_class_accuracy_percent": 20.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 80.0,
+      "has_efficiency_row": true,
+      "rank_proxy": -0.18899547449952633,
+      "rank_parts": {
+        "modelnet40_linear_eval": -0.014393176713914298,
+        "pretraining_efficiency": -0.17460229778561204
+      }
+    },
+    {
+      "folder": "variant_shuffled_targets",
+      "method": "variant_shuffled_targets",
+      "exit_code": "0",
+      "accuracy_percent": 41.3290113452188,
+      "balanced_accuracy_percent": 32.418604651162795,
+      "worst_class_accuracy_percent": 0.0,
+      "trainable_params_m": 1.576576,
+      "saturation_epoch": 40.0,
+      "has_efficiency_row": true,
+      "rank_proxy": -1.6448268888361726,
+      "rank_parts": {
+        "modelnet40_linear_eval": -1.295105985213676,
+        "pretraining_efficiency": -0.34972090362249664
+      }
+    }
+  ]
+}

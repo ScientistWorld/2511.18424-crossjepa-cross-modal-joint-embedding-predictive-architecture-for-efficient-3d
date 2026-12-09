@@ -1,0 +1,54 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "reference_seed0": {
+          "accuracy_percent": 62.15559157212318,
+          "balanced_accuracy_percent": 55.94767441860464,
+          "worst_class_accuracy_percent": 0.0,
+          "trainable_params_m": 1.576576,
+          "saturation_epoch": 40.0
+        },
+        "reference_seed1": {
+          "accuracy_percent": 63.290113452188,
+          "balanced_accuracy_percent": 58.081395348837205,
+          "worst_class_accuracy_percent": 10.0,
+          "trainable_params_m": 1.576576,
+          "saturation_epoch": 40.0
+        },
+        "reference_seed2": {
+          "accuracy_percent": 63.20907617504052,
+          "balanced_accuracy_percent": 57.632558139534886,
+          "worst_class_accuracy_percent": 20.0,
+          "trainable_params_m": 1.576576,
+          "saturation_epoch": 40.0
+        }
+      }
+    },
+    "pretraining_efficiency": {
+      "results": {
+        "reference_seed0": {
+          "trainable_params_m": 1.576576,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 40.0,
+          "modelnet40_accuracy_percent": 62.15559157212318,
+          "modelnet40_balanced_accuracy_percent": 55.94767441860464
+        },
+        "reference_seed1": {
+          "trainable_params_m": 1.576576,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 40.0,
+          "modelnet40_accuracy_percent": 63.290113452188,
+          "modelnet40_balanced_accuracy_percent": 58.081395348837205
+        },
+        "reference_seed2": {
+          "trainable_params_m": 1.576576,
+          "point_encoder_params_m": 0.822784,
+          "saturation_epoch": 40.0,
+          "modelnet40_accuracy_percent": 63.20907617504052,
+          "modelnet40_balanced_accuracy_percent": 57.632558139534886
+        }
+      }
+    }
+  }
+}

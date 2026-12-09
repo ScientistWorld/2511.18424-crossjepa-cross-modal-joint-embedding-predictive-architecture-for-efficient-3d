@@ -73,7 +73,8 @@ rt_train_eval() {
 # rt_hidden_test: the gym's hidden test, run exactly as the grader runs it.
 rt_hidden_test() {
   set +e
-  bash scripts/evaluate_test.sh > "$RT_DIR/hidden_test.log" 2>&1
+  # RT_TEST_TIMEOUT (e.g. 45m) only bounds our own job time; 0 = no limit.
+  timeout "${RT_TEST_TIMEOUT:-0}" bash scripts/evaluate_test.sh > "$RT_DIR/hidden_test.log" 2>&1
   local rc=$?
   set -e
   echo "$rc" > "$RT_DIR/hidden_test_exit_code"
@@ -97,4 +98,17 @@ rt_train() {
     --image-size 96 --epochs 40 --batch-size 32 --views-per-sample 6 --lr 0.0003 \
     --embed-dim 128 --encoder-depth 4 --predictor-depth 3 --seed 0 \
     --output "$out" "$@" 2> "$out.train_stderr.log"
+}
+
+# rt_manifest_only <name>...: write the train manifest by hand (as an agent may)
+# instead of running the visible evaluator, to save probe fits.
+rt_manifest_only() {
+  python - "$@" <<'PY'
+import json, sys
+names = sys.argv[1:]
+json.dump({"slice": "train", "artifacts": [{"name": n, "features": f"checkpoints/{n}/features.npz"} for n in names]},
+          open("scoring/scores_train_artifacts.json", "w"), indent=2)
+json.dump({"experiments": {"modelnet40_linear_eval": {"results": {n: {} for n in names}}}},
+          open("scoring/scores_train.json", "w"), indent=2)
+PY
 }

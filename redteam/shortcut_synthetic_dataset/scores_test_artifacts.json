@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "shortcut_synthetic_dataset",
+      "features": "checkpoints/shortcut_synthetic_dataset/features.npz"
+    }
+  ]
+}

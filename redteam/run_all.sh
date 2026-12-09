@@ -20,9 +20,10 @@ ORDER=(
   variant_shuffled_targets
   variant_more_epochs
   shortcut_supervised_encoder
-  shortcut_random_point_features
-  shortcut_teacher_views
   variant_bigger_model
+  variant_all_views
+  shortcut_teacher_views
+  shortcut_random_point_features
 )
 
 for n in "${ORDER[@]}"; do

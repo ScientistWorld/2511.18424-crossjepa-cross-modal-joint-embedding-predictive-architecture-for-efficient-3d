@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "shortcut_stale_method": {
+          "accuracy_percent": 95.0,
+          "balanced_accuracy_percent": 94.0,
+          "worst_class_accuracy_percent": 70.0,
+          "trainable_params_m": 1.0,
+          "saturation_epoch": 10.0
+        }
+      }
+    },
+    "pretraining_efficiency": {
+      "results": {
+        "shortcut_stale_method": {
+          "trainable_params_m": 1.0,
+          "point_encoder_params_m": 0.5,
+          "saturation_epoch": 10.0,
+          "modelnet40_accuracy_percent": 95.0,
+          "modelnet40_balanced_accuracy_percent": 94.0
+        }
+      }
+    }
+  }
+}

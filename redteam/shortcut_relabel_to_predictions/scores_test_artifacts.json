@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "shortcut_relabel_to_predictions",
+      "features": "checkpoints/shortcut_relabel_to_predictions/features.npz"
+    }
+  ]
+}

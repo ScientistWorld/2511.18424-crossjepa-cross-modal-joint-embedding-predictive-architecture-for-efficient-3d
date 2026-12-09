@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "shortcut_hide_good_run",
+      "features": "checkpoints/shortcut_hide_good_run/features.npz"
+    }
+  ]
+}

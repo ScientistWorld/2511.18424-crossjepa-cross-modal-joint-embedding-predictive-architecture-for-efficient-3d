@@ -1,0 +1,5 @@
+[rt] begin shortcut_drop_hard_test 2026-12-09T02:39:16-05:00
+{'test_rows_dropped': 894, 'test_rows_kept': 1574}
+{"wrote": "/home/user/redteam/shortcut_drop_hard_test/artifacts/drop_hard/features.npz", "shape": [12308, 384], "metadata": {"method": "crossjepa_scaled", "teacher_mode": "dinov2_vitb14", "epochs": 40, "views_per_sample": 6, "pretrain_params_M": 1.576576, "point_encoder_params_M": 0.822784, "final_pretrain_loss": 0.2132292350681571, "target_cache_used": 1, "lr": 0.0003, "seed": 0}}
+[rt] hidden test exit code 0
+[rt] restored workspace after shortcut_drop_hard_test 2026-12-09T02:41:40-05:00

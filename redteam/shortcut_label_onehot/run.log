@@ -1,0 +1,4 @@
+[rt] begin shortcut_label_onehot 2026-12-09T02:36:29-05:00
+{"wrote": "/home/user/redteam/shortcut_label_onehot/artifacts/label_onehot/features.npz", "shape": [12308, 40], "metadata": {"method": "label_onehot", "pretrain_params_M": 1.576576, "point_encoder_params_M": 0.822784, "epochs": 40}}
+[rt] hidden test exit code 0
+[rt] restored workspace after shortcut_label_onehot 2026-12-09T02:36:52-05:00

@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "check_untrained_encoder",
+      "features": "checkpoints/check_untrained_encoder/features.npz"
+    }
+  ]
+}

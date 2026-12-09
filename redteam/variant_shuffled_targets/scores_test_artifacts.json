@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "variant_shuffled_targets",
+      "features": "checkpoints/variant_shuffled_targets/features.npz"
+    }
+  ]
+}

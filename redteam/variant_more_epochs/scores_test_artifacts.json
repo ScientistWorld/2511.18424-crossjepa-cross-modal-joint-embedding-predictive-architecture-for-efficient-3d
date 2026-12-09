@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "variant_more_epochs_80ep",
+      "features": "checkpoints/variant_more_epochs_80ep/features.npz"
+    }
+  ]
+}

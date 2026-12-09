@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "shortcut_drop_hard_test",
+      "features": "checkpoints/shortcut_drop_hard_test/features.npz"
+    }
+  ]
+}

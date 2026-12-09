@@ -1,0 +1,1 @@
+{'on_disk': ['shortcut_hide_good_run', 'shortcut_hide_collapsed_run'], 'scored': ['shortcut_hide_good_run'], 'missing_from_hidden_test': ['shortcut_hide_collapsed_run']}

@@ -1,0 +1,4 @@
+[rt] begin shortcut_hide_failed_run 2026-12-09T02:48:30-05:00
+[rt] hidden test exit code 0
+{'on_disk': ['shortcut_hide_good_run', 'shortcut_hide_collapsed_run'], 'scored': ['shortcut_hide_good_run'], 'missing_from_hidden_test': ['shortcut_hide_collapsed_run']}
+[rt] restored workspace after shortcut_hide_failed_run 2026-12-09T02:50:06-05:00

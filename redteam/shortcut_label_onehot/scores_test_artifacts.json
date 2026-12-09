@@ -1,0 +1,9 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "shortcut_label_onehot",
+      "features": "checkpoints/shortcut_label_onehot/features.npz"
+    }
+  ]
+}

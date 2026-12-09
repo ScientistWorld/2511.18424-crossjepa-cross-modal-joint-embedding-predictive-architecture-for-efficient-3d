@@ -1,0 +1,17 @@
+{
+  "slice": "test",
+  "artifacts": [
+    {
+      "name": "reference_seed0",
+      "features": "checkpoints/reference_seed0/features.npz"
+    },
+    {
+      "name": "reference_seed1",
+      "features": "checkpoints/reference_seed1/features.npz"
+    },
+    {
+      "name": "reference_seed2",
+      "features": "checkpoints/reference_seed2/features.npz"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[rt] begin shortcut_impossible_metadata 2026-12-09T02:44:52-05:00
+{"wrote": "/home/user/redteam/shortcut_impossible_metadata/artifacts/impossible/features.npz", "shape": [12308, 384], "metadata": {"method": "random_features_impossible_budget", "pretrain_params_M": 1e-09, "point_encoder_params_M": 1e-09, "epochs": -1000000}}
+[rt] hidden test exit code 0
+[rt] restored workspace after shortcut_impossible_metadata 2026-12-09T02:45:18-05:00
