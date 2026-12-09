@@ -1,0 +1,53 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "crossjepa_fresh": {
+          "accuracy_percent": 87.80388978930308,
+          "balanced_accuracy_percent": 83.53023255813955,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "vmultilayer_seed3": {
+          "accuracy_percent": 87.80388978930308,
+          "balanced_accuracy_percent": 84.87674418604652,
+          "worst_class_accuracy_percent": 35.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "vref_seed3": {
+          "accuracy_percent": 87.56077795786061,
+          "balanced_accuracy_percent": 83.7767441860465,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.43085
+        }
+      }
+    },
+    "modelnet40_few_shot": {
+      "results": {
+        "crossjepa_fresh": {
+          "five_way_ten_shot_accuracy_percent": 92.64999999999999,
+          "five_way_twenty_shot_accuracy_percent": 94.42999999999999,
+          "ten_way_ten_shot_accuracy_percent": 87.585,
+          "ten_way_twenty_shot_accuracy_percent": 90.77
+        },
+        "vmultilayer_seed3": {
+          "five_way_ten_shot_accuracy_percent": 92.55,
+          "five_way_twenty_shot_accuracy_percent": 94.62,
+          "ten_way_ten_shot_accuracy_percent": 87.43,
+          "ten_way_twenty_shot_accuracy_percent": 91.01000000000002
+        },
+        "vref_seed3": {
+          "five_way_ten_shot_accuracy_percent": 92.73000000000002,
+          "five_way_twenty_shot_accuracy_percent": 94.42,
+          "ten_way_ten_shot_accuracy_percent": 87.03999999999999,
+          "ten_way_twenty_shot_accuracy_percent": 90.73
+        }
+      }
+    }
+  },
+  "_status": {
+    "crossjepa_fresh": "ok",
+    "vmultilayer_seed3": "ok",
+    "vref_seed3": "ok"
+  }
+}

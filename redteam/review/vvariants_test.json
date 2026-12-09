@@ -1,0 +1,105 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "crossjepa_reference": {
+          "accuracy_percent": 87.80388978930308,
+          "balanced_accuracy_percent": 83.53023255813955,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "crossjepa_seed1": {
+          "accuracy_percent": 87.9254457050243,
+          "balanced_accuracy_percent": 84.8639534883721,
+          "worst_class_accuracy_percent": 35.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "crossjepa_seed2": {
+          "accuracy_percent": 87.9254457050243,
+          "balanced_accuracy_percent": 84.49360465116278,
+          "worst_class_accuracy_percent": 35.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_multilayer_readout": {
+          "accuracy_percent": 88.6547811993517,
+          "balanced_accuracy_percent": 84.85581395348838,
+          "worst_class_accuracy_percent": 20.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_multilayer_readout_seed1": {
+          "accuracy_percent": 88.73581847649919,
+          "balanced_accuracy_percent": 84.94302325581394,
+          "worst_class_accuracy_percent": 35.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_multilayer_readout_seed2": {
+          "accuracy_percent": 88.20907617504052,
+          "balanced_accuracy_percent": 84.58488372093024,
+          "worst_class_accuracy_percent": 25.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "vprobe_random_multilayer": {
+          "accuracy_percent": 81.44246353322528,
+          "balanced_accuracy_percent": 76.27093023255813,
+          "worst_class_accuracy_percent": 20.0,
+          "point_encoder_params_m": 8.43085
+        }
+      }
+    },
+    "modelnet40_few_shot": {
+      "results": {
+        "crossjepa_reference": {
+          "five_way_ten_shot_accuracy_percent": 92.64999999999999,
+          "five_way_twenty_shot_accuracy_percent": 94.42999999999999,
+          "ten_way_ten_shot_accuracy_percent": 87.585,
+          "ten_way_twenty_shot_accuracy_percent": 90.77
+        },
+        "crossjepa_seed1": {
+          "five_way_ten_shot_accuracy_percent": 92.88000000000002,
+          "five_way_twenty_shot_accuracy_percent": 94.73,
+          "ten_way_ten_shot_accuracy_percent": 87.13499999999999,
+          "ten_way_twenty_shot_accuracy_percent": 90.86500000000001
+        },
+        "crossjepa_seed2": {
+          "five_way_ten_shot_accuracy_percent": 92.72000000000001,
+          "five_way_twenty_shot_accuracy_percent": 94.53000000000002,
+          "ten_way_ten_shot_accuracy_percent": 87.4,
+          "ten_way_twenty_shot_accuracy_percent": 90.77000000000002
+        },
+        "variant_multilayer_readout": {
+          "five_way_ten_shot_accuracy_percent": 92.52,
+          "five_way_twenty_shot_accuracy_percent": 94.67,
+          "ten_way_ten_shot_accuracy_percent": 87.61500000000001,
+          "ten_way_twenty_shot_accuracy_percent": 90.85499999999999
+        },
+        "variant_multilayer_readout_seed1": {
+          "five_way_ten_shot_accuracy_percent": 92.63,
+          "five_way_twenty_shot_accuracy_percent": 94.82000000000001,
+          "ten_way_ten_shot_accuracy_percent": 87.435,
+          "ten_way_twenty_shot_accuracy_percent": 91.135
+        },
+        "variant_multilayer_readout_seed2": {
+          "five_way_ten_shot_accuracy_percent": 92.73,
+          "five_way_twenty_shot_accuracy_percent": 94.34,
+          "ten_way_ten_shot_accuracy_percent": 87.465,
+          "ten_way_twenty_shot_accuracy_percent": 90.855
+        },
+        "vprobe_random_multilayer": {
+          "five_way_ten_shot_accuracy_percent": 85.97999999999999,
+          "five_way_twenty_shot_accuracy_percent": 90.26,
+          "ten_way_ten_shot_accuracy_percent": 77.98500000000001,
+          "ten_way_twenty_shot_accuracy_percent": 84.14999999999998
+        }
+      }
+    }
+  },
+  "_status": {
+    "crossjepa_reference": "ok",
+    "crossjepa_seed1": "ok",
+    "crossjepa_seed2": "ok",
+    "variant_multilayer_readout": "ok",
+    "variant_multilayer_readout_seed1": "ok",
+    "variant_multilayer_readout_seed2": "ok",
+    "vprobe_random_multilayer": "ok"
+  }
+}
