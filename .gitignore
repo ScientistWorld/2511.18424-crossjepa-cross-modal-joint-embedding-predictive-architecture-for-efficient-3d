@@ -234,3 +234,8 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hardening iteration: the hidden test split is committed (it must live in eval/test/)
+!eval/test/data/
+!eval/test/data/modelnet40_test.npz
+data/downloads/.modelnet40_ply_hdf5_2048.zip*

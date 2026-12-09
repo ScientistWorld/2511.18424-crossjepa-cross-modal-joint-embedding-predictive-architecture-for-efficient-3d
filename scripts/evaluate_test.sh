@@ -1,24 +1,10 @@
 #!/bin/bash
-# Held-out test-slice evaluator. It scores the same discovered method entries
-# as scoring/scores_train.json when that file exists.
-# Mirrors scripts/evaluate.sh: optionally accepts
-#   scripts/evaluate_test.sh checkpoints/run/features.npz method_name
-# and otherwise discovers checkpoints/*/features.npz.
-
-set -e
-
-cd /home/user
-
+# Hidden test: scores every method directory under checkpoints/ on the official
+# ModelNet40 test split held in eval/test/. Takes no arguments. Each method is
+# judged only by its checkpoints/<name>/encoder.pt; a missing or failing encoder
+# gets the worst value of every metric. Writes scoring/scores_test.json.
+set -euo pipefail
+cd "$(dirname "$0")/.."
 mkdir -p scoring
-
-args=(--output scoring/scores_test.json --manifest scoring/scores_test_artifacts.json --train-scores scoring/scores_train.json --train-manifest scoring/scores_train_artifacts.json)
-if [ "$#" -gt 0 ]; then
-  args+=(--features "$1")
-  if [ "$#" -gt 1 ]; then
-    args+=(--names "$2")
-  fi
-else
-  args+=(--artifact-root checkpoints)
-fi
-
-python -m eval.test.evaluate_features "${args[@]}"
+rm -f scoring/scores_test.json scoring/scores_test_artifacts.json
+python -m eval.test.evaluate --artifact-root checkpoints --output scoring/scores_test.json

@@ -1,29 +1,21 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
-cd /home/user
-
+# The paper's method (CrossJEPA), reference configuration:
+#   1. one-time cache of frozen DINOv2 ViT-B/14 embeddings of 36 rendered views
+#      of every visible training shape (skipped if the cache exists);
+#   2. pretraining of the point encoder + predictor on the cached targets;
+#   3. export of checkpoints/<run>/encoder.pt (the gym's submission format).
+# Environment overrides: CROSSJEPA_OUTPUT, CROSSJEPA_EPOCHS, CROSSJEPA_SEED.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export TQDM_DISABLE=1
+python -m method.build_targets \
+  --data data/downloads/modelnet40_ply_hdf5_2048 \
+  --cache data/downloads/modelnet40_train_dinov2_r224 \
+  --weights data/downloads/dinov2_vitb14_pretrain.pth \
+  --teacher-repo data/downloads/dinov2-main
 python -m method.train_crossjepa \
-  --data "${CROSSJEPA_DATA:-data/downloads/modelnet40_ply_hdf5_2048}" \
-  --target-cache "${CROSSJEPA_TARGET_CACHE:-data/downloads/modelnet40_dinov2_targets.npz}" \
-  --weights "${CROSSJEPA_TEACHER_WEIGHTS:-data/downloads/dinov2_vitb14_pretrain.pth}" \
-  --teacher-repo "${CROSSJEPA_TEACHER_REPO:-data/downloads/dinov2-main}" \
-  --image-size "${CROSSJEPA_IMAGE_SIZE:-96}" \
-  --epochs "${CROSSJEPA_EPOCHS:-40}" \
-  --batch-size "${CROSSJEPA_BATCH_SIZE:-32}" \
-  --views-per-sample "${CROSSJEPA_VIEWS:-6}" \
-  --lr "${CROSSJEPA_LR:-0.0003}" \
-  --embed-dim "${CROSSJEPA_EMBED_DIM:-128}" \
-  --encoder-depth "${CROSSJEPA_ENCODER_DEPTH:-4}" \
-  --predictor-depth "${CROSSJEPA_PREDICTOR_DEPTH:-3}" \
+  --data data/downloads/modelnet40_ply_hdf5_2048 \
+  --target-cache data/downloads/modelnet40_train_dinov2_r224 \
+  --epochs "${CROSSJEPA_EPOCHS:-300}" \
   --seed "${CROSSJEPA_SEED:-0}" \
-  --output "${CROSSJEPA_OUTPUT:-checkpoints/crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep}"
-
-bash scripts/evaluate.sh
+  --output "${CROSSJEPA_OUTPUT:-checkpoints/crossjepa_reference}"

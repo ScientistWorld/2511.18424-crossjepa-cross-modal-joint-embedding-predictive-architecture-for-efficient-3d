@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/Msun/modelnet40/resolve/main/modelnet40_ply_hdf5_2048.zip (PointNet ModelNet40 HDF5, 2048 points)",
+  "files": {
+    "ply_data_train0.h5": "996e8f2741c5c2662314a79c4e7b461399e2835dff28925046e7e42339f9a74d",
+    "ply_data_train1.h5": "0efaab3f3a7903f78037da933682267dfcdc548dc97aadda25bac218a1930276",
+    "ply_data_train2.h5": "d705fc9b55b80e0a45103ec6a2938968f1e704c6bec8f2624bebbf4e435bb50a",
+    "ply_data_train3.h5": "ee6fb75f9cb85bc36e589e7ebf23b3cd9c42ef00566c29e7a6679e83ed575495",
+    "ply_data_train4.h5": "15143c2e796907767bb795d505a22d46d776e710ae55b9487e5a9684732bd1fa"
+  },
+  "num_shapes": 9840
+}
