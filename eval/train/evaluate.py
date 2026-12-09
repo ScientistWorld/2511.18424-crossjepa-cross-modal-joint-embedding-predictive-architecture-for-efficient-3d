@@ -12,6 +12,11 @@ test split instead and is what ranks methods.
 
 from __future__ import annotations
 
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 import argparse
 import json
 import re
@@ -47,9 +52,9 @@ WORST = {
         "accuracy_percent": 0.0,
         "balanced_accuracy_percent": 0.0,
         "worst_class_accuracy_percent": 0.0,
+        "point_encoder_params_m": ENCODER_BUDGET_M,
     },
     "modelnet40_few_shot": {name: 0.0 for name in FEW_SHOT_NAMES.values()},
-    "pretraining_efficiency": {"point_encoder_params_m": ENCODER_BUDGET_M},
 }
 
 
@@ -202,7 +207,7 @@ def main() -> None:
                 raise ValueError(f"encoder stores {size_m:.3f}M values > budget {ENCODER_BUDGET_M}M")
             feats = embed(module, points, device)
             res = evaluate(feats[fit_idx], ytr, feats[val_idx], yva, episodes, device)
-            res["pretraining_efficiency"] = {"point_encoder_params_m": float(size_m)}
+            res["modelnet40_linear_eval"]["point_encoder_params_m"] = float(size_m)
             status = "ok"
         except Exception as exc:
             res = {exp: dict(vals) for exp, vals in WORST.items()}

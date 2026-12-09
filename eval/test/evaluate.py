@@ -20,6 +20,11 @@ scored metric. Nothing a method writes besides ``encoder.pt`` is read.
 
 from __future__ import annotations
 
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 import argparse
 import hashlib
 import json
@@ -61,9 +66,9 @@ WORST = {
         "accuracy_percent": 0.0,
         "balanced_accuracy_percent": 0.0,
         "worst_class_accuracy_percent": 0.0,
+        "point_encoder_params_m": ENCODER_BUDGET_M,
     },
     "modelnet40_few_shot": {name: 0.0 for name in FEW_SHOT_NAMES.values()},
-    "pretraining_efficiency": {"point_encoder_params_m": ENCODER_BUDGET_M},
 }
 
 
@@ -310,7 +315,7 @@ def main() -> None:
             if episodes is None:
                 episodes = few_shot_episodes(tr_labels, te_labels)
             res = score_features(ftr, tr_labels, fte, te_labels, episodes, device)
-            res["pretraining_efficiency"] = {"point_encoder_params_m": float(size_m)}
+            res["modelnet40_linear_eval"]["point_encoder_params_m"] = float(size_m)
             per_method[name] = res
             status[name] = "ok"
         except Exception as exc:

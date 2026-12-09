@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the hardened gym: build hidden test split + 224px DINOv2 target cache, teacher-ceiling probe, 20-epoch paper-scale CrossJEPA, baselines, broken artifacts, both evaluators."
+notes: "Main hardening job: paper-scale CrossJEPA reference (300 ep) + baselines -> gym scores; seeds 1-2; weaker (30 ep, no pose, shuffled targets) and better (600 ep, bs128) variants; supervised shortcut; shortcut sandbox through scripts/evaluate_test.sh; validate."

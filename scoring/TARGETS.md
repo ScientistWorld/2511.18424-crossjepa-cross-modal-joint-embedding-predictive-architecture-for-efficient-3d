@@ -1,26 +1,59 @@
 # Evaluation Targets
 
-These are the current scored reproduction targets. Every experiment named in
-this file must appear in `scoring/scores.json`; additional paper experiments
-in `scoring/reference.json` are reference-only until a run produces matching
-artifacts.
+Every experiment below is scored by `scripts/evaluate_test.sh` (hidden test, writes
+`scoring/scores_test.json`) and measured the same way on the visible slice by
+`scripts/evaluate_train.sh` (writes `scoring/scores_train.json`; `scripts/evaluate.sh`
+copies it to `scoring/scores.json`). Both scripts take no arguments and score every
+directory under `checkpoints/`.
 
-## Primary: modelnet40_linear_eval
+## What a method submits
 
-Tests whether a learned 3D representation supports accurate object classification with a frozen encoder and a linear classifier.
-- **Metric**: accuracy_percent (higher is better)
-- **How to run evaluation**: run `bash scripts/evaluate.sh` after a method has written frozen point features to `checkpoints/<run>/features.npz`.
-- **Sanity check**: when `checkpoints/random_encoder/features.npz` exists, the evaluator includes input-independent random features as `random_encoder`; learned representation artifacts must separate clearly from this trivial baseline before claiming the scaled core result.
+`checkpoints/<run>/encoder.pt`: a TorchScript module (`torch.jit.script` or
+`torch.jit.trace`, saved with `.save()`) that maps a float32 tensor of shape
+`(B, 2048, 3)`, the points of B shapes, each centred and scaled to the unit sphere,
+to a float tensor of shape `(B, D)` with `1 <= D <= 4096`. It is called in `eval()`
+mode under `torch.no_grad()`, in batches of 32, on GPU if available. Nothing else in
+the directory is read.
 
-## Constraint: pretraining_efficiency
+A run **fails** if `encoder.pt` is missing or does not load, if its stored size
+exceeds **9.0M** values, or if its output has the wrong shape or non-finite values.
+Stored size means parameters + buffers, or the archive's uncompressed bytes / 4 minus
+a 1 MiB allowance, whichever is larger. A failed run gets the worst value of every
+metric: 0 for accuracies, 9.0 for size.
 
-Tests whether representation quality is achieved with a small trainable pretraining model and a limited number of pretraining epochs.
-- **Metrics**: modelnet40_accuracy_percent (higher is better), trainable_params_m (lower is better), point_encoder_params_m (lower is better), saturation_epoch (lower is better)
-- **How to run evaluation**: the evaluator reads method metadata from the feature artifact and reports learnable parameter count and pretraining epochs beside the linear accuracy.
+## Primary: modelnet40_linear_eval (weight 0.7)
 
-## Reference-only backlog
+Can a linear classifier on the frozen features recognise 3D object categories?
+- **Metrics**: `accuracy_percent` (coefficient 1.0), `balanced_accuracy_percent` (0.4),
+  `worst_class_accuracy_percent` (0.1); higher is better.
+- **Constraint metric**: `point_encoder_params_m` (0.15, lower is better). This is the
+  measured stored size of the submitted encoder, under the hard 9.0M budget.
+- **Protocol**: the evaluator embeds all 9,840 official ModelNet40 train shapes and
+  all 2,468 official test shapes. It fits a fixed linear SVM on the train features,
+  standardised with train statistics (one-vs-rest squared hinge, C = 1, L-BFGS for
+  500 iterations), and scores the test shapes.
+- **Visible slice**: the same probe, fit on 80% of the train split and scored on the
+  remaining 20% (every 5th shape of each class).
+- **Sanity check**: the untrained reference encoder (`random_init_encoder`) and a
+  training-free point descriptor (`training_free_descriptor`) are scored beside the
+  reference. A useful representation must clearly beat both.
 
-The paper also reports real-world transfer and additional design and efficiency
-ablations. They remain in `scoring/reference.json` for context, but they are not
-current optimization targets because this workspace has not generated
-corresponding artifacts in `scoring/scores.json`.
+## Secondary: modelnet40_few_shot (weight 0.3)
+
+Do the frozen features separate categories from very few labelled examples?
+- **Metrics**: mean query accuracy (%) over 100 fixed episodes per setting:
+  - `five_way_ten_shot_accuracy_percent`;
+  - `five_way_twenty_shot_accuracy_percent`;
+  - `ten_way_ten_shot_accuracy_percent` (primary);
+  - `ten_way_twenty_shot_accuracy_percent`.
+
+  Each has coefficient 0.25; higher is better.
+- **Protocol**: support shapes come from the train split and 20 query shapes per class
+  from the test split. One linear SVM is fit per episode on the standardised
+  features. The visible slice uses its own episodes on the 80/20 train split.
+
+## Reference-only
+
+ScanObjectNN OBJ-BG transfer, the latent-conditioning ablation and the target-cache
+ablation are kept in `scoring/reference.json` under `_paper_reference_only_experiments`
+as paper context. They are not scored.

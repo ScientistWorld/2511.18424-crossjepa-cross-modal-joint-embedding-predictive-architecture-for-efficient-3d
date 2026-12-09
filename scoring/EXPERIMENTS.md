@@ -1,22 +1,25 @@
 # Experiment Overview
 
-This file summarizes experiments present in the current `scoring/scores.json`.
-Paper experiments that are only present in `scoring/reference.json` are listed
-as future extensions, not current scored targets.
+Both scored experiments judge a single artifact, the frozen point encoder a method
+submits as `checkpoints/<run>/encoder.pt`. The evaluator feeds it point clouds the
+method never sees, the official ModelNet40 test split. It attaches its own labels and
+classifiers, so the scores reflect only how good the learned representation is.
 
 ## modelnet40_linear_eval
 
-Tests whether the produced frozen 3D representation separates object categories well under a linear classifier. The packaged reproduction uses ModelNet40 HDF5 with the same artifact format expected for future method submissions.
+Establishes whether the representation makes 3D object categories linearly separable.
+This is the standard frozen-feature linear-probing benchmark for self-supervised
+point-cloud learning, on 40 everyday object categories. Overall accuracy is the
+headline. Balanced and worst-class accuracy show whether rare or hard categories are
+neglected. The encoder's stored size is reported beside them. Two rules carry the
+claim being reproduced, good representations from a small model: a hard size budget,
+and a small credit for smaller encoders. Reference points: an untrained encoder of the
+same size, and a hand-designed point descriptor that learns nothing.
 
-When a trivial input-independent random-feature artifact is present, this same experiment reports it beside the learned representation. Method entries use explicit checkpoint-derived names so future agents can compare against all packaged artifacts without hiding them from validation.
+## modelnet40_few_shot
 
-## pretraining_efficiency
-
-Tests whether the classification result is obtained within the intended small-model regime. This guards against trivial improvements that only increase trainable parameter count or training duration.
-
-## Future reference-only extensions
-
-The paper's full evaluation also includes real-world transfer and additional
-efficiency and design ablations. These are kept in `scoring/reference.json` as
-paper context. They should be added here only after a future job writes matching
-measured entries to `scoring/scores.json`.
+Establishes whether the representation supports recognition from very few labelled
+examples: 5- or 10-way classification with 10 or 20 labelled shapes per class. Here a
+representation that already organises shapes by category pays off most. The gaps
+between learned and unlearned representations are larger than under full linear
+probing.

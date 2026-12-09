@@ -1,0 +1,52 @@
+── Scoring ──
+  reference.json — OK (2 experiments, 6 methods)
+  scores.json — OK (2 experiments, 5 methods)
+
+=== modelnet40_linear_eval (weight: 0.7) ===
+    Frozen-feature linear SVM classification on the official ModelNet40 test split (paper Table 1 protocol: frozen encoder, linear SVM), probe fit on the official train split, together with the size of the submitted encoder (the paper's small-model constraint). Encoders above the 9.0M budget fail.
+
+    Method                    Source    accuracy_percent *balanced_accuracy_percentworst_class_accuracy_percentpoint_encoder_params_m
+    ------------------------- ----------────────────────────────────────────────────────────────────
+    crossjepa_reference [proposed] paper              87.723         83.476         30.000          8.431
+                              repro              89.843         85.052         16.667          8.431
+
+    random_init_encoder [baseline] paper              83.063         78.424          0.000          8.431
+                              repro              83.477         76.179         10.000          8.431
+
+    training_free_descriptor [baseline] paper              78.890         73.005         15.000          0.409
+                              repro              79.838         72.111         13.333          0.409
+
+
+=== modelnet40_few_shot (weight: 0.3) ===
+    Few-shot classification with frozen features: 100 fixed episodes per setting, support shapes from the official train split, 20 query shapes per class from the official test split, linear SVM per episode.
+
+    Method                    Source    five_way_ten_shot_accuracy_percentfive_way_twenty_shot_accuracy_percentten_way_ten_shot_accuracy_percent *ten_way_twenty_shot_accuracy_percent
+    ------------------------- ----------────────────────────────────────────────────────────────────
+    crossjepa_reference [proposed] paper              92.650         94.430         87.585         90.760
+                              repro              91.980         94.467         87.440         90.687
+
+    random_init_encoder [baseline] paper              85.140         89.470         77.050         83.635
+                              repro              83.713         89.139         77.019         81.456
+
+    training_free_descriptor [baseline] paper              80.800         85.740         72.305         79.110
+                              repro              79.222         85.421         72.026         78.558
+
+  scores_train.json — OK (2 experiments, 5 methods)
+  scores_test.json — OK (2 experiments, 5 methods)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — 2 warning(s):
+    ⚠ eval/test/evaluate.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+    ⚠ eval/train/evaluate.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.

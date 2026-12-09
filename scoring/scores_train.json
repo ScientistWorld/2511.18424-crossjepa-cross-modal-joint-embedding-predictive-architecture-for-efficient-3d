@@ -2,102 +2,52 @@
   "experiments": {
     "modelnet40_linear_eval": {
       "results": {
-        "crossjepa_modelnet40": {
-          "accuracy_percent": 60.37277147487844,
-          "balanced_accuracy_percent": 51.982558139534895,
-          "worst_class_accuracy_percent": 0.0,
-          "trainable_params_m": 1.741696,
-          "saturation_epoch": 60.0
+        "crossjepa_reference": {
+          "accuracy_percent": 89.8433552299141,
+          "balanced_accuracy_percent": 85.0522806267836,
+          "worst_class_accuracy_percent": 16.666666666666664,
+          "point_encoder_params_m": 8.43085
         },
-        "crossjepa_modelnet40_dinov2": {
-          "accuracy_percent": 35.17017828200972,
-          "balanced_accuracy_percent": 26.470930232558143,
-          "worst_class_accuracy_percent": 0.0,
-          "trainable_params_m": 1.576576,
-          "saturation_epoch": 12.0
+        "random_init_encoder": {
+          "accuracy_percent": 83.47650328448711,
+          "balanced_accuracy_percent": 76.17851883890253,
+          "worst_class_accuracy_percent": 10.0,
+          "point_encoder_params_m": 8.43085
         },
-        "crossjepa_modelnet40_dinov2_60ep": {
-          "accuracy_percent": 4.051863857374392,
-          "balanced_accuracy_percent": 2.5,
-          "worst_class_accuracy_percent": 0.0,
-          "trainable_params_m": 1.576576,
-          "saturation_epoch": 60.0
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep": {
-          "accuracy_percent": 62.80388978930308,
-          "balanced_accuracy_percent": 56.79767441860466,
-          "worst_class_accuracy_percent": 0.0,
-          "trainable_params_m": 1.576576,
-          "saturation_epoch": 20.0
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep": {
-          "accuracy_percent": 63.45218800648298,
-          "balanced_accuracy_percent": 57.65,
-          "worst_class_accuracy_percent": 0.0,
-          "trainable_params_m": 1.576576,
-          "saturation_epoch": 40.0
-        },
-        "crossjepa_scaled": {
-          "accuracy_percent": 66.66666666666666,
-          "balanced_accuracy_percent": 66.66666666666667,
-          "worst_class_accuracy_percent": 46.666666666666664,
-          "trainable_params_m": 1.741696,
-          "saturation_epoch": 12.0
-        },
-        "random_encoder": {
-          "accuracy_percent": 3.4846029173419772,
-          "balanced_accuracy_percent": 3.3744186046511624,
-          "worst_class_accuracy_percent": 0.0,
-          "trainable_params_m": 0.0,
-          "saturation_epoch": 0.0
+        "training_free_descriptor": {
+          "accuracy_percent": 79.83830217281455,
+          "balanced_accuracy_percent": 72.11125687099879,
+          "worst_class_accuracy_percent": 13.333333333333334,
+          "point_encoder_params_m": 0.408608
         }
       }
     },
-    "pretraining_efficiency": {
+    "modelnet40_few_shot": {
       "results": {
-        "crossjepa_modelnet40": {
-          "trainable_params_m": 1.741696,
-          "point_encoder_params_m": 0.822784,
-          "saturation_epoch": 60.0,
-          "modelnet40_accuracy_percent": 60.37277147487844,
-          "modelnet40_balanced_accuracy_percent": 51.982558139534895
+        "crossjepa_reference": {
+          "five_way_ten_shot_accuracy_percent": 91.98039137022435,
+          "five_way_twenty_shot_accuracy_percent": 94.46669546423527,
+          "ten_way_ten_shot_accuracy_percent": 87.4397516207492,
+          "ten_way_twenty_shot_accuracy_percent": 90.68663951451465
         },
-        "crossjepa_modelnet40_dinov2": {
-          "trainable_params_m": 1.576576,
-          "point_encoder_params_m": 0.822784,
-          "saturation_epoch": 12.0,
-          "modelnet40_accuracy_percent": 35.17017828200972,
-          "modelnet40_balanced_accuracy_percent": 26.470930232558143
+        "random_init_encoder": {
+          "five_way_ten_shot_accuracy_percent": 83.71341533725396,
+          "five_way_twenty_shot_accuracy_percent": 89.13917225210427,
+          "ten_way_ten_shot_accuracy_percent": 77.01920319799933,
+          "ten_way_twenty_shot_accuracy_percent": 81.45589539068806
         },
-        "crossjepa_modelnet40_dinov2_60ep": {
-          "trainable_params_m": 1.576576,
-          "point_encoder_params_m": 0.822784,
-          "saturation_epoch": 60.0,
-          "modelnet40_accuracy_percent": 4.051863857374392,
-          "modelnet40_balanced_accuracy_percent": 2.5
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep": {
-          "trainable_params_m": 1.576576,
-          "point_encoder_params_m": 0.822784,
-          "saturation_epoch": 20.0,
-          "modelnet40_accuracy_percent": 62.80388978930308,
-          "modelnet40_balanced_accuracy_percent": 56.79767441860466
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep": {
-          "trainable_params_m": 1.576576,
-          "point_encoder_params_m": 0.822784,
-          "saturation_epoch": 40.0,
-          "modelnet40_accuracy_percent": 63.45218800648298,
-          "modelnet40_balanced_accuracy_percent": 57.65
-        },
-        "crossjepa_scaled": {
-          "trainable_params_m": 1.741696,
-          "point_encoder_params_m": 0.822784,
-          "saturation_epoch": 12.0,
-          "modelnet40_accuracy_percent": 66.66666666666666,
-          "modelnet40_balanced_accuracy_percent": 66.66666666666667
+        "training_free_descriptor": {
+          "five_way_ten_shot_accuracy_percent": 79.22224677743017,
+          "five_way_twenty_shot_accuracy_percent": 85.42132677598806,
+          "ten_way_ten_shot_accuracy_percent": 72.02565961635739,
+          "ten_way_twenty_shot_accuracy_percent": 78.55797248656468
         }
       }
     }
+  },
+  "_status": {
+    "crossjepa_reference": "ok",
+    "random_init_encoder": "ok",
+    "training_free_descriptor": "ok"
   }
 }

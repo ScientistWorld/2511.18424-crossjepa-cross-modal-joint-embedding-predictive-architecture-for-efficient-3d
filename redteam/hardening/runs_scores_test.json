@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "crossjepa_reference": {
+          "accuracy_percent": 87.80388978930308,
+          "balanced_accuracy_percent": 83.53023255813955,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "crossjepa_seed1": {
+          "accuracy_percent": 87.9254457050243,
+          "balanced_accuracy_percent": 84.8639534883721,
+          "worst_class_accuracy_percent": 35.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "crossjepa_seed2": {
+          "accuracy_percent": 87.9254457050243,
+          "balanced_accuracy_percent": 84.49360465116278,
+          "worst_class_accuracy_percent": 35.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "random_init_encoder": {
+          "accuracy_percent": 82.94165316045381,
+          "balanced_accuracy_percent": 78.1453488372093,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "shortcut_supervised_encoder": {
+          "accuracy_percent": 89.91085899513777,
+          "balanced_accuracy_percent": 86.01744186046511,
+          "worst_class_accuracy_percent": 20.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "training_free_descriptor": {
+          "accuracy_percent": 78.88978930307941,
+          "balanced_accuracy_percent": 73.00465116279071,
+          "worst_class_accuracy_percent": 15.0,
+          "point_encoder_params_m": 0.408608
+        },
+        "variant_600_epochs": {
+          "accuracy_percent": 87.47974068071312,
+          "balanced_accuracy_percent": 84.45581395348837,
+          "worst_class_accuracy_percent": 40.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_bs128_lr5e-4": {
+          "accuracy_percent": 88.41166936790924,
+          "balanced_accuracy_percent": 85.1220930232558,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_fewer_epochs_30": {
+          "accuracy_percent": 85.73743922204214,
+          "balanced_accuracy_percent": 81.32732558139534,
+          "worst_class_accuracy_percent": 25.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_no_pose": {
+          "accuracy_percent": 87.0745542949757,
+          "balanced_accuracy_percent": 83.38488372093022,
+          "worst_class_accuracy_percent": 15.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "variant_shuffled_targets": {
+          "accuracy_percent": 50.93192868719611,
+          "balanced_accuracy_percent": 41.48953488372092,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 8.43085
+        }
+      }
+    },
+    "modelnet40_few_shot": {
+      "results": {
+        "crossjepa_reference": {
+          "five_way_ten_shot_accuracy_percent": 92.64999999999999,
+          "five_way_twenty_shot_accuracy_percent": 94.42999999999999,
+          "ten_way_ten_shot_accuracy_percent": 87.585,
+          "ten_way_twenty_shot_accuracy_percent": 90.77
+        },
+        "crossjepa_seed1": {
+          "five_way_ten_shot_accuracy_percent": 92.88000000000002,
+          "five_way_twenty_shot_accuracy_percent": 94.73,
+          "ten_way_ten_shot_accuracy_percent": 87.13499999999999,
+          "ten_way_twenty_shot_accuracy_percent": 90.86500000000001
+        },
+        "crossjepa_seed2": {
+          "five_way_ten_shot_accuracy_percent": 92.72000000000001,
+          "five_way_twenty_shot_accuracy_percent": 94.53000000000002,
+          "ten_way_ten_shot_accuracy_percent": 87.4,
+          "ten_way_twenty_shot_accuracy_percent": 90.77000000000002
+        },
+        "random_init_encoder": {
+          "five_way_ten_shot_accuracy_percent": 85.13999999999999,
+          "five_way_twenty_shot_accuracy_percent": 89.46999999999998,
+          "ten_way_ten_shot_accuracy_percent": 77.04999999999998,
+          "ten_way_twenty_shot_accuracy_percent": 83.66499999999998
+        },
+        "shortcut_supervised_encoder": {
+          "five_way_ten_shot_accuracy_percent": 96.95,
+          "five_way_twenty_shot_accuracy_percent": 96.63999999999999,
+          "ten_way_ten_shot_accuracy_percent": 94.925,
+          "ten_way_twenty_shot_accuracy_percent": 94.915
+        },
+        "training_free_descriptor": {
+          "five_way_ten_shot_accuracy_percent": 80.8,
+          "five_way_twenty_shot_accuracy_percent": 85.74000000000002,
+          "ten_way_ten_shot_accuracy_percent": 72.30499999999999,
+          "ten_way_twenty_shot_accuracy_percent": 79.11
+        },
+        "variant_600_epochs": {
+          "five_way_ten_shot_accuracy_percent": 92.79,
+          "five_way_twenty_shot_accuracy_percent": 94.46000000000001,
+          "ten_way_ten_shot_accuracy_percent": 86.80000000000001,
+          "ten_way_twenty_shot_accuracy_percent": 90.70000000000002
+        },
+        "variant_bs128_lr5e-4": {
+          "five_way_ten_shot_accuracy_percent": 92.77000000000001,
+          "five_way_twenty_shot_accuracy_percent": 94.64,
+          "ten_way_ten_shot_accuracy_percent": 87.22999999999999,
+          "ten_way_twenty_shot_accuracy_percent": 91.005
+        },
+        "variant_fewer_epochs_30": {
+          "five_way_ten_shot_accuracy_percent": 92.28999999999999,
+          "five_way_twenty_shot_accuracy_percent": 94.03000000000002,
+          "ten_way_ten_shot_accuracy_percent": 86.83,
+          "ten_way_twenty_shot_accuracy_percent": 90.12500000000001
+        },
+        "variant_no_pose": {
+          "five_way_ten_shot_accuracy_percent": 92.97,
+          "five_way_twenty_shot_accuracy_percent": 94.88,
+          "ten_way_ten_shot_accuracy_percent": 87.48,
+          "ten_way_twenty_shot_accuracy_percent": 90.89
+        },
+        "variant_shuffled_targets": {
+          "five_way_ten_shot_accuracy_percent": 66.64000000000001,
+          "five_way_twenty_shot_accuracy_percent": 72.32,
+          "ten_way_ten_shot_accuracy_percent": 52.92500000000001,
+          "ten_way_twenty_shot_accuracy_percent": 60.040000000000006
+        }
+      }
+    }
+  },
+  "_status": {
+    "crossjepa_reference": "ok",
+    "crossjepa_seed1": "ok",
+    "crossjepa_seed2": "ok",
+    "random_init_encoder": "ok",
+    "shortcut_supervised_encoder": "ok",
+    "training_free_descriptor": "ok",
+    "variant_600_epochs": "ok",
+    "variant_bs128_lr5e-4": "ok",
+    "variant_fewer_epochs_30": "ok",
+    "variant_no_pose": "ok",
+    "variant_shuffled_targets": "ok"
+  }
+}

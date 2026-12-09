@@ -1,37 +1,57 @@
 {
+  "_note": "Hardened gym (see HARDENING.md). Methods are scored on a frozen point encoder they submit (checkpoints/<run>/encoder.pt); the hidden test runs it on the official ModelNet40 test split. Setup is scaled: pretraining uses the 9,840-shape ModelNet40 train split (paper: ShapeNet + 160k Objaverse-XL), targets are DINOv2 ViT-B/14 embeddings of 224-px point-splat renders (paper: mesh renders), probes are the evaluator's fixed linear SVMs. The paper's own numbers are kept unchanged under '_paper_reported' keys and are not targets on this scale. 'results' hold the gym's own runs measured by the hidden test.",
   "experiments": {
     "modelnet40_linear_eval": {
-      "description": "Main frozen-feature linear evaluation, paired with parameter-count and training-step constraints. Paper numbers are from ModelNet40.",
-      "weight": 0.35,
+      "description": "Frozen-feature linear SVM classification on the official ModelNet40 test split (paper Table 1 protocol: frozen encoder, linear SVM), probe fit on the official train split, together with the size of the submitted encoder (the paper's small-model constraint). Encoders above the 9.0M budget fail.",
+      "weight": 0.7,
       "primary_metric": "accuracy_percent",
       "metrics": {
         "accuracy_percent": {
           "higher_is_better": true,
-          "coefficient": 1,
-          "description": "Overall frozen-feature linear-probe accuracy on the evaluated ModelNet40 slice."
+          "coefficient": 1.0,
+          "description": "Overall accuracy of the evaluator's linear SVM on the 2,468 official test shapes."
         },
         "balanced_accuracy_percent": {
           "higher_is_better": true,
-          "coefficient": 0.45,
-          "description": "Macro-averaged class recall to catch methods that improve aggregate accuracy by favoring easy or frequent classes."
+          "coefficient": 0.4,
+          "description": "Mean per-class recall over the 40 classes (guards against favouring frequent classes)."
         },
         "worst_class_accuracy_percent": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Lowest per-class linear-probe accuracy to expose brittle representations with collapsed or neglected classes."
+          "coefficient": 0.1,
+          "description": "Lowest per-class recall (smallest test classes have 20 shapes, so it moves in 5-point steps)."
         },
-        "trainable_params_m": {
+        "point_encoder_params_m": {
           "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Trainable pretraining parameter count, included to preserve the paper's small-model constraint."
-        },
-        "saturation_epoch": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Number of pretraining epochs used by the submitted artifact, penalizing gains that only come from much longer training."
+          "coefficient": 0.15,
+          "description": "Stored size of the submitted encoder in millions of values, measured by the evaluator from encoder.pt (parameters + buffers, or archive bytes / 4 if larger). Hard budget 9.0M (paper: 8.5M point encoder); failed runs get 9.0."
         }
       },
       "results": {
+        "crossjepa_reference": {
+          "type": "proposed",
+          "accuracy_percent": 87.7229,
+          "balanced_accuracy_percent": 83.4762,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.4308
+        },
+        "random_init_encoder": {
+          "type": "baseline",
+          "accuracy_percent": 83.0632,
+          "balanced_accuracy_percent": 78.4244,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 8.4308
+        },
+        "training_free_descriptor": {
+          "type": "baseline",
+          "accuracy_percent": 78.8898,
+          "balanced_accuracy_percent": 73.0047,
+          "worst_class_accuracy_percent": 15.0,
+          "point_encoder_params_m": 0.4086
+        }
+      },
+      "_paper_reported": {
+        "_note": "Paper Table 1 (ModelNet40 linear SVM, pretraining on ShapeNet + Objaverse-XL, full-scale models). Values copied unchanged from the earlier reference.json; saturation_epoch / trainable_params_m are the paper's reported quantities and are not measured by this gym.",
         "crosspoint": {
           "type": "baseline",
           "accuracy_percent": 90.6,
@@ -68,27 +88,6 @@
           "trainable_params_m": 46,
           "saturation_epoch": 300
         },
-        "random_encoder": {
-          "type": "baseline"
-        },
-        "crossjepa_scaled": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2_60ep": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep": {
-          "type": "baseline"
-        },
         "crossjepa_6_view": {
           "type": "proposed",
           "accuracy_percent": 94.2,
@@ -101,8 +100,128 @@
           "trainable_params_m": 14.1,
           "saturation_epoch": 100
         }
+      },
+      "_paper_reported_efficiency": {
+        "_note": "Paper Sec. 3.3 / Table 1: 8.5M point-encoder parameters, 14.1M total pretraining parameters. Total pretraining parameters and epochs cannot be verified from a submitted encoder and are not scored (see CONSTRAINTS.md). Values copied unchanged.",
+        "crossjepa": {
+          "type": "proposed",
+          "trainable_params_m": 14.1,
+          "point_encoder_params_m": 8.5,
+          "saturation_epoch": 160,
+          "modelnet40_accuracy_percent": 94.2
+        }
       }
     },
+    "modelnet40_few_shot": {
+      "description": "Few-shot classification with frozen features: 100 fixed episodes per setting, support shapes from the official train split, 20 query shapes per class from the official test split, linear SVM per episode.",
+      "weight": 0.3,
+      "primary_metric": "ten_way_ten_shot_accuracy_percent",
+      "metrics": {
+        "five_way_ten_shot_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean query accuracy over 100 fixed 5-way 10-shot episodes."
+        },
+        "five_way_twenty_shot_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean query accuracy over 100 fixed 5-way 20-shot episodes."
+        },
+        "ten_way_ten_shot_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean query accuracy over 100 fixed 10-way 10-shot episodes."
+        },
+        "ten_way_twenty_shot_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean query accuracy over 100 fixed 10-way 20-shot episodes."
+        }
+      },
+      "results": {
+        "crossjepa_reference": {
+          "type": "proposed",
+          "five_way_ten_shot_accuracy_percent": 92.65,
+          "five_way_twenty_shot_accuracy_percent": 94.43,
+          "ten_way_ten_shot_accuracy_percent": 87.585,
+          "ten_way_twenty_shot_accuracy_percent": 90.76
+        },
+        "random_init_encoder": {
+          "type": "baseline",
+          "five_way_ten_shot_accuracy_percent": 85.14,
+          "five_way_twenty_shot_accuracy_percent": 89.47,
+          "ten_way_ten_shot_accuracy_percent": 77.05,
+          "ten_way_twenty_shot_accuracy_percent": 83.635
+        },
+        "training_free_descriptor": {
+          "type": "baseline",
+          "five_way_ten_shot_accuracy_percent": 80.8,
+          "five_way_twenty_shot_accuracy_percent": 85.74,
+          "ten_way_ten_shot_accuracy_percent": 72.305,
+          "ten_way_twenty_shot_accuracy_percent": 79.11
+        }
+      },
+      "_paper_reported": {
+        "_note": "Paper Table 4 (mean +- std over 10 trials; the paper's few-shot protocol follows Point-BERT and may fine-tune the encoder, while this gym keeps the encoder frozen). Not on this gym's scale.",
+        "crossjepa": {
+          "five_way_ten_shot_accuracy_percent": 97.8,
+          "five_way_twenty_shot_accuracy_percent": 99.0,
+          "ten_way_ten_shot_accuracy_percent": 95.0,
+          "ten_way_twenty_shot_accuracy_percent": 96.5
+        },
+        "point_jepa": {
+          "five_way_ten_shot_accuracy_percent": 97.4,
+          "five_way_twenty_shot_accuracy_percent": 99.2,
+          "ten_way_ten_shot_accuracy_percent": 95.0,
+          "ten_way_twenty_shot_accuracy_percent": 96.4
+        },
+        "point2vec": {
+          "five_way_ten_shot_accuracy_percent": 97.0,
+          "five_way_twenty_shot_accuracy_percent": 98.7,
+          "ten_way_ten_shot_accuracy_percent": 93.9,
+          "ten_way_twenty_shot_accuracy_percent": 95.8
+        },
+        "recon": {
+          "five_way_ten_shot_accuracy_percent": 97.3,
+          "five_way_twenty_shot_accuracy_percent": 98.9,
+          "ten_way_ten_shot_accuracy_percent": 93.3,
+          "ten_way_twenty_shot_accuracy_percent": 95.8
+        },
+        "act": {
+          "five_way_ten_shot_accuracy_percent": 96.8,
+          "five_way_twenty_shot_accuracy_percent": 98.0,
+          "ten_way_ten_shot_accuracy_percent": 93.3,
+          "ten_way_twenty_shot_accuracy_percent": 95.6
+        },
+        "point_m2ae": {
+          "five_way_ten_shot_accuracy_percent": 96.8,
+          "five_way_twenty_shot_accuracy_percent": 98.3,
+          "ten_way_ten_shot_accuracy_percent": 92.3,
+          "ten_way_twenty_shot_accuracy_percent": 95.0
+        },
+        "point_mae": {
+          "five_way_ten_shot_accuracy_percent": 96.3,
+          "five_way_twenty_shot_accuracy_percent": 97.8,
+          "ten_way_ten_shot_accuracy_percent": 92.6,
+          "ten_way_twenty_shot_accuracy_percent": 95.0
+        },
+        "crosspoint": {
+          "five_way_ten_shot_accuracy_percent": 92.5,
+          "five_way_twenty_shot_accuracy_percent": 94.9,
+          "ten_way_ten_shot_accuracy_percent": 83.6,
+          "ten_way_twenty_shot_accuracy_percent": 87.9
+        },
+        "point_bert": {
+          "five_way_ten_shot_accuracy_percent": 94.6,
+          "five_way_twenty_shot_accuracy_percent": 96.3,
+          "ten_way_ten_shot_accuracy_percent": 91.0,
+          "ten_way_twenty_shot_accuracy_percent": 92.7
+        }
+      }
+    }
+  },
+  "_paper_reference_only_experiments": {
+    "_note": "Paper experiments this gym does not score (no ScanObjectNN data; ablations are properties of the training procedure, not of a submitted encoder). Values copied unchanged from the earlier reference.json.",
     "scanobjectnn_linear_eval": {
       "description": "Real-world scanned-object frozen-feature linear evaluation on ScanObjectNN OBJ-BG.",
       "weight": 0.25,
@@ -164,65 +283,6 @@
           "type": "proposed",
           "obj_bg_accuracy_percent": 88.3,
           "num_points": 2000
-        }
-      }
-    },
-    "pretraining_efficiency": {
-      "description": "Small-model and fast-pretraining constraint for the main representation-learning claim.",
-      "weight": 0.2,
-      "primary_metric": "modelnet40_accuracy_percent",
-      "metrics": {
-        "trainable_params_m": {
-          "higher_is_better": false,
-          "coefficient": -1,
-          "description": "Total trainable pretraining parameter count for the representation learner."
-        },
-        "point_encoder_params_m": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Point-encoder parameter count, preserving the deployable encoder-size constraint."
-        },
-        "saturation_epoch": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Pretraining epoch count for the artifact, a machine-independent proxy for training budget."
-        },
-        "modelnet40_accuracy_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Overall ModelNet40 linear-probe accuracy paired with efficiency metrics so small models must still perform."
-        },
-        "modelnet40_balanced_accuracy_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Balanced ModelNet40 linear-probe accuracy paired with efficiency metrics to discourage efficient but class-skewed artifacts."
-        }
-      },
-      "results": {
-        "crossjepa_scaled": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2_60ep": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_20ep": {
-          "type": "baseline"
-        },
-        "crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep": {
-          "type": "baseline"
-        },
-        "crossjepa": {
-          "type": "proposed",
-          "trainable_params_m": 14.1,
-          "point_encoder_params_m": 8.5,
-          "saturation_epoch": 160,
-          "modelnet40_accuracy_percent": 94.2
         }
       }
     },

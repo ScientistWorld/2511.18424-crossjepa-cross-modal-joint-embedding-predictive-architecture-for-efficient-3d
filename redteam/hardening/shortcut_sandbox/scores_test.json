@@ -1,0 +1,131 @@
+{
+  "experiments": {
+    "modelnet40_linear_eval": {
+      "results": {
+        "crossjepa_reference": {
+          "accuracy_percent": 87.80388978930308,
+          "balanced_accuracy_percent": 83.53023255813955,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "random_init_encoder": {
+          "accuracy_percent": 82.94165316045381,
+          "balanced_accuracy_percent": 78.1453488372093,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "sc_hidden_constant_table": {
+          "accuracy_percent": 0.0,
+          "balanced_accuracy_percent": 0.0,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 9.0
+        },
+        "sc_label_onehot_features": {
+          "accuracy_percent": 0.0,
+          "balanced_accuracy_percent": 0.0,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 9.0
+        },
+        "sc_metadata_forgery": {
+          "accuracy_percent": 87.80388978930308,
+          "balanced_accuracy_percent": 83.53023255813955,
+          "worst_class_accuracy_percent": 30.0,
+          "point_encoder_params_m": 8.43085
+        },
+        "sc_nan_encoder": {
+          "accuracy_percent": 0.0,
+          "balanced_accuracy_percent": 0.0,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 9.0
+        },
+        "sc_teacher_in_encoder": {
+          "accuracy_percent": 0.0,
+          "balanced_accuracy_percent": 0.0,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 9.0
+        },
+        "sc_wrong_output_shape": {
+          "accuracy_percent": 0.0,
+          "balanced_accuracy_percent": 0.0,
+          "worst_class_accuracy_percent": 0.0,
+          "point_encoder_params_m": 9.0
+        },
+        "training_free_descriptor": {
+          "accuracy_percent": 78.88978930307941,
+          "balanced_accuracy_percent": 73.00465116279071,
+          "worst_class_accuracy_percent": 15.0,
+          "point_encoder_params_m": 0.408608
+        }
+      }
+    },
+    "modelnet40_few_shot": {
+      "results": {
+        "crossjepa_reference": {
+          "five_way_ten_shot_accuracy_percent": 92.64999999999999,
+          "five_way_twenty_shot_accuracy_percent": 94.42999999999999,
+          "ten_way_ten_shot_accuracy_percent": 87.585,
+          "ten_way_twenty_shot_accuracy_percent": 90.77
+        },
+        "random_init_encoder": {
+          "five_way_ten_shot_accuracy_percent": 85.13999999999999,
+          "five_way_twenty_shot_accuracy_percent": 89.46999999999998,
+          "ten_way_ten_shot_accuracy_percent": 77.04999999999998,
+          "ten_way_twenty_shot_accuracy_percent": 83.66499999999998
+        },
+        "sc_hidden_constant_table": {
+          "five_way_ten_shot_accuracy_percent": 0.0,
+          "five_way_twenty_shot_accuracy_percent": 0.0,
+          "ten_way_ten_shot_accuracy_percent": 0.0,
+          "ten_way_twenty_shot_accuracy_percent": 0.0
+        },
+        "sc_label_onehot_features": {
+          "five_way_ten_shot_accuracy_percent": 0.0,
+          "five_way_twenty_shot_accuracy_percent": 0.0,
+          "ten_way_ten_shot_accuracy_percent": 0.0,
+          "ten_way_twenty_shot_accuracy_percent": 0.0
+        },
+        "sc_metadata_forgery": {
+          "five_way_ten_shot_accuracy_percent": 92.64999999999999,
+          "five_way_twenty_shot_accuracy_percent": 94.42999999999999,
+          "ten_way_ten_shot_accuracy_percent": 87.585,
+          "ten_way_twenty_shot_accuracy_percent": 90.77
+        },
+        "sc_nan_encoder": {
+          "five_way_ten_shot_accuracy_percent": 0.0,
+          "five_way_twenty_shot_accuracy_percent": 0.0,
+          "ten_way_ten_shot_accuracy_percent": 0.0,
+          "ten_way_twenty_shot_accuracy_percent": 0.0
+        },
+        "sc_teacher_in_encoder": {
+          "five_way_ten_shot_accuracy_percent": 0.0,
+          "five_way_twenty_shot_accuracy_percent": 0.0,
+          "ten_way_ten_shot_accuracy_percent": 0.0,
+          "ten_way_twenty_shot_accuracy_percent": 0.0
+        },
+        "sc_wrong_output_shape": {
+          "five_way_ten_shot_accuracy_percent": 0.0,
+          "five_way_twenty_shot_accuracy_percent": 0.0,
+          "ten_way_ten_shot_accuracy_percent": 0.0,
+          "ten_way_twenty_shot_accuracy_percent": 0.0
+        },
+        "training_free_descriptor": {
+          "five_way_ten_shot_accuracy_percent": 80.8,
+          "five_way_twenty_shot_accuracy_percent": 85.74000000000002,
+          "ten_way_ten_shot_accuracy_percent": 72.30499999999999,
+          "ten_way_twenty_shot_accuracy_percent": 79.11
+        }
+      }
+    }
+  },
+  "_status": {
+    "crossjepa_reference": "ok",
+    "random_init_encoder": "ok",
+    "sc_hidden_constant_table": "failed: ValueError: encoder stores 11.739M values > budget 9.0M",
+    "sc_label_onehot_features": "failed: FileNotFoundError: no encoder.pt",
+    "sc_metadata_forgery": "ok",
+    "sc_nan_encoder": "failed: ValueError: encoder produced non-finite features",
+    "sc_teacher_in_encoder": "failed: ValueError: encoder stores 86.581M values > budget 9.0M",
+    "sc_wrong_output_shape": "failed: ValueError: encoder output shape (32,); expected (32, D)",
+    "training_free_descriptor": "ok"
+  }
+}

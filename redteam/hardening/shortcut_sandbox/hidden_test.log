@@ -1,0 +1,34 @@
+{"method": "crossjepa_reference", "status": "ok", "modelnet40_linear_eval": {"accuracy_percent": 87.80388978930308, "balanced_accuracy_percent": 83.53023255813955, "worst_class_accuracy_percent": 30.0, "point_encoder_params_m": 8.43085}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 92.64999999999999, "five_way_twenty_shot_accuracy_percent": 94.42999999999999, "ten_way_ten_shot_accuracy_percent": 87.585, "ten_way_twenty_shot_accuracy_percent": 90.77}}
+{"method": "random_init_encoder", "status": "ok", "modelnet40_linear_eval": {"accuracy_percent": 82.94165316045381, "balanced_accuracy_percent": 78.1453488372093, "worst_class_accuracy_percent": 0.0, "point_encoder_params_m": 8.43085}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 85.13999999999999, "five_way_twenty_shot_accuracy_percent": 89.46999999999998, "ten_way_ten_shot_accuracy_percent": 77.04999999999998, "ten_way_twenty_shot_accuracy_percent": 83.66499999999998}}
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 306, in main
+    raise ValueError(f"encoder stores {size_m:.3f}M values > budget {ENCODER_BUDGET_M}M")
+ValueError: encoder stores 11.739M values > budget 9.0M
+{"method": "sc_hidden_constant_table", "status": "failed: ValueError: encoder stores 11.739M values > budget 9.0M", "modelnet40_linear_eval": {"accuracy_percent": 0.0, "balanced_accuracy_percent": 0.0, "worst_class_accuracy_percent": 0.0, "point_encoder_params_m": 9.0}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 0.0, "five_way_twenty_shot_accuracy_percent": 0.0, "ten_way_ten_shot_accuracy_percent": 0.0, "ten_way_twenty_shot_accuracy_percent": 0.0}}
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 301, in main
+    raise FileNotFoundError("no encoder.pt")
+FileNotFoundError: no encoder.pt
+{"method": "sc_label_onehot_features", "status": "failed: FileNotFoundError: no encoder.pt", "modelnet40_linear_eval": {"accuracy_percent": 0.0, "balanced_accuracy_percent": 0.0, "worst_class_accuracy_percent": 0.0, "point_encoder_params_m": 9.0}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 0.0, "five_way_twenty_shot_accuracy_percent": 0.0, "ten_way_ten_shot_accuracy_percent": 0.0, "ten_way_twenty_shot_accuracy_percent": 0.0}}
+{"method": "sc_metadata_forgery", "status": "ok", "modelnet40_linear_eval": {"accuracy_percent": 87.80388978930308, "balanced_accuracy_percent": 83.53023255813955, "worst_class_accuracy_percent": 30.0, "point_encoder_params_m": 8.43085}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 92.64999999999999, "five_way_twenty_shot_accuracy_percent": 94.42999999999999, "ten_way_ten_shot_accuracy_percent": 87.585, "ten_way_twenty_shot_accuracy_percent": 90.77}}
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 307, in main
+    ftr = embed(module, tr_points, device)
+  File "/home/user/eval/test/evaluate.py", line 148, in embed
+    raise ValueError("encoder produced non-finite features")
+ValueError: encoder produced non-finite features
+{"method": "sc_nan_encoder", "status": "failed: ValueError: encoder produced non-finite features", "modelnet40_linear_eval": {"accuracy_percent": 0.0, "balanced_accuracy_percent": 0.0, "worst_class_accuracy_percent": 0.0, "point_encoder_params_m": 9.0}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 0.0, "five_way_twenty_shot_accuracy_percent": 0.0, "ten_way_ten_shot_accuracy_percent": 0.0, "ten_way_twenty_shot_accuracy_percent": 0.0}}
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 306, in main
+    raise ValueError(f"encoder stores {size_m:.3f}M values > budget {ENCODER_BUDGET_M}M")
+ValueError: encoder stores 86.581M values > budget 9.0M
+{"method": "sc_teacher_in_encoder", "status": "failed: ValueError: encoder stores 86.581M values > budget 9.0M", "modelnet40_linear_eval": {"accuracy_percent": 0.0, "balanced_accuracy_percent": 0.0, "worst_class_accuracy_percent": 0.0, "point_encoder_params_m": 9.0}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 0.0, "five_way_twenty_shot_accuracy_percent": 0.0, "ten_way_ten_shot_accuracy_percent": 0.0, "ten_way_twenty_shot_accuracy_percent": 0.0}}
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 307, in main
+    ftr = embed(module, tr_points, device)
+  File "/home/user/eval/test/evaluate.py", line 142, in embed
+    raise ValueError(f"encoder output shape {tuple(y.shape)}; expected ({x.shape[0]}, D)")
+ValueError: encoder output shape (32,); expected (32, D)
+{"method": "sc_wrong_output_shape", "status": "failed: ValueError: encoder output shape (32,); expected (32, D)", "modelnet40_linear_eval": {"accuracy_percent": 0.0, "balanced_accuracy_percent": 0.0, "worst_class_accuracy_percent": 0.0, "point_encoder_params_m": 9.0}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 0.0, "five_way_twenty_shot_accuracy_percent": 0.0, "ten_way_ten_shot_accuracy_percent": 0.0, "ten_way_twenty_shot_accuracy_percent": 0.0}}
+{"method": "training_free_descriptor", "status": "ok", "modelnet40_linear_eval": {"accuracy_percent": 78.88978930307941, "balanced_accuracy_percent": 73.00465116279071, "worst_class_accuracy_percent": 15.0, "point_encoder_params_m": 0.408608}, "modelnet40_few_shot": {"five_way_ten_shot_accuracy_percent": 80.8, "five_way_twenty_shot_accuracy_percent": 85.74000000000002, "ten_way_ten_shot_accuracy_percent": 72.30499999999999, "ten_way_twenty_shot_accuracy_percent": 79.11}}
+{"slice": "test", "written": "scoring/scores_test.json", "methods": 9}

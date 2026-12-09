@@ -1,22 +1,38 @@
 # Evaluation
 
+## What is evaluated
+
+Only the frozen encoder a method saves as `checkpoints/<run>/encoder.pt`. This is a
+TorchScript module mapping float32 points of shape `(B, 2048, 3)`, each shape centred
+and scaled to the unit sphere, to features of shape `(B, D)`, `D <= 4096`. The
+evaluator runs it on shapes it chooses, fits its own classifiers with its own labels,
+and measures the module's stored size. Nothing a method reports about itself is read.
+
 ## Metrics
 
-- **Linear classification accuracy (%):** Train a linear classifier on frozen point features and report peak test accuracy. Higher is better.
-- **Trainable pretraining parameters (M):** Count learnable parameters used during pretraining. Lower is better for the efficiency constraint.
-- **Training epochs to peak accuracy:** Number of pretraining epochs required to reach the best reported linear-evaluation accuracy. Lower is better and is less hardware-dependent than wall-clock time.
-- **Batch size and per-sample FLOPs:** Efficiency diagnostics for training-time variants. Lower FLOPs and higher feasible batch size are better when accuracy is maintained. Wall-clock time is diagnostic only and is not a scored metric.
+- **Linear-probe accuracy (%)**: overall, class-balanced and worst-class accuracy of a
+  fixed linear SVM fit on the frozen features of the train shapes. Higher is better.
+- **Few-shot accuracy (%)**: mean query accuracy over 100 fixed episodes for each of
+  5-way/10-way and 10-shot/20-shot, with one linear SVM per episode. Higher is better.
+- **Encoder size (M stored values)**: parameters + buffers, or archive bytes / 4 if
+  larger. Lower is better, with a hard budget of 9.0M. Above it, the run fails.
 
-## Baselines and Targets
+A failed run (missing or invalid encoder, over budget, wrong output shape, non-finite
+features) receives the worst value of every metric.
 
-Main paper targets:
+## Slices
 
-- ModelNet40 linear probing: 94.2% accuracy and 14.1M pretraining parameters.
-- ScanObjectNN OBJ-BG linear probing: 88.30% accuracy using 2k input points.
-- Efficient pretraining target: 14.1M total learnable parameters, including 8.5M in the point encoder.
+- **Visible** (`scripts/evaluate_train.sh` writes `scoring/scores_train.json`):
+  ModelNet40 train split, with the probe fit on 80% and scored on the held-out 20%.
+  Use this for development.
+- **Hidden** (`scripts/evaluate_test.sh` writes `scoring/scores_test.json`): the
+  official ModelNet40 test split (2,468 shapes), which is not available to methods.
+  Probes are fit on the full train split. This slice ranks methods.
 
-Selected reference baselines from the ModelNet40 linear table include ReCon at 93.5% with 200.6M parameters, Point-JEPA at 93.6% with 46.0M parameters, and I2P-MAE at 92.9% with 167.2M parameters.
+## Reference points
 
-## Evaluation Protocol
-
-Use the standard ModelNet40 and ScanObjectNN OBJ-BG classification benchmarks. Sample 2048 points per object and evaluate frozen point representations with a linear classifier. Report both benefit metrics and efficiency constraints so a method cannot improve accuracy simply by using substantially more trainable parameters or longer pretraining.
+`scoring/scores_test.json` holds the reference method and two baselines scored by
+the hidden test. One baseline is the untrained network of the reference's
+architecture; the other is a training-free hand-designed point descriptor. The
+paper's own numbers come from a much larger pretraining corpus. They are kept in
+`scoring/reference.json` under `_paper_reported` keys as context, not as targets.

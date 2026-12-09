@@ -55,3 +55,10 @@ rm -f scoring/scores_test.json
 cp -p "$BK/scores_test.json" scoring/ 2>/dev/null || true
 rm -rf "$BK"
 echo "sandbox done; exit code $(cat $OUT/hidden_test_exit_code)"
+
+# Regenerate the gym's stored scores (reference + baselines only) with the
+# final evaluator code, on the clean checkpoints/ directory.
+ls checkpoints/
+bash scripts/evaluate.sh > redteam/hardening/eval_train_gym_final.log 2>&1 || echo "FAILED final evaluate.sh"
+bash scripts/evaluate_test.sh > redteam/hardening/eval_test_gym_final.log 2>&1 || echo "FAILED final evaluate_test.sh"
+grep '"status"' redteam/hardening/eval_test_gym_final.log | cut -c1-300

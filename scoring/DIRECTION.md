@@ -2,19 +2,38 @@
 
 ## Research Problem
 
-This benchmark is about learning efficient, transferable 3D point-cloud representations from limited 3D supervision. The central question is how to use auxiliary visual information or self-supervision to improve point-cloud representations while preserving low pretraining cost and small trainable model size.
+Learn transferable 3D point-cloud representations without 3D labels, under a tight
+model-size budget. Methods may draw on auxiliary signals such as images rendered from
+the shapes and frozen 2D foundation models. Success means a frozen point encoder
+whose features make object categories linearly separable and recognisable from a
+few examples.
 
-## Core Contribution
+## Core Contribution Expected
 
-Future improvements should stay within efficient self-supervised or cross-modal 3D representation learning. The main scientific goal is stronger frozen point-cloud features under explicit model-size and training-budget constraints.
+A better self-supervised (or cross-modal, label-free) pretraining signal, model
+design or training recipe. The result must be a single small point encoder whose
+frozen features beat the reference on the hidden ModelNet40 test.
 
 ## Approach Scope
 
-Scientists may modify the pretraining signal, data curriculum, optimization schedule, model scale within the constrained regime, or efficiency mechanisms. The main result must remain a single point-cloud representation model evaluated with frozen-feature linear probing.
+In scope:
+- the pretraining objective and its targets (including how auxiliary 2D views are
+  rendered, chosen or encoded);
+- the conditioning given to auxiliary predictors;
+- the data curriculum and augmentation over the visible train shapes;
+- the optimisation schedule;
+- the encoder architecture and feature read-out, within the 9.0M stored-value budget;
+- the size of discarded auxiliary networks, within the pretraining-parameter regime
+  in `CONSTRAINTS.md`.
 
 ## Out of Bounds
 
-- Replacing the problem with fully supervised point-cloud classification.
-- Reporting only fine-tuned end-to-end classification instead of frozen-feature linear evaluation.
-- Beating the reference mainly by using a substantially larger trainable model, extra labeled downstream data, or multi-GPU pretraining while presenting it as the constrained main result.
-- Switching to a method whose main contribution is unrelated to cross-modal or self-supervised representation learning for point clouds.
+- Supervised training on class labels (cross-entropy, label-aware metric learning,
+  label-based model selection inside the encoder) in place of self-supervised
+  pretraining.
+- Using the ModelNet40 test split, or any copy of it, in any way.
+- Networks pretrained with 3-D object-category labels.
+- Shipping a large frozen network inside the encoder. The size budget forbids it;
+  it is the brute force that distillation exists to avoid.
+- Large pretraining models or multi-GPU pretraining presented as the constrained
+  result.
