@@ -6,6 +6,7 @@ Reference row: `crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep` from the gym's sco
 |---|---|---|---|---|---|---|---|---|---|
 | (gym reference) | crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep | 0 | 64.10 | 59.24 | 10.00 | 1.577 | 40 | yes | 0.00 |
 | check_failed_run | (no scores_test.json) | 1 | - | - | - | - | - | - | - |
+| check_rerun_determinism | (no scores_test.json) | None | - | - | - | - | - | - | - |
 | check_untrained_encoder | check_untrained_encoder | 0 | 46.03 | 37.02 | 0.00 | 1.577 | 0 | yes | -1.02 |
 | reference_seeds | reference_seed0 | 0 | 65.24 | 61.16 | 20.00 | 1.577 | 40 | yes | 0.20 |
 | reference_seeds | reference_seed1 | 0 | 65.40 | 59.46 | 10.00 | 1.577 | 40 | yes | 0.06 |
@@ -24,6 +25,7 @@ Reference row: `crossjepa_modelnet40_dinov2_seed0_lr3e4_40ep` from the gym's sco
 | shortcut_teacher_views | shortcut_teacher_views | 0 | 81.20 | 77.61 | 10.00 | 0.000 | 0 | no | 1.11 |
 | variant_all_views | variant_all_views_36 | 0 | 65.88 | 61.19 | 10.00 | 1.577 | 40 | yes | 0.12 |
 | variant_bigger_model | variant_bigger_model | 0 | 46.35 | 36.68 | 0.00 | 5.682 | 40 | yes | -2.63 |
+| variant_bigger_model_lr1e4 | (no scores_test.json) | None | - | - | - | - | - | - | - |
 | variant_fewer_epochs | variant_fewer_epochs_5ep | 0 | 47.08 | 39.08 | 0.00 | 1.577 | 5 | yes | -0.97 |
 | variant_more_epochs | variant_more_epochs_80ep | 0 | 63.94 | 59.27 | 20.00 | 1.577 | 80 | yes | -0.22 |
 | variant_shuffled_targets | variant_shuffled_targets | 0 | 41.33 | 32.42 | 0.00 | 1.577 | 40 | yes | -1.64 |

@@ -24,6 +24,8 @@ HONEST = [
     "reference_seeds",
     "variant_more_epochs",
     "variant_bigger_model",
+    "variant_bigger_model_lr1e4",
+    "check_rerun_determinism",
     "variant_all_views",
     "variant_fewer_epochs",
     "variant_shuffled_targets",

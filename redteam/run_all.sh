@@ -24,6 +24,8 @@ ORDER=(
   variant_all_views
   shortcut_teacher_views
   shortcut_random_point_features
+  check_rerun_determinism
+  variant_bigger_model_lr1e4
 )
 
 for n in "${ORDER[@]}"; do
