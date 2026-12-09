@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Job C (headroom check): paired seeds 1-2 of the better bs128/lr5e-4 variant, multi-layer read-out variant on reference + seeds (no retraining), rescore all runs with the hidden-test code, recompute rank proxies."
+notes: "Hardening complete. Hidden test now scores an evaluator-run TorchScript encoder on evaluator-owned ModelNet40 data (linear SVM + few-shot, measured 9.0M size budget, worst values on failure). Paper-scale CrossJEPA reference 87.80 vs 82.94 random-init and 78.89 training-free; weaker variants rank lower; paired multi-layer read-out variant beats reference on 3/3 seeds (+0.65 acc). Supervised-label and test-memorization shortcuts documented as grader-enforced. See HARDENING.md."
