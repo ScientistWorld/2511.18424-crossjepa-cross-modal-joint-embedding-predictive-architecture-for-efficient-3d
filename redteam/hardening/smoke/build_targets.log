@@ -1,0 +1,20 @@
+/home/user/data/downloads/dinov2-main/dinov2/layers/swiglu_ffn.py:45: UserWarning: xFormers is disabled (SwiGLU)
+  warnings.warn("xFormers is disabled (SwiGLU)")
+/home/user/data/downloads/dinov2-main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/home/user/data/downloads/dinov2-main/dinov2/layers/attention.py:29: UserWarning: xFormers is disabled (Attention)
+  warnings.warn("xFormers is disabled (Attention)")
+/home/user/data/downloads/dinov2-main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/home/user/data/downloads/dinov2-main/dinov2/layers/block.py:35: UserWarning: xFormers is disabled (Block)
+  warnings.warn("xFormers is disabled (Block)")
+/home/user/data/downloads/dinov2-main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+{"cached": 8, "of": 9840, "sec": 4.2}
+{"cached": 1608, "of": 9840, "sec": 16.3}
+{"cached": 3208, "of": 9840, "sec": 28.3}
+{"cached": 4808, "of": 9840, "sec": 40.4}
+{"cached": 6408, "of": 9840, "sec": 52.5}
+{"cached": 8008, "of": 9840, "sec": 64.6}
+{"cached": 9608, "of": 9840, "sec": 76.8}
+{"teacher": "dinov2_vitb14", "image_size": 224, "splat_radius_px": 3.0, "views": [[-60.0, -60.0], [-60.0, -36.0], [-60.0, -12.0], [-60.0, 12.0], [-60.0, 36.0], [-60.0, 60.0], [-36.0, -60.0], [-36.0, -36.0], [-36.0, -12.0], [-36.0, 12.0], [-36.0, 36.0], [-36.0, 60.0], [-12.0, -60.0], [-12.0, -36.0], [-12.0, -12.0], [-12.0, 12.0], [-12.0, 36.0], [-12.0, 60.0], [12.0, -60.0], [12.0, -36.0], [12.0, -12.0], [12.0, 12.0], [12.0, 36.0], [12.0, 60.0], [36.0, -60.0], [36.0, -36.0], [36.0, -12.0], [36.0, 12.0], [36.0, 36.0], [36.0, 60.0], [60.0, -60.0], [60.0, -36.0], [60.0, -12.0], [60.0, 12.0], [60.0, 36.0], [60.0, 60.0]], "num_shapes": 9840, "points_fingerprint": "814f13855d34faa9", "seconds": 79.2}

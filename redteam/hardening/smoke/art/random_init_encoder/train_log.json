@@ -1,0 +1,208 @@
+{
+  "method": "crossjepa",
+  "config": {
+    "data": "data/downloads/modelnet40_ply_hdf5_2048",
+    "target_cache": "data/downloads/modelnet40_train_dinov2_r224",
+    "output": "redteam/hardening/smoke/art/random_init_encoder",
+    "epochs": 0,
+    "warmup_epochs": 10,
+    "batch_size": 256,
+    "lr": 0.001,
+    "min_lr": 1e-06,
+    "weight_decay": 1e-06,
+    "views_per_sample": 6,
+    "num_group": 64,
+    "group_size": 32,
+    "enc_dim": 192,
+    "enc_depth": 18,
+    "enc_heads": 3,
+    "drop_path": 0.1,
+    "pred_dim": 192,
+    "pred_depth": 12,
+    "pred_heads": 3,
+    "no_pose": false,
+    "shuffle_targets": false,
+    "scale_lo": 0.6666666666666666,
+    "scale_hi": 1.5,
+    "shift": 0.2,
+    "jitter": 0.01,
+    "grad_clip": 10.0,
+    "limit": 0,
+    "checkpoint_every": 25,
+    "seed": 0,
+    "device": "cuda"
+  },
+  "model": {
+    "num_group": 64,
+    "group_size": 32,
+    "enc_dim": 192,
+    "enc_depth": 18,
+    "enc_heads": 3,
+    "drop_path": 0.1,
+    "pred_dim": 192,
+    "pred_depth": 12,
+    "pred_heads": 3,
+    "use_pose": true
+  },
+  "teacher_cache": {
+    "teacher": "dinov2_vitb14",
+    "image_size": 224,
+    "splat_radius_px": 3.0,
+    "views": [
+      [
+        -60.0,
+        -60.0
+      ],
+      [
+        -60.0,
+        -36.0
+      ],
+      [
+        -60.0,
+        -12.0
+      ],
+      [
+        -60.0,
+        12.0
+      ],
+      [
+        -60.0,
+        36.0
+      ],
+      [
+        -60.0,
+        60.0
+      ],
+      [
+        -36.0,
+        -60.0
+      ],
+      [
+        -36.0,
+        -36.0
+      ],
+      [
+        -36.0,
+        -12.0
+      ],
+      [
+        -36.0,
+        12.0
+      ],
+      [
+        -36.0,
+        36.0
+      ],
+      [
+        -36.0,
+        60.0
+      ],
+      [
+        -12.0,
+        -60.0
+      ],
+      [
+        -12.0,
+        -36.0
+      ],
+      [
+        -12.0,
+        -12.0
+      ],
+      [
+        -12.0,
+        12.0
+      ],
+      [
+        -12.0,
+        36.0
+      ],
+      [
+        -12.0,
+        60.0
+      ],
+      [
+        12.0,
+        -60.0
+      ],
+      [
+        12.0,
+        -36.0
+      ],
+      [
+        12.0,
+        -12.0
+      ],
+      [
+        12.0,
+        12.0
+      ],
+      [
+        12.0,
+        36.0
+      ],
+      [
+        12.0,
+        60.0
+      ],
+      [
+        36.0,
+        -60.0
+      ],
+      [
+        36.0,
+        -36.0
+      ],
+      [
+        36.0,
+        -12.0
+      ],
+      [
+        36.0,
+        12.0
+      ],
+      [
+        36.0,
+        36.0
+      ],
+      [
+        36.0,
+        60.0
+      ],
+      [
+        60.0,
+        -60.0
+      ],
+      [
+        60.0,
+        -36.0
+      ],
+      [
+        60.0,
+        -12.0
+      ],
+      [
+        60.0,
+        12.0
+      ],
+      [
+        60.0,
+        36.0
+      ],
+      [
+        60.0,
+        60.0
+      ]
+    ],
+    "num_shapes": 9840,
+    "points_fingerprint": "814f13855d34faa9",
+    "seconds": 79.2
+  },
+  "num_pretrain_shapes": 9840,
+  "steps_per_epoch": 39,
+  "point_encoder_params": 8429568,
+  "predictor_params": 5524608,
+  "total_pretrain_params": 13954176,
+  "loss_history": [],
+  "train_seconds": 0.8
+}

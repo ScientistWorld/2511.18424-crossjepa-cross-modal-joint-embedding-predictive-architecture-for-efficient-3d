@@ -1,0 +1,23 @@
+/home/user/method/train_crossjepa.py:111: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  targets_t = torch.from_numpy(np.ascontiguousarray(targets[:n])).to(dev)  # float16 (n, V, D)
+{"epoch": 1, "loss": 2.01958, "lr": 0.0005, "sec": 6.5}
+{"epoch": 2, "loss": 1.65273, "lr": 0.001, "sec": 9.7}
+{"epoch": 3, "loss": 1.57193, "lr": 0.0009927947123631084, "sec": 12.9}
+{"epoch": 4, "loss": 1.48745, "lr": 0.0009706363008499424, "sec": 16.1}
+{"epoch": 5, "loss": 1.43027, "lr": 0.0009341930357358981, "sec": 19.3}
+{"epoch": 6, "loss": 1.37007, "lr": 0.0008845722271902838, "sec": 22.5}
+{"epoch": 7, "loss": 1.31712, "lr": 0.0008232815783714171, "sec": 25.7}
+{"epoch": 8, "loss": 1.27111, "lr": 0.0007521833746290947, "sec": 28.9}
+{"epoch": 9, "loss": 1.23249, "lr": 0.0006734378989066, "sec": 32.1}
+{"epoch": 10, "loss": 1.20234, "lr": 0.0005894377926366274, "sec": 35.3}
+{"epoch": 11, "loss": 1.17204, "lr": 0.0005027353565420856, "sec": 38.5}
+{"epoch": 12, "loss": 1.14411, "lr": 0.00041596500027015756, "sec": 41.7}
+{"epoch": 13, "loss": 1.11318, "lr": 0.0003317631971882468, "sec": 44.9}
+{"epoch": 14, "loss": 1.09174, "lr": 0.0002526883764748291, "sec": 48.1}
+{"epoch": 15, "loss": 1.07673, "lr": 0.00018114318654349166, "sec": 51.3}
+{"epoch": 16, "loss": 1.05682, "lr": 0.00011930149178668503, "sec": 54.5}
+{"epoch": 17, "loss": 1.04735, "lr": 6.904232080618752e-05, "sec": 57.7}
+{"epoch": 18, "loss": 1.03735, "lr": 3.1892773079873764e-05, "sec": 61.0}
+{"epoch": 19, "loss": 1.03453, "lr": 8.98161881682967e-06, "sec": 64.2}
+{"epoch": 20, "loss": 1.03166, "lr": 1.0050018457344436e-06, "sec": 67.4}
+{"method": "crossjepa", "model": {"num_group": 64, "group_size": 32, "enc_dim": 192, "enc_depth": 18, "enc_heads": 3, "drop_path": 0.1, "pred_dim": 192, "pred_depth": 12, "pred_heads": 3, "use_pose": true}, "num_pretrain_shapes": 9840, "steps_per_epoch": 39, "point_encoder_params": 8429568, "predictor_params": 5524608, "total_pretrain_params": 13954176, "train_seconds": 69.0}

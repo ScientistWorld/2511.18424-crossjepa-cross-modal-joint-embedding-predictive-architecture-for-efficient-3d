@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: ""
+notes: "Smoke test of the hardened gym: build hidden test split + 224px DINOv2 target cache, teacher-ceiling probe, 20-epoch paper-scale CrossJEPA, baselines, broken artifacts, both evaluators."
