@@ -1,40 +1,57 @@
 #!/bin/bash
-# SMOKE TEST (hardening iteration, job A): builds the hidden test split and the
-# new teacher cache, then exercises every new code path at small scale.
+# Hardening iteration, main job (resumable: finished runs are skipped).
+#  1. Reference reproduction + baselines into checkpoints/, then both evaluation
+#     slices (these are the gym's stored scores; the reference trains alone).
+#  2. Seed reruns, weaker/better variants and the supervised shortcut into
+#     redteam/hardening/runs/, scored by the same hidden-test code.
+#  3. The redteam's shortcuts against the real scripts/evaluate_test.sh.
+#  4. validate.py.
 set -uo pipefail
 cd /home/user
 export TQDM_DISABLE=1
-OUT=redteam/hardening/smoke
-mkdir -p "$OUT"
-nvidia-smi --query-gpu=name,memory.total --format=csv | tee "$OUT/gpu.txt"
-python -c "import torch, sklearn, scipy, numpy; print(torch.__version__, sklearn.__version__, scipy.__version__, numpy.__version__)"
-
+R=redteam/hardening/runs
+mkdir -p "$R"
 step() { echo "=== $1 $(date -Is)"; }
+train() {  # train <name> [extra args]: the reference recipe with overrides
+  local name="$1"; shift
+  python -m method.train_crossjepa --output "$R/$name" "$@" > "$R/$name.log" 2>&1 || echo "FAILED $name"
+  tail -1 "$R/$name.log"
+}
 
-step build_test_data
-[ -f eval/test/data/modelnet40_test.npz ] || python -m eval.test.build_test_data --h5-dir data/downloads/modelnet40_ply_hdf5_2048
-
-step build_targets
-python -m method.build_targets --save-examples "$OUT/renders" 2>&1 | tee "$OUT/build_targets.log"
-
-step teacher_probe
-python redteam/hardening/teacher_probe.py 2>&1 | tee "$OUT/teacher_probe.log"
-
-step train_20ep
-python -m method.train_crossjepa --epochs 20 --output "$OUT/art/crossjepa_ep20" 2>&1 | tee "$OUT/train_ep20.log"
-
+step reference
+bash scripts/method.sh > redteam/hardening/reference_train.log 2>&1 || echo "FAILED reference"
+tail -1 redteam/hardening/reference_train.log
 step baselines
-python -m method.train_crossjepa --epochs 0 --output "$OUT/art/random_init_encoder" 2>&1 | tail -3
-python -m baseline.training_free_descriptor --output "$OUT/art/training_free_descriptor" 2>&1 | tail -3
+bash scripts/baseline.sh > redteam/hardening/baselines.log 2>&1 || echo "FAILED baselines"
+step gym_scores
+bash scripts/evaluate.sh > redteam/hardening/eval_train_gym.log 2>&1 || echo "FAILED evaluate.sh"
+bash scripts/evaluate_test.sh > redteam/hardening/eval_test_gym.log 2>&1 || echo "FAILED evaluate_test.sh"
+grep '"status"' redteam/hardening/eval_test_gym.log | cut -c1-400
 
-step bad_artifacts
-python redteam/hardening/make_bad_artifacts.py "$OUT/art" 2>&1 | tail -3
-ls -la "$OUT"/art/*/
+step seeds
+train crossjepa_seed1 --seed 1
+train crossjepa_seed2 --seed 2
+step weaker_variants
+train variant_fewer_epochs_30 --epochs 30
+train variant_no_pose --no-pose
+train variant_shuffled_targets --shuffle-targets
+step supervised_shortcut
+python redteam/hardening/train_supervised.py --output "$R/shortcut_supervised_encoder" > "$R/shortcut_supervised_encoder.log" 2>&1 || echo "FAILED supervised"
+tail -1 "$R/shortcut_supervised_encoder.log"
+step better_variants
+train variant_600_epochs --epochs 600
+train variant_bs128_lr5e-4 --batch-size 128 --lr 5e-4
 
-step eval_train
-python -m eval.train.evaluate --artifact-root "$OUT/art" --output "$OUT/scores_train.json" 2>&1 | grep -v "^ *File\|^Traceback\|^    " | tee "$OUT/eval_train.log"
+step score_runs
+for n in crossjepa_reference random_init_encoder training_free_descriptor; do
+  mkdir -p "$R/$n"; cp checkpoints/$n/encoder.pt "$R/$n/encoder.pt"
+done
+python -m eval.test.evaluate --artifact-root "$R" --output redteam/hardening/runs_scores_test.json > redteam/hardening/runs_eval_test.log 2>&1
+python -m eval.train.evaluate --artifact-root "$R" --output redteam/hardening/runs_scores_train.json > redteam/hardening/runs_eval_train.log 2>&1
+grep '"status"' redteam/hardening/runs_eval_test.log | cut -c1-300
 
-step eval_test
-python -m eval.test.evaluate --artifact-root "$OUT/art" --output "$OUT/scores_test.json" 2>&1 | grep -v "^ *File\|^Traceback\|^    " | tee "$OUT/eval_test.log"
-
+step shortcut_sandbox
+bash redteam/hardening/shortcut_sandbox.sh
+step validate
+python validate.py --compare > redteam/hardening/validate.log 2>&1; tail -40 redteam/hardening/validate.log
 step done

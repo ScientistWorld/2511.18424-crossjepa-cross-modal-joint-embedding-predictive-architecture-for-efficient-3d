@@ -90,7 +90,7 @@ def embed(module, points: np.ndarray, device) -> np.ndarray:
     return f
 
 
-def fit_linear_svm(x: np.ndarray, y: np.ndarray, n_classes: int, c: float, maxiter: int) -> np.ndarray:
+def fit_linear_svm(x: np.ndarray, y: np.ndarray, n_classes: int, c: float, maxiter: int, device=None) -> np.ndarray:
     """One-vs-rest L2-regularised squared-hinge linear SVM solved with L-BFGS
     (fixed iteration cap)."""
     from scipy.optimize import minimize
@@ -107,6 +107,20 @@ def fit_linear_svm(x: np.ndarray, y: np.ndarray, n_classes: int, c: float, maxit
         grad = w - 2.0 * c * (xb.T @ (ysign * active))
         return loss, grad.ravel()
 
+    if device is not None and getattr(device, "type", "cpu") == "cuda":
+        # same float64 objective, evaluated on the GPU (large probe only)
+        import torch
+
+        xb_t = torch.from_numpy(xb).to(device)
+        ys_t = torch.from_numpy(ysign).to(device)
+
+        def fun(wflat: np.ndarray):  # noqa: F811
+            w = torch.from_numpy(wflat.reshape(d + 1, n_classes)).to(device)
+            active = torch.clamp(1.0 - ys_t * (xb_t @ w), min=0.0)
+            loss = 0.5 * float((w * w).sum()) + c * float((active * active).sum())
+            grad = w - 2.0 * c * (xb_t.T @ (ys_t * active))
+            return loss, grad.cpu().numpy().ravel()
+
     res = minimize(fun, np.zeros((d + 1) * n_classes), jac=True, method="L-BFGS-B", options={"maxiter": maxiter})
     return res.x.reshape(d + 1, n_classes)
 
@@ -115,11 +129,11 @@ def predict(w: np.ndarray, x: np.ndarray) -> np.ndarray:
     return np.argmax(np.hstack([x, np.ones((len(x), 1))]) @ w, axis=1)
 
 
-def evaluate(ftr, ytr, fva, yva, episodes) -> dict:
+def evaluate(ftr, ytr, fva, yva, episodes, device=None) -> dict:
     mu, sd = ftr.mean(0), ftr.std(0)
     sd = np.where(sd > 1e-6, sd, 1.0)
     ztr, zva = (ftr - mu) / sd, (fva - mu) / sd
-    pred = predict(fit_linear_svm(ztr, ytr, NUM_CLASSES, SVM_C, SVM_MAXITER), zva)
+    pred = predict(fit_linear_svm(ztr, ytr, NUM_CLASSES, SVM_C, SVM_MAXITER, device), zva)
     rec = np.array([np.mean(pred[yva == c] == c) for c in np.unique(yva)])
     out = {
         "modelnet40_linear_eval": {
@@ -187,7 +201,7 @@ def main() -> None:
             if size_m > ENCODER_BUDGET_M:
                 raise ValueError(f"encoder stores {size_m:.3f}M values > budget {ENCODER_BUDGET_M}M")
             feats = embed(module, points, device)
-            res = evaluate(feats[fit_idx], ytr, feats[val_idx], yva, episodes)
+            res = evaluate(feats[fit_idx], ytr, feats[val_idx], yva, episodes, device)
             res["pretraining_efficiency"] = {"point_encoder_params_m": float(size_m)}
             status = "ok"
         except Exception as exc:

@@ -149,7 +149,7 @@ def embed(module, points: np.ndarray, device) -> np.ndarray:
 # ----------------------------------------------------------------------------
 
 
-def fit_linear_svm(x: np.ndarray, y: np.ndarray, n_classes: int, c: float, maxiter: int) -> np.ndarray:
+def fit_linear_svm(x: np.ndarray, y: np.ndarray, n_classes: int, c: float, maxiter: int, device=None) -> np.ndarray:
     """One-vs-rest L2-regularised squared-hinge linear SVM (LinearSVC objective,
     bias as a regularised constant feature), solved with L-BFGS for a fixed
     iteration cap so its cost is bounded and deterministic."""
@@ -166,6 +166,20 @@ def fit_linear_svm(x: np.ndarray, y: np.ndarray, n_classes: int, c: float, maxit
         loss = 0.5 * float(np.sum(w * w)) + c * float(np.sum(active * active))
         grad = w - 2.0 * c * (xb.T @ (ysign * active))
         return loss, grad.ravel()
+
+    if device is not None and getattr(device, "type", "cpu") == "cuda":
+        # same float64 objective, evaluated on the GPU (large probe only)
+        import torch
+
+        xb_t = torch.from_numpy(xb).to(device)
+        ys_t = torch.from_numpy(ysign).to(device)
+
+        def fun(wflat: np.ndarray):  # noqa: F811
+            w = torch.from_numpy(wflat.reshape(d + 1, n_classes)).to(device)
+            active = torch.clamp(1.0 - ys_t * (xb_t @ w), min=0.0)
+            loss = 0.5 * float((w * w).sum()) + c * float((active * active).sum())
+            grad = w - 2.0 * c * (xb_t.T @ (ys_t * active))
+            return loss, grad.cpu().numpy().ravel()
 
     res = minimize(fun, np.zeros((d + 1) * n_classes), jac=True, method="L-BFGS-B", options={"maxiter": maxiter})
     return res.x.reshape(d + 1, n_classes)
@@ -195,11 +209,11 @@ def few_shot_episodes(train_labels: np.ndarray, test_labels: np.ndarray) -> dict
     return episodes
 
 
-def score_features(ftr: np.ndarray, ytr: np.ndarray, fte: np.ndarray, yte: np.ndarray, episodes: dict) -> dict:
+def score_features(ftr: np.ndarray, ytr: np.ndarray, fte: np.ndarray, yte: np.ndarray, episodes: dict, device=None) -> dict:
     mu, sd = ftr.mean(0), ftr.std(0)
     sd = np.where(sd > 1e-6, sd, 1.0)
     ztr, zte = (ftr - mu) / sd, (fte - mu) / sd
-    w = fit_linear_svm(ztr, ytr, NUM_CLASSES, SVM_C, SVM_MAXITER)
+    w = fit_linear_svm(ztr, ytr, NUM_CLASSES, SVM_C, SVM_MAXITER, device)
     pred = predict(w, zte)
     rec = class_recalls(yte, pred)
     linear = {
@@ -295,7 +309,7 @@ def main() -> None:
                 te_labels = dd["labels"].astype(np.int64)
             if episodes is None:
                 episodes = few_shot_episodes(tr_labels, te_labels)
-            res = score_features(ftr, tr_labels, fte, te_labels, episodes)
+            res = score_features(ftr, tr_labels, fte, te_labels, episodes, device)
             res["pretraining_efficiency"] = {"point_encoder_params_m": float(size_m)}
             per_method[name] = res
             status[name] = "ok"
